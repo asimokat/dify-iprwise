@@ -1,0 +1,53 @@
+identity:
+  name: madrid_goods_services
+  author: asimokat
+  label:
+    en_US: "WIPO MGS 24-Language Terms Check"
+    zh_Hans: "WIPO MGS 24语种规范商品与接受度"
+    ja_JP: "WIPO MGS 24言語公式商品表示照会"
+description:
+  human:
+    en_US: "Looks up goods and services live in WIPO's Madrid Goods & Services Manager (MGS). For each English term or Nice basic number (for example \"310129\") it returns the Nice class, the basic number, every MGS spelling (some entries have two, and both are accepted wording), the official wording in another MGS language (Turkish \"tr\", Chinese \"zh\", German \"de\", Spanish \"es\", Russian \"ru\", Japanese \"jp\", Korean \"kr\" and 18 more), whether an office (for example \"TR\", \"US\", \"EM\") accepts each spelling, and a ready list per class for the specification. Use it to put a specification into a filing language with the office-prepared wording instead of translating it yourself. Terms must be MGS wording; others come back with the closest MGS wordings. Up to 30 terms per call; a list separated by semicolons is split automatically."
+    zh_Hans: "WIPO MGS 24语种规范商品与接受度 — Looks up goods and services live in WIPO's Madrid Goods & Services Manager (MGS). For each English term or Nice basic number (for example \"310129\") it returns the Nice class, the basic number, every MGS spelling (some entries have two, and both are accepted wording), the official wording in another MGS language (Turkish \"tr\", Chinese \"zh\", German \"de\", Spanish \"es\", Russian \"ru\", Japanese \"jp\", Korean \"kr\" and 18 more), whether an office (for example \"TR\", \"US\", \"EM\") accepts each spelling, and a ready list per class for the specification. Use it to put a specification into a filing language with the office-prepared wording instead of translating it yourself. Terms must be MGS wording; others come back with the closest MGS wordings. Up to 30 terms per call; a list separated by semicolons is split automatically."
+    ja_JP: "WIPO MGS 24言語公式商品表示照会 — Looks up goods and services live in WIPO's Madrid Goods & Services Manager (MGS). For each English term or Nice basic number (for example \"310129\") it returns the Nice class, the basic number, every MGS spelling (some entries have two, and both are accepted wording), the official wording in another MGS language (Turkish \"tr\", Chinese \"zh\", German \"de\", Spanish \"es\", Russian \"ru\", Japanese \"jp\", Korean \"kr\" and 18 more), whether an office (for example \"TR\", \"US\", \"EM\") accepts each spelling, and a ready list per class for the specification. Use it to put a specification into a filing language with the office-prepared wording instead of translating it yourself. Terms must be MGS wording; others come back with the closest MGS wordings. Up to 30 terms per call; a list separated by semicolons is split automatically."
+  llm: "Looks up goods and services live in WIPO's Madrid Goods & Services Manager (MGS). For each English term or Nice basic number (for example \"310129\") it returns the Nice class, the basic number, every MGS spelling (some entries have two, and both are accepted wording), the official wording in another MGS language (Turkish \"tr\", Chinese \"zh\", German \"de\", Spanish \"es\", Russian \"ru\", Japanese \"jp\", Korean \"kr\" and 18 more), whether an office (for example \"TR\", \"US\", \"EM\") accepts each spelling, and a ready list per class for the specification. Use it to put a specification into a filing language with the office-prepared wording instead of translating it yourself. Terms must be MGS wording; others come back with the closest MGS wordings. Up to 30 terms per call; a list separated by semicolons is split automatically."
+parameters:
+  - name: class
+    type: number
+    required: false
+    label:
+      en_US: "Class"
+    human_description:
+      en_US: "Only match English terms in this Nice class"
+    llm_description: "Only match English terms in this Nice class"
+    form: llm
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "MGS language for the wording besides English, for example \"tr\", \"zh\", \"de\", \"fr\", \"es\", \"ru\", \"jp\" (Japanese), \"kr\" (Korean), \"br\" (Brazilian Portuguese)"
+    llm_description: "MGS language for the wording besides English, for example \"tr\", \"zh\", \"de\", \"fr\", \"es\", \"ru\", \"jp\" (Japanese), \"kr\" (Korean), \"br\" (Brazilian Portuguese)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Office whose acceptance to show for each spelling, for example \"TR\", \"US\", \"EM\" (European Union), \"CN\""
+    llm_description: "Office whose acceptance to show for each spelling, for example \"TR\", \"US\", \"EM\" (European Union), \"CN\""
+    form: llm
+  - name: terms
+    type: string
+    required: true
+    label:
+      en_US: "Terms"
+    human_description:
+      en_US: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    llm_description: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_goods_services.py

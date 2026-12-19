@@ -1,0 +1,123 @@
+identity:
+  name: non_use_candidates
+  author: asimokat
+  label:
+    en_US: "Trademark Non-Use Candidates"
+    zh_Hans: "17国满期可提撤三商标筛查"
+    ja_JP: "不使用取消対象候補商標リスト"
+description:
+  human:
+    en_US: "International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
+    zh_Hans: "17国满期可提撤三商标筛查 — International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
+    ja_JP: "不使用取消対象候補商標リスト — International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
+  llm: "International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
+parameters:
+  - name: classes
+    type: string
+    required: false
+    label:
+      en_US: "Classes"
+    human_description:
+      en_US: "Only marks in these Nice classes (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    llm_description: "Only marks in these Nice classes (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 15, at most 50)"
+    llm_description: "Rows to return (default 15, at most 50)"
+    form: llm
+  - name: min_age_years
+    type: number
+    required: false
+    label:
+      en_US: "Min Age Years"
+    human_description:
+      en_US: "Minimum years of protection (default: the statutory period)"
+    llm_description: "Minimum years of protection (default: the statutory period)"
+    form: llm
+  - name: office
+    type: select
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Jurisdiction (default EM, the EU)"
+    llm_description: "Jurisdiction (default EM, the EU)"
+    form: llm
+    options:
+      - value: "EM"
+        label:
+          en_US: "EM"
+      - value: "US"
+        label:
+          en_US: "US"
+      - value: "CN"
+        label:
+          en_US: "CN"
+      - value: "GB"
+        label:
+          en_US: "GB"
+      - value: "TR"
+        label:
+          en_US: "TR"
+      - value: "DE"
+        label:
+          en_US: "DE"
+      - value: "FR"
+        label:
+          en_US: "FR"
+      - value: "JP"
+        label:
+          en_US: "JP"
+      - value: "KR"
+        label:
+          en_US: "KR"
+      - value: "AU"
+        label:
+          en_US: "AU"
+      - value: "CA"
+        label:
+          en_US: "CA"
+      - value: "IN"
+        label:
+          en_US: "IN"
+      - value: "BR"
+        label:
+          en_US: "BR"
+      - value: "CH"
+        label:
+          en_US: "CH"
+      - value: "IT"
+        label:
+          en_US: "IT"
+      - value: "ES"
+        label:
+          en_US: "ES"
+      - value: "MX"
+        label:
+          en_US: "MX"
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Skip this many rows (from the previous answer)"
+    llm_description: "Skip this many rows (from the previous answer)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Mark or holder name"
+    llm_description: "Mark or holder name"
+    form: llm
+extra:
+  python:
+    source: tools/non_use_candidates.py

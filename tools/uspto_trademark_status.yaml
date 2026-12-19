@@ -1,0 +1,51 @@
+identity:
+  name: uspto_trademark_status
+  author: asimokat
+  label:
+    en_US: "USPTO TSDR Trademark Status"
+    zh_Hans: "美国USPTO联邦商标实时状态"
+    ja_JP: "米国USPTO TSDR商標ステータス照会"
+description:
+  human:
+    en_US: "Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
+    zh_Hans: "美国USPTO联邦商标实时状态 — Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
+    ja_JP: "米国USPTO TSDR商標ステータス照会 — Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
+  llm: "Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
+parameters:
+  - name: kind
+    type: select
+    required: false
+    label:
+      en_US: "Kind"
+    human_description:
+      en_US: "Optional disambiguation when passing raw digits"
+    llm_description: "Optional disambiguation when passing raw digits"
+    form: llm
+    options:
+      - value: "serial"
+        label:
+          en_US: "serial"
+      - value: "registration"
+        label:
+          en_US: "registration"
+  - name: max_events
+    type: number
+    required: false
+    label:
+      en_US: "Max Events"
+    human_description:
+      en_US: "Maximum prosecution history events to return (default 8)"
+    llm_description: "Maximum prosecution history events to return (default 8)"
+    form: llm
+  - name: number
+    type: string
+    required: true
+    label:
+      en_US: "Number"
+    human_description:
+      en_US: "USPTO Serial Number (8 digits, e.g. \"78787878\" or \"sn78787878\") or Registration Number (5-7 digits, e.g. \"5123456\" or \"rn5123456\")"
+    llm_description: "USPTO Serial Number (8 digits, e.g. \"78787878\" or \"sn78787878\") or Registration Number (5-7 digits, e.g. \"5123456\" or \"rn5123456\")"
+    form: llm
+extra:
+  python:
+    source: tools/uspto_trademark_status.py

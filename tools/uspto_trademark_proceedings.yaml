@@ -1,0 +1,108 @@
+identity:
+  name: uspto_trademark_proceedings
+  author: asimokat
+  label:
+    en_US: "USPTO TTAB & TMA Proceedings"
+    zh_Hans: "美国USPTO商标撤销与TTAB程序"
+    ja_JP: "米国USPTO TMA・TTAB審判検索"
+description:
+  human:
+    en_US: "Searches U.S. Trademark Decisions & Proceedings — including Trademark Modernization Act Expungement/Reexamination (ExpungReexam), Petitions to the Director (PetitionsToDirector), and Administrative / TTAB proceedings (Administrative) — via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup."
+    zh_Hans: "美国USPTO商标撤销与TTAB程序 — Searches U.S. Trademark Decisions & Proceedings — including Trademark Modernization Act Expungement/Reexamination (ExpungReexam), Petitions to the Director (PetitionsToDirector), and Administrative / TTAB proceedings (Administrative) — via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup."
+    ja_JP: "米国USPTO TMA・TTAB審判検索 — Searches U.S. Trademark Decisions & Proceedings — including Trademark Modernization Act Expungement/Reexamination (ExpungReexam), Petitions to the Director (PetitionsToDirector), and Administrative / TTAB proceedings (Administrative) — via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup."
+  llm: "Searches U.S. Trademark Decisions & Proceedings — including Trademark Modernization Act Expungement/Reexamination (ExpungReexam), Petitions to the Director (PetitionsToDirector), and Administrative / TTAB proceedings (Administrative) — via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup."
+parameters:
+  - name: category
+    type: select
+    required: false
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Proceeding category: ExpungReexam, PetitionsToDirector, or Administrative"
+    llm_description: "Proceeding category: ExpungReexam, PetitionsToDirector, or Administrative"
+    form: llm
+    options:
+      - value: "ExpungReexam"
+        label:
+          en_US: "ExpungReexam"
+      - value: "PetitionsToDirector"
+        label:
+          en_US: "PetitionsToDirector"
+      - value: "Administrative"
+        label:
+          en_US: "Administrative"
+  - name: date_from
+    type: string
+    required: false
+    label:
+      en_US: "Date From"
+    human_description:
+      en_US: "Earliest decision date (YYYY-MM-DD)"
+    llm_description: "Earliest decision date (YYYY-MM-DD)"
+    form: llm
+  - name: date_to
+    type: string
+    required: false
+    label:
+      en_US: "Date To"
+    human_description:
+      en_US: "Latest decision date (YYYY-MM-DD)"
+    llm_description: "Latest decision date (YYYY-MM-DD)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 10, at most 25)"
+    llm_description: "Rows to return (default 10, at most 25)"
+    form: llm
+  - name: mark
+    type: string
+    required: false
+    label:
+      en_US: "Mark"
+    human_description:
+      en_US: "Mark literal text to search"
+    llm_description: "Mark literal text to search"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Zero-based pagination offset (default 0)"
+    llm_description: "Zero-based pagination offset (default 0)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Keywords in decision/proceeding records"
+    llm_description: "Keywords in decision/proceeding records"
+    form: llm
+  - name: registration_number
+    type: string
+    required: false
+    label:
+      en_US: "Registration Number"
+    human_description:
+      en_US: "Optional USPTO Registration Number"
+    llm_description: "Optional USPTO Registration Number"
+    form: llm
+  - name: serial_number
+    type: string
+    required: false
+    label:
+      en_US: "Serial Number"
+    human_description:
+      en_US: "Optional 8-digit USPTO Serial Number"
+    llm_description: "Optional 8-digit USPTO Serial Number"
+    form: llm
+extra:
+  python:
+    source: tools/uspto_trademark_proceedings.py

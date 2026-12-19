@@ -1,0 +1,63 @@
+identity:
+  name: open_tasks
+  author: asimokat
+  label:
+    en_US: "Open Cross-Border IP Requests"
+    zh_Hans: "公开跨境知识产权需求查询"
+    ja_JP: "クロスボーダー知財案件一覧"
+description:
+  human:
+    en_US: "Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
+    zh_Hans: "公开跨境知识产权需求查询 — Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
+    ja_JP: "クロスボーダー知財案件一覧 — Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
+  llm: "Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
+parameters:
+  - name: category
+    type: select
+    required: false
+    label:
+      en_US: "Category"
+    human_description:
+      en_US: "Optional IP category filter: trademark, patent, design, litigation, search, or other"
+    llm_description: "Optional IP category filter: trademark, patent, design, litigation, search, or other"
+    form: llm
+    options:
+      - value: "trademark"
+        label:
+          en_US: "trademark"
+      - value: "patent"
+        label:
+          en_US: "patent"
+      - value: "design"
+        label:
+          en_US: "design"
+      - value: "litigation"
+        label:
+          en_US: "litigation"
+      - value: "search"
+        label:
+          en_US: "search"
+      - value: "other"
+        label:
+          en_US: "other"
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Optional target country name or two-letter ISO/WIPO office code, for example \"TR\", \"US\", \"EM\", \"Germany\""
+    llm_description: "Optional target country name or two-letter ISO/WIPO office code, for example \"TR\", \"US\", \"EM\", \"Germany\""
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 15, at most 25)"
+    llm_description: "Rows to return (default 15, at most 25)"
+    form: llm
+extra:
+  python:
+    source: tools/open_tasks.py

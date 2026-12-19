@@ -1,0 +1,35 @@
+identity:
+  name: madrid_office_scorecard
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Office Scorecard"
+    zh_Hans: "马德里各指定局驳回率与周期统计"
+    ja_JP: "マドプロ指定官庁別統計・拒絶率"
+description:
+  human:
+    en_US: "How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
+    zh_Hans: "马德里各指定局驳回率与周期统计 — How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
+    ja_JP: "マドプロ指定官庁別統計・拒絶率 — How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
+  llm: "How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 40, at most 150)"
+    llm_description: "Rows to return (default 40, at most 150)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+    llm_description: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+    form: llm
+extra:
+  python:
+    source: tools/madrid_office_scorecard.py

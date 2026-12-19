@@ -1,0 +1,44 @@
+identity:
+  name: goods_services_terms
+  author: asimokat
+  label:
+    en_US: "Office-Objected Goods & Services"
+    zh_Hans: "马德里各局高频审查删减词条"
+    ja_JP: "指定官庁での補正・削除対象商品表示"
+description:
+  human:
+    en_US: "Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
+    zh_Hans: "马德里各局高频审查删减词条 — Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
+    ja_JP: "指定官庁での補正・削除対象商品表示 — Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
+  llm: "Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
+parameters:
+  - name: class
+    type: number
+    required: false
+    label:
+      en_US: "Class"
+    human_description:
+      en_US: "Nice class"
+    llm_description: "Nice class"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 40, at most 150)"
+    llm_description: "Rows to return (default 40, at most 150)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+    llm_description: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+    form: llm
+extra:
+  python:
+    source: tools/goods_services_terms.py

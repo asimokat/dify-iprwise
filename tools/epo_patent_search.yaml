@@ -1,0 +1,107 @@
+identity:
+  name: epo_patent_search
+  author: asimokat
+  label:
+    en_US: "EPO Global Patent Search"
+    zh_Hans: "EPO全球专利文献检索"
+    ja_JP: "EPOグローバル特許公報検索"
+description:
+  human:
+    en_US: "Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
+    zh_Hans: "EPO全球专利文献检索 — Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
+    ja_JP: "EPOグローバル特許公報検索 — Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
+  llm: "Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
+parameters:
+  - name: applicant
+    type: string
+    required: false
+    label:
+      en_US: "Applicant"
+    human_description:
+      en_US: "Applicant / company / assignee name, for example \"Aselsan\" or \"Siemens\""
+    llm_description: "Applicant / company / assignee name, for example \"Aselsan\" or \"Siemens\""
+    form: llm
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter publication authority prefix, for example \"EP\", \"WO\", \"US\", \"TR\", \"DE\", \"CN\", \"JP\", \"KR\""
+    llm_description: "Two-letter publication authority prefix, for example \"EP\", \"WO\", \"US\", \"TR\", \"DE\", \"CN\", \"JP\", \"KR\""
+    form: llm
+  - name: cql
+    type: string
+    required: false
+    label:
+      en_US: "Cql"
+    human_description:
+      en_US: "Optional raw EPO OPS CQL query"
+    llm_description: "Optional raw EPO OPS CQL query"
+    form: llm
+  - name: date_from
+    type: string
+    required: false
+    label:
+      en_US: "Date From"
+    human_description:
+      en_US: "Earliest publication date (YYYY-MM-DD or YYYYMMDD)"
+    llm_description: "Earliest publication date (YYYY-MM-DD or YYYYMMDD)"
+    form: llm
+  - name: date_to
+    type: string
+    required: false
+    label:
+      en_US: "Date To"
+    human_description:
+      en_US: "Latest publication date (YYYY-MM-DD or YYYYMMDD)"
+    llm_description: "Latest publication date (YYYY-MM-DD or YYYYMMDD)"
+    form: llm
+  - name: inventor
+    type: string
+    required: false
+    label:
+      en_US: "Inventor"
+    human_description:
+      en_US: "Inventor surname or full name"
+    llm_description: "Inventor surname or full name"
+    form: llm
+  - name: ipc
+    type: string
+    required: false
+    label:
+      en_US: "Ipc"
+    human_description:
+      en_US: "IPC or CPC classification symbol, for example \"H04W\" or \"A61K 31/00\""
+    llm_description: "IPC or CPC classification symbol, for example \"H04W\" or \"A61K 31/00\""
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 10, at most 25)"
+    llm_description: "Rows to return (default 10, at most 25)"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Zero-based result offset for pagination (default 0, up to 1975)"
+    llm_description: "Zero-based result offset for pagination (default 0, up to 1975)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Keywords in patent title or abstract, for example \"solid state battery\""
+    llm_description: "Keywords in patent title or abstract, for example \"solid state battery\""
+    form: llm
+extra:
+  python:
+    source: tools/epo_patent_search.py

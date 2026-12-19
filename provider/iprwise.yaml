@@ -1,0 +1,70 @@
+identity:
+  author: asimokat
+  name: iprwise
+  label:
+    en_US: "IPRwise: Trademark, Patent & WIPO IP"
+    zh_Hans: "IPRwise：全球商标、专利与 WIPO 知产智能"
+    ja_JP: "IPRwise：グローバル商標・特許・WIPO知財"
+  description:
+    en_US: "32 read-only IP tools: 191-country IP laws with official quotes, 12-office statutory deadlines, 13-office trademark tariffs + Madrid CHF, WIPO MGS 24-language terms, Nice 2027, EPO OPS & USPTO dossiers, and 25,000+ IP attorneys."
+    zh_Hans: "32 个只读涉外知识产权权威工具：191 国商标专利法规（附官方出处）、12 局法定绝限计算、13 局商标规费与马德里测算、WIPO MGS 24 语种标准表述、尼斯 2027、EPO/USPTO 档案及 2.5 万+ 海外认证知产律师。"
+    ja_JP: "32種の読み取り専用知財ツール：191法域の知財法規（公式引用付）、主要12庁の閉庁日対応法定期限計算、13庁の商標印紙代＋マドプロCHF試算、WIPO MGS 24言語公式商品表示、ニース2027、EPO/USPTO包袋データ、2.5万名超の現地代理人検索。"
+  icon: icon.png
+  icon_dark: icon-dark.png
+  tags:
+    - business
+    - search
+    - productivity
+credentials_for_provider:
+  iprwise_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: IPRwise Personal MCP API Key
+      zh_Hans: IPRwise 个人 MCP API 密钥
+      ja_JP: IPRwise 個人用 MCP APIキー
+    placeholder:
+      en_US: iprw_key_...
+      zh_Hans: iprw_key_...
+      ja_JP: iprw_key_...
+    help:
+      en_US: Sign in at iprwise.com/ai (free account) to generate a Personal MCP API Key (iprw_key_...).
+      zh_Hans: 登录 iprwise.com/ai（免费账户即可）生成个人 MCP API 密钥（iprw_key_...）。
+      ja_JP: iprwise.com/ai に無料アカウントでサインインし、個人用 MCP APIキー（iprw_key_...）を発行してください。
+    url: https://www.iprwise.com/ai
+tools:
+  - tools/attorney_profile.yaml
+  - tools/brand_expansions.yaml
+  - tools/competitor_filings.yaml
+  - tools/country_ip_facts.yaml
+  - tools/domain_gaps.yaml
+  - tools/epo_patent_dossier.yaml
+  - tools/epo_patent_search.yaml
+  - tools/filing_routes.yaml
+  - tools/find_attorneys.yaml
+  - tools/goods_services_terms.yaml
+  - tools/hague_designs.yaml
+  - tools/ip_deadline.yaml
+  - tools/ip_news.yaml
+  - tools/madrid_goods_services.yaml
+  - tools/madrid_mark.yaml
+  - tools/madrid_office_leads.yaml
+  - tools/madrid_office_scorecard.yaml
+  - tools/madrid_portfolio.yaml
+  - tools/madrid_refusals.yaml
+  - tools/madrid_renewals.yaml
+  - tools/madrid_top_representatives.yaml
+  - tools/mark_watch_matches.yaml
+  - tools/nice_2027_check.yaml
+  - tools/non_use_candidates.yaml
+  - tools/official_fees.yaml
+  - tools/open_tasks.yaml
+  - tools/pct_applicant_tracker.yaml
+  - tools/pct_national_phase_leads.yaml
+  - tools/uspto_patent_dossier.yaml
+  - tools/uspto_patent_search.yaml
+  - tools/uspto_trademark_proceedings.yaml
+  - tools/uspto_trademark_status.yaml
+extra:
+  python:
+    source: provider/iprwise.py

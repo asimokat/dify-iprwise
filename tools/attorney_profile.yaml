@@ -1,0 +1,26 @@
+identity:
+  name: attorney_profile
+  author: asimokat
+  label:
+    en_US: "IP Attorney Directory Profile"
+    zh_Hans: "知产律师名录详情查询"
+    ja_JP: "知財代理人プロフィール詳細"
+description:
+  human:
+    en_US: "One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
+    zh_Hans: "知产律师名录详情查询 — One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
+    ja_JP: "知財代理人プロフィール詳細 — One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
+  llm: "One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
+parameters:
+  - name: slug
+    type: string
+    required: true
+    label:
+      en_US: "Slug"
+    human_description:
+      en_US: "Profile slug, for example \"jane-doe-2\""
+    llm_description: "Profile slug, for example \"jane-doe-2\""
+    form: llm
+extra:
+  python:
+    source: tools/attorney_profile.py

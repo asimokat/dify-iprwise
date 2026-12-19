@@ -1,0 +1,116 @@
+identity:
+  name: uspto_patent_search
+  author: asimokat
+  label:
+    en_US: "USPTO Patent File Wrapper Search"
+    zh_Hans: "美国USPTO专利申请与授权检索"
+    ja_JP: "米国USPTO特許出願・登録検索"
+description:
+  human:
+    en_US: "Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
+    zh_Hans: "美国USPTO专利申请与授权检索 — Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
+    ja_JP: "米国USPTO特許出願・登録検索 — Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
+  llm: "Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
+parameters:
+  - name: applicant
+    type: string
+    required: false
+    label:
+      en_US: "Applicant"
+    human_description:
+      en_US: "First applicant or company name"
+    llm_description: "First applicant or company name"
+    form: llm
+  - name: application_number
+    type: string
+    required: false
+    label:
+      en_US: "Application Number"
+    human_description:
+      en_US: "U.S. application number, e.g. \"16123456\""
+    llm_description: "U.S. application number, e.g. \"16123456\""
+    form: llm
+  - name: cpc
+    type: string
+    required: false
+    label:
+      en_US: "Cpc"
+    human_description:
+      en_US: "CPC classification prefix, e.g. \"H04W\" or \"G06N\""
+    llm_description: "CPC classification prefix, e.g. \"H04W\" or \"G06N\""
+    form: llm
+  - name: date_from
+    type: string
+    required: false
+    label:
+      en_US: "Date From"
+    human_description:
+      en_US: "Earliest filing date (YYYY-MM-DD)"
+    llm_description: "Earliest filing date (YYYY-MM-DD)"
+    form: llm
+  - name: date_to
+    type: string
+    required: false
+    label:
+      en_US: "Date To"
+    human_description:
+      en_US: "Latest filing date (YYYY-MM-DD)"
+    llm_description: "Latest filing date (YYYY-MM-DD)"
+    form: llm
+  - name: inventor
+    type: string
+    required: false
+    label:
+      en_US: "Inventor"
+    human_description:
+      en_US: "First inventor name"
+    llm_description: "First inventor name"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 10, at most 25)"
+    llm_description: "Rows to return (default 10, at most 25)"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Zero-based pagination offset (default 0)"
+    llm_description: "Zero-based pagination offset (default 0)"
+    form: llm
+  - name: patent_number
+    type: string
+    required: false
+    label:
+      en_US: "Patent Number"
+    human_description:
+      en_US: "U.S. granted patent number, e.g. \"10123456\" or \"D912345\""
+    llm_description: "U.S. granted patent number, e.g. \"10123456\" or \"D912345\""
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Keywords in title or Patent File Wrapper metadata"
+    llm_description: "Keywords in title or Patent File Wrapper metadata"
+    form: llm
+  - name: status
+    type: string
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "USPTO status phrase, e.g. \"Patented Case\" or \"Abandoned\""
+    llm_description: "USPTO status phrase, e.g. \"Patented Case\" or \"Abandoned\""
+    form: llm
+extra:
+  python:
+    source: tools/uspto_patent_search.py

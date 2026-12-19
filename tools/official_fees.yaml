@@ -1,0 +1,62 @@
+identity:
+  name: official_fees
+  author: asimokat
+  label:
+    en_US: "Official Trademark Filing Tariffs"
+    zh_Hans: "13局官方商标规费与马德里测算"
+    ja_JP: "13庁商標出願印紙代・マドプロ試算"
+description:
+  human:
+    en_US: "Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
+    zh_Hans: "13局官方商标规费与马德里测算 — Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
+    ja_JP: "13庁商標出願印紙代・マドプロ試算 — Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
+  llm: "Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
+parameters:
+  - name: classes
+    type: number
+    required: false
+    label:
+      en_US: "Classes"
+    human_description:
+      en_US: "Number of Nice classes (default 1)"
+    llm_description: "Number of Nice classes (default 1)"
+    form: llm
+  - name: color_mark
+    type: boolean
+    required: false
+    label:
+      en_US: "Color Mark"
+    human_description:
+      en_US: "Madrid only: the mark is claimed in colour (higher basic fee)"
+    llm_description: "Madrid only: the mark is claimed in colour (higher basic fee)"
+    form: llm
+  - name: madrid
+    type: boolean
+    required: false
+    label:
+      en_US: "Madrid"
+    human_description:
+      en_US: "Also compute the Madrid route total for these offices as designations"
+    llm_description: "Also compute the Madrid route total for these offices as designations"
+    form: llm
+  - name: offices
+    type: string
+    required: true
+    label:
+      en_US: "Offices"
+    human_description:
+      en_US: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    llm_description: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    form: llm
+  - name: origin_agreement_state
+    type: boolean
+    required: false
+    label:
+      en_US: "Origin Agreement State"
+    human_description:
+      en_US: "Madrid only: the office of origin is also bound by the Madrid Agreement (Art. 9sexies changes some fees)"
+    llm_description: "Madrid only: the office of origin is also bound by the Madrid Agreement (Art. 9sexies changes some fees)"
+    form: llm
+extra:
+  python:
+    source: tools/official_fees.py

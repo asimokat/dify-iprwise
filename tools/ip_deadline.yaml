@@ -1,0 +1,115 @@
+identity:
+  name: ip_deadline
+  author: asimokat
+  label:
+    en_US: "Statutory IP Deadline Calculator"
+    zh_Hans: "12大知产局法定绝限计算器"
+    ja_JP: "主要12庁・法定期限計算機"
+description:
+  human:
+    en_US: "Calculates the last day of a statutory IP period at an office, as iprwise.com/deadline-calculator does: adds the months to the start date (end-of-month rule), then moves the date past weekends and the office's official closure days, and returns the legal rule and the closure calendar source. Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU. Events: paris_tm (trademark priority, 6 months from first filing), paris_pt (patent priority, 12 months), pct (national phase entry, 30 or 31 months from priority by office), uspto_oa_3, epo_r71_4, madrid_ref_2, tm_renewal_6, custom (give months). Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
+    zh_Hans: "12大知产局法定绝限计算器 — Calculates the last day of a statutory IP period at an office, as iprwise.com/deadline-calculator does: adds the months to the start date (end-of-month rule), then moves the date past weekends and the office's official closure days, and returns the legal rule and the closure calendar source. Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU. Events: paris_tm (trademark priority, 6 months from first filing), paris_pt (patent priority, 12 months), pct (national phase entry, 30 or 31 months from priority by office), uspto_oa_3, epo_r71_4, madrid_ref_2, tm_renewal_6, custom (give months). Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
+    ja_JP: "主要12庁・法定期限計算機 — Calculates the last day of a statutory IP period at an office, as iprwise.com/deadline-calculator does: adds the months to the start date (end-of-month rule), then moves the date past weekends and the office's official closure days, and returns the legal rule and the closure calendar source. Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU. Events: paris_tm (trademark priority, 6 months from first filing), paris_pt (patent priority, 12 months), pct (national phase entry, 30 or 31 months from priority by office), uspto_oa_3, epo_r71_4, madrid_ref_2, tm_renewal_6, custom (give months). Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
+  llm: "Calculates the last day of a statutory IP period at an office, as iprwise.com/deadline-calculator does: adds the months to the start date (end-of-month rule), then moves the date past weekends and the office's official closure days, and returns the legal rule and the closure calendar source. Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU. Events: paris_tm (trademark priority, 6 months from first filing), paris_pt (patent priority, 12 months), pct (national phase entry, 30 or 31 months from priority by office), uspto_oa_3, epo_r71_4, madrid_ref_2, tm_renewal_6, custom (give months). Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
+parameters:
+  - name: event
+    type: select
+    required: true
+    label:
+      en_US: "Event"
+    human_description:
+      en_US: "Kind of period"
+    llm_description: "Kind of period"
+    form: llm
+    options:
+      - value: "paris_tm"
+        label:
+          en_US: "paris_tm"
+      - value: "paris_pt"
+        label:
+          en_US: "paris_pt"
+      - value: "pct"
+        label:
+          en_US: "pct"
+      - value: "uspto_oa_3"
+        label:
+          en_US: "uspto_oa_3"
+      - value: "epo_r71_4"
+        label:
+          en_US: "epo_r71_4"
+      - value: "madrid_ref_2"
+        label:
+          en_US: "madrid_ref_2"
+      - value: "tm_renewal_6"
+        label:
+          en_US: "tm_renewal_6"
+      - value: "custom"
+        label:
+          en_US: "custom"
+  - name: months
+    type: number
+    required: false
+    label:
+      en_US: "Months"
+    human_description:
+      en_US: "Number of months, only for event \"custom\""
+    llm_description: "Number of months, only for event \"custom\""
+    form: llm
+  - name: office
+    type: select
+    required: true
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Office code"
+    llm_description: "Office code"
+    form: llm
+    options:
+      - value: "USPTO"
+        label:
+          en_US: "USPTO"
+      - value: "EPO"
+        label:
+          en_US: "EPO"
+      - value: "EUIPO"
+        label:
+          en_US: "EUIPO"
+      - value: "TR"
+        label:
+          en_US: "TR"
+      - value: "WIPO"
+        label:
+          en_US: "WIPO"
+      - value: "UKIPO"
+        label:
+          en_US: "UKIPO"
+      - value: "DPMA"
+        label:
+          en_US: "DPMA"
+      - value: "JPO"
+        label:
+          en_US: "JPO"
+      - value: "CNIPA"
+        label:
+          en_US: "CNIPA"
+      - value: "KIPO"
+        label:
+          en_US: "KIPO"
+      - value: "CIPO"
+        label:
+          en_US: "CIPO"
+      - value: "IPAU"
+        label:
+          en_US: "IPAU"
+  - name: start_date
+    type: string
+    required: true
+    label:
+      en_US: "Start Date"
+    human_description:
+      en_US: "Start date YYYY-MM-DD: first filing date for priority, priority date for PCT, notification date for responses, expiry date for renewal grace"
+    llm_description: "Start date YYYY-MM-DD: first filing date for priority, priority date for PCT, notification date for responses, expiry date for renewal grace"
+    form: llm
+extra:
+  python:
+    source: tools/ip_deadline.py

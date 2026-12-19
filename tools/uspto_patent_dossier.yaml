@@ -1,0 +1,71 @@
+identity:
+  name: uspto_patent_dossier
+  author: asimokat
+  label:
+    en_US: "USPTO Patent Dossier & Assignments"
+    zh_Hans: "美国USPTO专利审查档案与转让记录"
+    ja_JP: "米国USPTO特許包袋・譲渡履歴照会"
+description:
+  human:
+    en_US: "Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
+    zh_Hans: "美国USPTO专利审查档案与转让记录 — Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
+    ja_JP: "米国USPTO特許包袋・譲渡履歴照会 — Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
+  llm: "Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
+parameters:
+  - name: include_assignments
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Assignments"
+    human_description:
+      en_US: "Include recorded USPTO patent assignments (default true)"
+    llm_description: "Include recorded USPTO patent assignments (default true)"
+    form: llm
+  - name: include_continuity
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Continuity"
+    human_description:
+      en_US: "Include parent/child continuity relationships (default true)"
+    llm_description: "Include parent/child continuity relationships (default true)"
+    form: llm
+  - name: include_documents
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Documents"
+    human_description:
+      en_US: "Include recent file wrapper document list (default false)"
+    llm_description: "Include recent file wrapper document list (default false)"
+    form: llm
+  - name: include_transactions
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Prosecution Events"
+    human_description:
+      en_US: "Include recent prosecution history prosecution events (default true)"
+    llm_description: "Include recent prosecution history prosecution events (default true)"
+    form: llm
+  - name: max_transactions
+    type: number
+    required: false
+    label:
+      en_US: "Max Prosecution Events"
+    human_description:
+      en_US: "Maximum prosecution prosecution events to return (default 10)"
+    llm_description: "Maximum prosecution prosecution events to return (default 10)"
+    form: llm
+  - name: number
+    type: string
+    required: true
+    label:
+      en_US: "Number"
+    human_description:
+      en_US: "U.S. application number (\"16/123,456\", \"16123456\") or granted patent number (\"US10123456B2\", \"D912345\")"
+    llm_description: "U.S. application number (\"16/123,456\", \"16123456\") or granted patent number (\"US10123456B2\", \"D912345\")"
+    form: llm
+extra:
+  python:
+    source: tools/uspto_patent_dossier.py

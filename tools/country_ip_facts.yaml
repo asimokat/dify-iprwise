@@ -1,0 +1,26 @@
+identity:
+  name: country_ip_facts
+  author: asimokat
+  label:
+    en_US: "Country IP Facts (191 Jurisdictions)"
+    zh_Hans: "各国知识产权法规查询（191国）"
+    ja_JP: "各国知財法規・制度照会（191法域）"
+description:
+  human:
+    en_US: "Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
+    zh_Hans: "各国知识产权法规查询（191国） — Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
+    ja_JP: "各国知財法規・制度照会（191法域） — Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
+  llm: "Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
+parameters:
+  - name: country
+    type: string
+    required: true
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+    llm_description: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+    form: llm
+extra:
+  python:
+    source: tools/country_ip_facts.py

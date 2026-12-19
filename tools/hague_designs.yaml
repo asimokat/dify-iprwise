@@ -1,0 +1,57 @@
+identity:
+  name: hague_designs
+  author: asimokat
+  label:
+    en_US: "WIPO Hague International Designs"
+    zh_Hans: "WIPO海牙国际外观设计查询"
+    ja_JP: "WIPOハーグ国際意匠データ照会"
+description:
+  human:
+    en_US: "International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
+    zh_Hans: "WIPO海牙国际外观设计查询 — International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
+    ja_JP: "WIPOハーグ国際意匠データ照会 — International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
+  llm: "International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 60)"
+    llm_description: "Rows to return (default 20, at most 60)"
+    form: llm
+  - name: office
+    type: string
+    required: true
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Designated office, for example \"TR\", \"EM\", \"US\", \"JP\""
+    llm_description: "Designated office, for example \"TR\", \"EM\", \"US\", \"JP\""
+    form: llm
+  - name: view
+    type: select
+    required: false
+    label:
+      en_US: "View"
+    human_description:
+      en_US: "Default recent"
+    llm_description: "Default recent"
+    form: llm
+    options:
+      - value: "recent"
+        label:
+          en_US: "recent"
+      - value: "expiring"
+        label:
+          en_US: "expiring"
+      - value: "unrepresented"
+        label:
+          en_US: "unrepresented"
+      - value: "refused"
+        label:
+          en_US: "refused"
+extra:
+  python:
+    source: tools/hague_designs.py

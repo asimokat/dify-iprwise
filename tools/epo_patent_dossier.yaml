@@ -1,0 +1,53 @@
+identity:
+  name: epo_patent_dossier
+  author: asimokat
+  label:
+    en_US: "EPO Patent & INPADOC Family Dossier"
+    zh_Hans: "EPO专利与INPADOC同族法律状态"
+    ja_JP: "EPO特許包袋・INPADOCファミリー照会"
+description:
+  human:
+    en_US: "Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
+    zh_Hans: "EPO专利与INPADOC同族法律状态 — Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
+    ja_JP: "EPO特許包袋・INPADOCファミリー照会 — Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
+  llm: "Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
+parameters:
+  - name: include_family
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Family"
+    human_description:
+      en_US: "Include INPADOC worldwide patent family and territory coverage snapshot (default true)"
+    llm_description: "Include INPADOC worldwide patent family and territory coverage snapshot (default true)"
+    form: llm
+  - name: include_legal
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Legal"
+    human_description:
+      en_US: "Include INPADOC legal status events and active/lapse signals (default true)"
+    llm_description: "Include INPADOC legal status events and active/lapse signals (default true)"
+    form: llm
+  - name: max_legal_events
+    type: number
+    required: false
+    label:
+      en_US: "Max Legal Events"
+    human_description:
+      en_US: "Maximum recent legal events to return (default 12)"
+    llm_description: "Maximum recent legal events to return (default 12)"
+    form: llm
+  - name: publication_number
+    type: string
+    required: true
+    label:
+      en_US: "Publication Number"
+    human_description:
+      en_US: "Patent publication number, for example \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", or \"TR202012345A2\""
+    llm_description: "Patent publication number, for example \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", or \"TR202012345A2\""
+    form: llm
+extra:
+  python:
+    source: tools/epo_patent_dossier.py

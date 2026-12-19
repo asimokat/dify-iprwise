@@ -1,0 +1,35 @@
+identity:
+  name: pct_applicant_tracker
+  author: asimokat
+  label:
+    en_US: "PCT & Madrid Applicant Portfolio"
+    zh_Hans: "申请人PCT专利与马德里商标组合"
+    ja_JP: "出願人別PCT・マドプロポートフォリオ"
+description:
+  human:
+    en_US: "Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
+    zh_Hans: "申请人PCT专利与马德里商标组合 — Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
+    ja_JP: "出願人別PCT・マドプロポートフォリオ — Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
+  llm: "Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Company or inventor name"
+    llm_description: "Company or inventor name"
+    form: llm
+  - name: slug
+    type: string
+    required: false
+    label:
+      en_US: "Slug"
+    human_description:
+      en_US: "Slug from a previous answer"
+    llm_description: "Slug from a previous answer"
+    form: llm
+extra:
+  python:
+    source: tools/pct_applicant_tracker.py

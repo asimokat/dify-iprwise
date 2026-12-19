@@ -1,0 +1,35 @@
+identity:
+  name: domain_gaps
+  author: asimokat
+  label:
+    en_US: "Madrid Brand Local Domain Gaps"
+    zh_Hans: "新指定马德里品牌国别域名空缺"
+    ja_JP: "マドプロ指定ブランドのローカルドメイン空き状況"
+description:
+  human:
+    en_US: "International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
+    zh_Hans: "新指定马德里品牌国别域名空缺 — International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
+    ja_JP: "マドプロ指定ブランドのローカルドメイン空き状況 — International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
+  llm: "International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Administrator only: two-letter WIPO office code; regular members always see the office of their IPRwise profile country"
+    llm_description: "Administrator only: two-letter WIPO office code; regular members always see the office of their IPRwise profile country"
+    form: llm
+extra:
+  python:
+    source: tools/domain_gaps.py

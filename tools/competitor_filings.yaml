@@ -1,0 +1,35 @@
+identity:
+  name: competitor_filings
+  author: asimokat
+  label:
+    en_US: "Competitor WIPO Madrid Filings"
+    zh_Hans: "竞品全球马德里商标申请追踪"
+    ja_JP: "競合企業マドプロ出願トラッカー"
+description:
+  human:
+    en_US: "Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
+    zh_Hans: "竞品全球马德里商标申请追踪 — Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
+    ja_JP: "競合企業マドプロ出願トラッカー — Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
+  llm: "Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 25, at most 100)"
+    llm_description: "Rows to return (default 25, at most 100)"
+    form: llm
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Holder (company) or brand name"
+    llm_description: "Holder (company) or brand name"
+    form: llm
+extra:
+  python:
+    source: tools/competitor_filings.py

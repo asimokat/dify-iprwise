@@ -1,0 +1,26 @@
+identity:
+  name: filing_routes
+  author: asimokat
+  label:
+    en_US: "International IP Treaty Routes"
+    zh_Hans: "国际知识产权条约路线核验"
+    ja_JP: "国際知財条約ルート確認"
+description:
+  human:
+    en_US: "Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
+    zh_Hans: "国际知识产权条约路线核验 — Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
+    ja_JP: "国際知財条約ルート確認 — Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
+  llm: "Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
+parameters:
+  - name: countries
+    type: string
+    required: true
+    label:
+      en_US: "Countries"
+    human_description:
+      en_US: "Countries to compare (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    llm_description: "Countries to compare (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    form: llm
+extra:
+  python:
+    source: tools/filing_routes.py

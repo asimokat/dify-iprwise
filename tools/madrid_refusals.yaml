@@ -1,0 +1,96 @@
+identity:
+  name: madrid_refusals
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Provisional Refusals"
+    zh_Hans: "WIPO马德里临时驳回与绝限追踪"
+    ja_JP: "WIPOマドプロ暫定拒絶通報検索"
+description:
+  human:
+    en_US: "Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
+    zh_Hans: "WIPO马德里临时驳回与绝限追踪 — Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
+    ja_JP: "WIPOマドプロ暫定拒絶通報検索 — Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
+  llm: "Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
+parameters:
+  - name: class
+    type: number
+    required: false
+    label:
+      en_US: "Class"
+    human_description:
+      en_US: "Only marks in this Nice class"
+    llm_description: "Only marks in this Nice class"
+    form: llm
+  - name: include_closed
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Closed"
+    human_description:
+      en_US: "Also show refusals already closed by a final decision"
+    llm_description: "Also show refusals already closed by a final decision"
+    form: llm
+  - name: include_expired
+    type: boolean
+    required: false
+    label:
+      en_US: "Include Expired"
+    human_description:
+      en_US: "Also show refusals whose response deadline has passed"
+    llm_description: "Also show refusals whose response deadline has passed"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+  - name: min_designations
+    type: number
+    required: false
+    label:
+      en_US: "Min Designations"
+    human_description:
+      en_US: "Only marks designating at least this many countries"
+    llm_description: "Only marks designating at least this many countries"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Refusing (designated) office, for example \"TR\", \"CN\", \"US\", \"EM\""
+    llm_description: "Refusing (designated) office, for example \"TR\", \"CN\", \"US\", \"EM\""
+    form: llm
+  - name: origin_office
+    type: string
+    required: false
+    label:
+      en_US: "Origin Office"
+    human_description:
+      en_US: "Only marks from this office of origin"
+    llm_description: "Only marks from this office of origin"
+    form: llm
+  - name: type
+    type: select
+    required: false
+    label:
+      en_US: "Type"
+    human_description:
+      en_US: "Total or partial refusal"
+    llm_description: "Total or partial refusal"
+    form: llm
+    options:
+      - value: "total"
+        label:
+          en_US: "total"
+      - value: "partial"
+        label:
+          en_US: "partial"
+extra:
+  python:
+    source: tools/madrid_refusals.py

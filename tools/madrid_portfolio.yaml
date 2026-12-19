@@ -1,0 +1,35 @@
+identity:
+  name: madrid_portfolio
+  author: asimokat
+  label:
+    en_US: "Representative Madrid Portfolio"
+    zh_Hans: "代理机构马德里组合与待办驳回"
+    ja_JP: "代理人別マドプロ管理案件・拒絶一覧"
+description:
+  human:
+    en_US: "A representative's Madrid portfolio, as on iprwise.com/madrid-portfolio: number of marks, open provisional refusals with response deadlines (nearest first), renewals due in 12 months and US or Philippine use declarations due. Give the representative name as WIPO records it; if several names match, the tool lists them. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    zh_Hans: "代理机构马德里组合与待办驳回 — A representative's Madrid portfolio, as on iprwise.com/madrid-portfolio: number of marks, open provisional refusals with response deadlines (nearest first), renewals due in 12 months and US or Philippine use declarations due. Give the representative name as WIPO records it; if several names match, the tool lists them. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    ja_JP: "代理人別マドプロ管理案件・拒絶一覧 — A representative's Madrid portfolio, as on iprwise.com/madrid-portfolio: number of marks, open provisional refusals with response deadlines (nearest first), renewals due in 12 months and US or Philippine use declarations due. Give the representative name as WIPO records it; if several names match, the tool lists them. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+  llm: "A representative's Madrid portfolio, as on iprwise.com/madrid-portfolio: number of marks, open provisional refusals with response deadlines (nearest first), renewals due in 12 months and US or Philippine use declarations due. Give the representative name as WIPO records it; if several names match, the tool lists them. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+  - name: representative
+    type: string
+    required: true
+    label:
+      en_US: "Representative"
+    human_description:
+      en_US: "Representative (firm) name"
+    llm_description: "Representative (firm) name"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_portfolio.py

@@ -1,0 +1,45 @@
+identity:
+  name: madrid_renewals
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Upcoming Renewals"
+    zh_Hans: "马德里国际商标续展与宽展提醒"
+    ja_JP: "マドプロ更新期限・猶予期間リスト"
+description:
+  human:
+    en_US: "International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    zh_Hans: "马德里国际商标续展与宽展提醒 — International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    ja_JP: "マドプロ更新期限・猶予期間リスト — International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+  llm: "International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+  - name: window
+    type: select
+    required: false
+    label:
+      en_US: "Window"
+    human_description:
+      en_US: "Default next6"
+    llm_description: "Default next6"
+    form: llm
+    options:
+      - value: "next6"
+        label:
+          en_US: "next6"
+      - value: "next12"
+        label:
+          en_US: "next12"
+      - value: "grace"
+        label:
+          en_US: "grace"
+extra:
+  python:
+    source: tools/madrid_renewals.py

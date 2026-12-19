@@ -1,0 +1,35 @@
+identity:
+  name: madrid_top_representatives
+  author: asimokat
+  label:
+    en_US: "Active WIPO Madrid Representatives"
+    zh_Hans: "马德里活跃商标代理机构统计"
+    ja_JP: "マドプロ主要代理人ランキング"
+description:
+  human:
+    en_US: "Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
+    zh_Hans: "马德里活跃商标代理机构统计 — Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
+    ja_JP: "マドプロ主要代理人ランキング — Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
+  llm: "Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
+parameters:
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Only firms based in this country (two-letter code)"
+    llm_description: "Only firms based in this country (two-letter code)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_top_representatives.py

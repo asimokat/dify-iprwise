@@ -1,0 +1,44 @@
+identity:
+  name: madrid_mark
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Registration Lookup"
+    zh_Hans: "WIPO马德里国际商标档案查询"
+    ja_JP: "WIPOマドプロ国際登録照会"
+description:
+  human:
+    en_US: "Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
+    zh_Hans: "WIPO马德里国际商标档案查询 — Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
+    ja_JP: "WIPOマドプロ国際登録照会 — Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
+  llm: "Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
+parameters:
+  - name: irn
+    type: string
+    required: false
+    label:
+      en_US: "Irn"
+    human_description:
+      en_US: "International registration number, for example \"1823456\" (optional \"IRN\" or \"ROM.\" prefix is stripped)"
+    llm_description: "International registration number, for example \"1823456\" (optional \"IRN\" or \"ROM.\" prefix is stripped)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 10, at most 20)"
+    llm_description: "Rows to return (default 10, at most 20)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Mark name prefix search in WIPO Madrid records (2 to 80 characters)"
+    llm_description: "Mark name prefix search in WIPO Madrid records (2 to 80 characters)"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_mark.py

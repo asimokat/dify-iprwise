@@ -1,0 +1,135 @@
+identity:
+  name: madrid_office_leads
+  author: asimokat
+  label:
+    en_US: "Daily National IP Office Digest"
+    zh_Hans: "本国知产局马德里每日动态摘要"
+    ja_JP: "自国官庁マドプロ日次ダイジェスト"
+description:
+  human:
+    en_US: "Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    zh_Hans: "本国知产局马德里每日动态摘要 — Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    ja_JP: "自国官庁マドプロ日次ダイジェスト — Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+  llm: "Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+parameters:
+  - name: change_type
+    type: select
+    required: false
+    label:
+      en_US: "Change Type"
+    human_description:
+      en_US: "ownership_changes only"
+    llm_description: "ownership_changes only"
+    form: llm
+    options:
+      - value: "holder"
+        label:
+          en_US: "holder"
+      - value: "representative"
+        label:
+          en_US: "representative"
+  - name: kind
+    type: select
+    required: false
+    label:
+      en_US: "Kind"
+    human_description:
+      en_US: "lapsed only: not renewed (REN2), dropped at renewal (REN3), refusal confirmed (R18NT), refused by later decision (FDNT), final refusal (FINT), invalidated (INNT), renounced (RNN), cancelled by holder (RAN), basic mark fell (CBNT)"
+    llm_description: "lapsed only: not renewed (REN2), dropped at renewal (REN3), refusal confirmed (R18NT), refused by later decision (FDNT), final refusal (FINT), invalidated (INNT), renounced (RNN), cancelled by holder (RAN), basic mark fell (CBNT)"
+    form: llm
+    options:
+      - value: "REN2"
+        label:
+          en_US: "REN2"
+      - value: "REN3"
+        label:
+          en_US: "REN3"
+      - value: "R18NT"
+        label:
+          en_US: "R18NT"
+      - value: "FDNT"
+        label:
+          en_US: "FDNT"
+      - value: "FINT"
+        label:
+          en_US: "FINT"
+      - value: "INNT"
+        label:
+          en_US: "INNT"
+      - value: "RNN"
+        label:
+          en_US: "RNN"
+      - value: "RAN"
+        label:
+          en_US: "RAN"
+      - value: "CBNT"
+        label:
+          en_US: "CBNT"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+  - name: list
+    type: select
+    required: true
+    label:
+      en_US: "List"
+    human_description:
+      en_US: "Which list"
+    llm_description: "Which list"
+    form: llm
+    options:
+      - value: "lapsed"
+        label:
+          en_US: "lapsed"
+      - value: "transformation"
+        label:
+          en_US: "transformation"
+      - value: "priority"
+        label:
+          en_US: "priority"
+      - value: "declarations"
+        label:
+          en_US: "declarations"
+      - value: "ownership_changes"
+        label:
+          en_US: "ownership_changes"
+      - value: "inbound_firms"
+        label:
+          en_US: "inbound_firms"
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "ownership_changes only: firm or holder name (searches all offices)"
+    llm_description: "ownership_changes only: firm or holder name (searches all offices)"
+    form: llm
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "declarations only: window open, grace period or opens soon"
+    llm_description: "declarations only: window open, grace period or opens soon"
+    form: llm
+    options:
+      - value: "open"
+        label:
+          en_US: "open"
+      - value: "grace"
+        label:
+          en_US: "grace"
+      - value: "soon"
+        label:
+          en_US: "soon"
+extra:
+  python:
+    source: tools/madrid_office_leads.py

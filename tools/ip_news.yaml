@@ -1,0 +1,121 @@
+identity:
+  name: ip_news
+  author: asimokat
+  label:
+    en_US: "IP Office Announcements Radar"
+    zh_Hans: "全球知产局官方公告雷达"
+    ja_JP: "各国特許庁公式アナウンス照会"
+description:
+  human:
+    en_US: "Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
+    zh_Hans: "全球知产局官方公告雷达 — Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
+    ja_JP: "各国特許庁公式アナウンス照会 — Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
+  llm: "Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
+parameters:
+  - name: language
+    type: select
+    required: false
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "Language of titles and summaries (default en)"
+    llm_description: "Language of titles and summaries (default en)"
+    form: llm
+    options:
+      - value: "en"
+        label:
+          en_US: "en"
+      - value: "tr"
+        label:
+          en_US: "tr"
+      - value: "de"
+        label:
+          en_US: "de"
+      - value: "fr"
+        label:
+          en_US: "fr"
+      - value: "es"
+        label:
+          en_US: "es"
+      - value: "it"
+        label:
+          en_US: "it"
+      - value: "pt"
+        label:
+          en_US: "pt"
+      - value: "zh-Hans"
+        label:
+          en_US: "zh-Hans"
+      - value: "zh-Hant"
+        label:
+          en_US: "zh-Hant"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Items to return (default 10)"
+    llm_description: "Items to return (default 10)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Country name or ISO code, or WIPO, EUIPO, EPO"
+    llm_description: "Country name or ISO code, or WIPO, EUIPO, EPO"
+    form: llm
+  - name: type
+    type: select
+    required: false
+    label:
+      en_US: "Type"
+    human_description:
+      en_US: "Kind of announcement (default any)"
+    llm_description: "Kind of announcement (default any)"
+    form: llm
+    options:
+      - value: "any"
+        label:
+          en_US: "any"
+      - value: "fee_change"
+        label:
+          en_US: "fee_change"
+      - value: "membership"
+        label:
+          en_US: "membership"
+      - value: "law"
+        label:
+          en_US: "law"
+      - value: "practice"
+        label:
+          en_US: "practice"
+      - value: "systems"
+        label:
+          en_US: "systems"
+      - value: "decision"
+        label:
+          en_US: "decision"
+      - value: "event"
+        label:
+          en_US: "event"
+      - value: "warning"
+        label:
+          en_US: "warning"
+      - value: "other"
+        label:
+          en_US: "other"
+  - name: upcoming_only
+    type: boolean
+    required: false
+    label:
+      en_US: "Upcoming Only"
+    human_description:
+      en_US: "Only items whose effective date is today or later"
+    llm_description: "Only items whose effective date is today or later"
+    form: llm
+extra:
+  python:
+    source: tools/ip_news.py

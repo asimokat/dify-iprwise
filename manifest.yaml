@@ -1,0 +1,44 @@
+version: 1.4.1
+type: plugin
+author: asimokat
+name: iprwise
+label:
+  en_US: "IPRwise: Trademark, Patent & WIPO IP"
+  zh_Hans: "IPRwise：全球商标、专利与 WIPO 知产智能"
+  ja_JP: "IPRwise：グローバル商標・特許・WIPO知財"
+description:
+  en_US: "32 read-only IP tools: 191-country IP laws with official quotes, 12-office statutory deadlines, 13-office trademark tariffs + Madrid CHF, WIPO MGS 24-language terms, Nice 2027, EPO OPS & USPTO dossiers, and 25,000+ IP attorneys."
+  zh_Hans: "32 个只读涉外知识产权权威工具：191 国商标专利法规（附官方出处）、12 局法定绝限计算、13 局商标规费与马德里测算、WIPO MGS 24 语种标准表述、尼斯 2027、EPO/USPTO 档案及 2.5 万+ 海外认证知产律师。"
+  ja_JP: "32種の読み取り専用知財ツール：191法域の知財法規（公式引用付）、主要12庁の閉庁日対応法定期限計算、13庁の商標印紙代＋マドプロCHF試算、WIPO MGS 24言語公式商品表示、ニース2027、EPO/USPTO包袋データ、2.5万名超の現地代理人検索。"
+icon: icon.png
+icon_dark: icon-dark.png
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/iprwise.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.0.0"
+created_at: "2026-12-19T11:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/asimokat/dify-iprwise
+contact: info@iprwise.com
+network:
+  domains:
+    - www.iprwise.com
+tags:
+  - business
+  - search
+  - productivity
+verified: false

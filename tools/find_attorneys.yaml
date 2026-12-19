@@ -1,0 +1,75 @@
+identity:
+  name: find_attorneys
+  author: asimokat
+  label:
+    en_US: "Find Local IP Attorneys"
+    zh_Hans: "检索全球本土知识产权律师"
+    ja_JP: "海外現地知財代理人・弁理士検索"
+description:
+  human:
+    en_US: "Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
+    zh_Hans: "检索全球本土知识产权律师 — Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
+    ja_JP: "海外現地知財代理人・弁理士検索 — Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
+  llm: "Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
+parameters:
+  - name: city
+    type: string
+    required: false
+    label:
+      en_US: "City"
+    human_description:
+      en_US: "City name in English, for example \"Hanoi\""
+    llm_description: "City name in English, for example \"Hanoi\""
+    form: llm
+  - name: country
+    type: string
+    required: true
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+    llm_description: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Entries per call (default 10)"
+    llm_description: "Entries per call (default 10)"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Skip this many directory records (from the previous answer; at most 200)"
+    llm_description: "Skip this many directory records (from the previous answer; at most 200)"
+    form: llm
+  - name: practice
+    type: select
+    required: false
+    label:
+      en_US: "Practice"
+    human_description:
+      en_US: "any (default), trademark, patent (includes European patent attorneys) or european_patent"
+    llm_description: "any (default), trademark, patent (includes European patent attorneys) or european_patent"
+    form: llm
+    options:
+      - value: "any"
+        label:
+          en_US: "any"
+      - value: "trademark"
+        label:
+          en_US: "trademark"
+      - value: "patent"
+        label:
+          en_US: "patent"
+      - value: "european_patent"
+        label:
+          en_US: "european_patent"
+extra:
+  python:
+    source: tools/find_attorneys.py

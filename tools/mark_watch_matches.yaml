@@ -1,0 +1,26 @@
+identity:
+  name: mark_watch_matches
+  author: asimokat
+  label:
+    en_US: "Saved Brand Watch Matches"
+    zh_Hans: "已保存近似商标监测匹配结果"
+    ja_JP: "登録済み類似商標ウォッチ一致結果"
+description:
+  human:
+    en_US: "Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    zh_Hans: "已保存近似商标监测匹配结果 — Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    ja_JP: "登録済み類似商標ウォッチ一致結果 — Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+  llm: "Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 100)"
+    llm_description: "Rows to return (default 20, at most 100)"
+    form: llm
+extra:
+  python:
+    source: tools/mark_watch_matches.py

@@ -1,0 +1,72 @@
+identity:
+  name: brand_expansions
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Brand Expansions"
+    zh_Hans: "马德里跨国品牌新指定国家动态"
+    ja_JP: "マドプロ新規領域拡大ブランド照会"
+description:
+  human:
+    en_US: "Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
+    zh_Hans: "马德里跨国品牌新指定国家动态 — Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
+    ja_JP: "マドプロ新規領域拡大ブランド照会 — Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
+  llm: "Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
+parameters:
+  - name: kind
+    type: select
+    required: false
+    label:
+      en_US: "Kind"
+    human_description:
+      en_US: "Default all"
+    llm_description: "Default all"
+    form: llm
+    options:
+      - value: "all"
+        label:
+          en_US: "all"
+      - value: "new_registration"
+        label:
+          en_US: "new_registration"
+      - value: "subsequent_designation"
+        label:
+          en_US: "subsequent_designation"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 50)"
+    llm_description: "Rows to return (default 20, at most 50)"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Only filings that designate this office"
+    llm_description: "Only filings that designate this office"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Skip this many rows (from the previous answer)"
+    llm_description: "Skip this many rows (from the previous answer)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Word in mark, holder or registration number"
+    llm_description: "Word in mark, holder or registration number"
+    form: llm
+extra:
+  python:
+    source: tools/brand_expansions.py

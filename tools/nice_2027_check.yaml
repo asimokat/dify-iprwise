@@ -1,0 +1,26 @@
+identity:
+  name: nice_2027_check
+  author: asimokat
+  label:
+    en_US: "Nice Classification 2027 Check"
+    zh_Hans: "尼斯分类2027版商品核查"
+    ja_JP: "ニース国際分類2027年版チェック"
+description:
+  human:
+    en_US: "Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
+    zh_Hans: "尼斯分类2027版商品核查 — Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
+    ja_JP: "ニース国際分類2027年版チェック — Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
+  llm: "Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
+parameters:
+  - name: terms
+    type: string
+    required: true
+    label:
+      en_US: "Terms"
+    human_description:
+      en_US: "Goods and services terms (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    llm_description: "Goods and services terms (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+    form: llm
+extra:
+  python:
+    source: tools/nice_2027_check.py

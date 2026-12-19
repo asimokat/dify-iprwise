@@ -1,0 +1,80 @@
+identity:
+  name: pct_national_phase_leads
+  author: asimokat
+  label:
+    en_US: "PCT National Phase Entry Tracker"
+    zh_Hans: "PCT即将进入国家阶段专利检索"
+    ja_JP: "PCT国内移行期限接近出願リスト"
+description:
+  human:
+    en_US: "PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
+    zh_Hans: "PCT即将进入国家阶段专利检索 — PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
+    ja_JP: "PCT国内移行期限接近出願リスト — PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
+  llm: "PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
+parameters:
+  - name: ipc
+    type: string
+    required: false
+    label:
+      en_US: "Ipc"
+    human_description:
+      en_US: "IPC section letter or class, for example \"A\" or \"H04\""
+    llm_description: "IPC section letter or class, for example \"A\" or \"H04\""
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 15, at most 50)"
+    llm_description: "Rows to return (default 15, at most 50)"
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Offset"
+    human_description:
+      en_US: "Skip this many rows (from the previous answer)"
+    llm_description: "Skip this many rows (from the previous answer)"
+    form: llm
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: "Query"
+    human_description:
+      en_US: "Word in title or applicant"
+    llm_description: "Word in title or applicant"
+    form: llm
+  - name: receiving_office
+    type: string
+    required: false
+    label:
+      en_US: "Receiving Office"
+    human_description:
+      en_US: "PCT receiving office of the applications"
+    llm_description: "PCT receiving office of the applications"
+    form: llm
+  - name: target_office
+    type: string
+    required: false
+    label:
+      en_US: "Target Office"
+    human_description:
+      en_US: "Office where national phase would be entered, for example \"EP\", \"US\", \"TR\""
+    llm_description: "Office where national phase would be entered, for example \"EP\", \"US\", \"TR\""
+    form: llm
+  - name: window_days
+    type: number
+    required: false
+    label:
+      en_US: "Window Days"
+    human_description:
+      en_US: "Days ahead to look (default 120)"
+    llm_description: "Days ahead to look (default 120)"
+    form: llm
+extra:
+  python:
+    source: tools/pct_national_phase_leads.py
