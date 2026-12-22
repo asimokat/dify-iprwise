@@ -1,0 +1,165 @@
+identity:
+  name: ip_invoice_ledes_audit
+  author: asimokat
+  label:
+    en_US: "IP Invoice Official Fee Audit & LEDES"
+    zh_Hans: "知产账单官费核对与LEDES导出"
+    ja_JP: "知財請求書の庁費用照合・LEDES出力"
+description:
+  human:
+    en_US: "Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
+    zh_Hans: "知产账单官费核对与LEDES导出 — Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
+    ja_JP: "知財請求書の庁費用照合・LEDES出力 — Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
+  llm: "Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
+parameters:
+  - name: agent_ref
+    type: string
+    required: false
+    label:
+      en_US: "Agent Ref"
+    human_description:
+      en_US: "agent_ref"
+    llm_description: "agent_ref"
+    form: llm
+  - name: billed_official_fee
+    type: number
+    required: true
+    label:
+      en_US: "Billed Official Fee"
+    human_description:
+      en_US: "Official government fee amount billed on the invoice"
+    llm_description: "Official government fee amount billed on the invoice"
+    form: llm
+  - name: classes
+    type: number
+    required: true
+    label:
+      en_US: "Classes"
+    human_description:
+      en_US: "Number of Nice classes filed (1-45)"
+    llm_description: "Number of Nice classes filed (1-45)"
+    form: llm
+  - name: client_ref
+    type: string
+    required: false
+    label:
+      en_US: "Client Ref"
+    human_description:
+      en_US: "client_ref"
+    llm_description: "client_ref"
+    form: llm
+  - name: currency
+    type: string
+    required: false
+    label:
+      en_US: "Currency"
+    human_description:
+      en_US: "Optional ISO currency code (defaults to the office official currency)"
+    llm_description: "Optional ISO currency code (defaults to the office official currency)"
+    form: llm
+  - name: disbursements
+    type: number
+    required: false
+    label:
+      en_US: "Disbursements"
+    human_description:
+      en_US: "Optional other disbursements on the invoice"
+    llm_description: "Optional other disbursements on the invoice"
+    form: llm
+  - name: invoice_date
+    type: string
+    required: false
+    label:
+      en_US: "Invoice Date"
+    human_description:
+      en_US: "YYYY-MM-DD"
+    llm_description: "YYYY-MM-DD"
+    form: llm
+  - name: invoice_number
+    type: string
+    required: false
+    label:
+      en_US: "Invoice Number"
+    human_description:
+      en_US: "invoice_number"
+    llm_description: "invoice_number"
+    form: llm
+  - name: mark_or_title
+    type: string
+    required: false
+    label:
+      en_US: "Mark Or Title"
+    human_description:
+      en_US: "mark_or_title"
+    llm_description: "mark_or_title"
+    form: llm
+  - name: office
+    type: select
+    required: true
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "IP office code (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN)"
+    llm_description: "IP office code (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN)"
+    form: llm
+    options:
+      - value: "US"
+        label:
+          en_US: "US"
+      - value: "EM"
+        label:
+          en_US: "EM"
+      - value: "GB"
+        label:
+          en_US: "GB"
+      - value: "TR"
+        label:
+          en_US: "TR"
+      - value: "DE"
+        label:
+          en_US: "DE"
+      - value: "JP"
+        label:
+          en_US: "JP"
+      - value: "CN"
+        label:
+          en_US: "CN"
+      - value: "KR"
+        label:
+          en_US: "KR"
+      - value: "CA"
+        label:
+          en_US: "CA"
+      - value: "AU"
+        label:
+          en_US: "AU"
+      - value: "BR"
+        label:
+          en_US: "BR"
+      - value: "CH"
+        label:
+          en_US: "CH"
+      - value: "IN"
+        label:
+          en_US: "IN"
+  - name: professional_fee
+    type: number
+    required: false
+    label:
+      en_US: "Professional Fee"
+    human_description:
+      en_US: "Optional professional attorney fee on the invoice"
+    llm_description: "Optional professional attorney fee on the invoice"
+    form: llm
+  - name: tariff_option
+    type: string
+    required: false
+    label:
+      en_US: "Tariff Option"
+    human_description:
+      en_US: "Optional filing tariff option ID (e.g. \"base\", \"freeform\", \"online\")"
+    llm_description: "Optional filing tariff option ID (e.g. \"base\", \"freeform\", \"online\")"
+    form: llm
+extra:
+  python:
+    source: tools/ip_invoice_ledes_audit.py

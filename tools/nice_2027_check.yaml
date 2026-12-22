@@ -18,8 +18,8 @@ parameters:
     label:
       en_US: "Terms"
     human_description:
-      en_US: "Goods and services terms (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
-    llm_description: "Goods and services terms (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+      en_US: "Goods and services terms (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Goods and services terms (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
     form: llm
 extra:
   python:

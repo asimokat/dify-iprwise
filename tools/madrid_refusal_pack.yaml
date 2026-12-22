@@ -1,0 +1,62 @@
+identity:
+  name: madrid_refusal_pack
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Refusal Response Pack"
+    zh_Hans: "WIPO马德里驳回应对资料包"
+    ja_JP: "マドプロ暫定拒絶・応答準備パック"
+description:
+  human:
+    en_US: "Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
+    zh_Hans: "WIPO马德里驳回应对资料包 — Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
+    ja_JP: "マドプロ暫定拒絶・応答準備パック — Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
+  llm: "Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
+parameters:
+  - name: irn
+    type: string
+    required: false
+    label:
+      en_US: "Irn"
+    human_description:
+      en_US: "Optional WIPO Madrid International Registration Number (e.g. \"1823456\")"
+    llm_description: "Optional WIPO Madrid International Registration Number (e.g. \"1823456\")"
+    form: llm
+  - name: notification_date
+    type: string
+    required: false
+    label:
+      en_US: "Notification Date"
+    human_description:
+      en_US: "Optional WIPO notification date (YYYY-MM-DD) to override or calculate the rollover deadline"
+    llm_description: "Optional WIPO notification date (YYYY-MM-DD) to override or calculate the rollover deadline"
+    form: llm
+  - name: office
+    type: string
+    required: false
+    label:
+      en_US: "Office"
+    human_description:
+      en_US: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals."
+    llm_description: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals."
+    form: llm
+  - name: refused_terms
+    type: string
+    required: false
+    label:
+      en_US: "Refused Terms"
+    human_description:
+      en_US: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    form: llm
+  - name: target_language
+    type: string
+    required: false
+    label:
+      en_US: "Target Language"
+    human_description:
+      en_US: "Optional MGS target language code (e.g. \"tr\", \"de\", \"fr\", \"es\", \"zh\")"
+    llm_description: "Optional MGS target language code (e.g. \"tr\", \"de\", \"fr\", \"es\", \"zh\")"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_refusal_pack.py

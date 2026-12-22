@@ -45,8 +45,8 @@ parameters:
     label:
       en_US: "Offices"
     human_description:
-      en_US: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
-    llm_description: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+      en_US: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
     form: llm
   - name: origin_agreement_state
     type: boolean

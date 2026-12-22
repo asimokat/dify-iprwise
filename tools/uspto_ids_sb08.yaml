@@ -1,0 +1,26 @@
+identity:
+  name: uspto_ids_sb08
+  author: asimokat
+  label:
+    en_US: "USPTO IDS Citation Formatter (SB/08)"
+    zh_Hans: "美国USPTO IDS引用文献表格（SB/08）"
+    ja_JP: "米国USPTO IDS引用文献フォーム（SB/08）"
+description:
+  human:
+    en_US: "Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
+    zh_Hans: "美国USPTO IDS引用文献表格（SB/08） — Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
+    ja_JP: "米国USPTO IDS引用文献フォーム（SB/08） — Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
+  llm: "Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
+parameters:
+  - name: citations
+    type: string
+    required: true
+    label:
+      en_US: "Citations"
+    human_description:
+      en_US: "List of cited references to categorize and deduplicate (One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages)"
+    llm_description: "List of cited references to categorize and deduplicate (One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages)"
+    form: llm
+extra:
+  python:
+    source: tools/uspto_ids_sb08.py

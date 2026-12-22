@@ -1,6 +1,6 @@
 # IPRwise: Global Trademark, Patent & WIPO IP Intelligence (Dify Tool Plugin)
 
-Connect your Dify Agents, Chatflows, and Workflows to **[IPRwise](https://www.iprwise.com/ai)** with **32 strictly read-only intellectual property tools** covering 191 jurisdictions' national IP laws, international treaty routes, statutory office deadlines, official government trademark filing tariffs, WIPO Madrid/Hague/PCT intelligence, WIPO MGS 24-language official goods and services wording, Nice Classification 2027 checks, European Patent Office (EPO OPS v3.2 / INPADOC) patent family dossiers, United States Patent and Trademark Office (USPTO TSDR, TTAB & Patent File Wrapper) dossiers, and 25,000+ international IP attorneys.
+Connect your Dify Agents, Chatflows, and Workflows to **[IPRwise](https://www.iprwise.com/ai)** with **36 strictly read-only intellectual property tools** covering 191 jurisdictions' national IP laws, international treaty routes, statutory office deadlines, official government trademark filing tariffs, WIPO Madrid/Hague/PCT intelligence, WIPO MGS 24-language official goods and services wording, Nice Classification 2027 checks, European Patent Office (EPO OPS v3.2 / INPADOC) patent family dossiers, United States Patent and Trademark Office (USPTO TSDR, TTAB & Patent File Wrapper) dossiers, and 25,000+ international IP attorneys.
 
 Localized documentation: [Simplified Chinese (`README.zh_Hans.md`)](README.zh_Hans.md) | [Japanese (`README.ja_JP.md`)](README.ja_JP.md) | [Korean (`README.ko_KR.md`)](README.ko_KR.md)
 
@@ -27,15 +27,15 @@ Each tool outputs both a formatted Markdown report (`text`) with official source
 - **Multi-country IP filing strategy Agent:** Combine `filing_routes` (`countries`: `"US, EM, JP, KR, VN"`), `country_ip_facts`, `official_fees` (`offices`: `"US, EM, JP, KR"`, `classes`: `3`), `ip_deadline` (`office`: `"USPTO"`, `event`: `"paris_tm"`, `start_date`: `"2026-09-01"`), and `nice_2027_check`.
 - **Multilingual trademark specification workflow:** Pass English terms to `madrid_goods_services` with `language` (`"zh"`, `"ja"`, `"ko"`, `"de"`, `"fr"`, `"es"`, `"tr"`, etc.) and `office` (`"US"`, `"JP"`, `"CN"`, `"KR"`, `"EM"`) to retrieve official WIPO MGS translations and office-by-office acceptance flags without LLM translation guesswork.
 - **Patent & trademark prosecution workflow:** Query `epo_patent_search` and `epo_patent_dossier` for global INPADOC patent family coverage and legal status, or query `uspto_trademark_status`, `uspto_trademark_proceedings`, `uspto_patent_search`, and `uspto_patent_dossier` for live U.S. federal records.
-- **Provisional refusal triage & local counsel shortlisting:** Combine `madrid_mark`, `madrid_refusals`, `madrid_office_scorecard`, `ip_deadline`, and `find_attorneys`.
+- **Provisional refusal triage & local counsel shortlisting:** Start with `madrid_refusal_pack` (deadline by the rule of the refusing office, wording check, local agent rules and attorneys), then use `madrid_refusals`, `madrid_office_scorecard`, and `find_attorneys` to widen the search. Reply periods differ by office (15 days in China, 6 months in the United States), so never apply one fixed period.
 
-## Complete List of 32 Read-Only Tools
+## Complete List of 36 Read-Only Tools
 
 - **Jurisdiction Rules, Treaties & Directory (7):** `country_ip_facts`, `filing_routes`, `find_attorneys`, `attorney_profile`, `open_tasks`, `ip_news`, `nice_2027_check`
-- **Deterministic Calculators (2):** `ip_deadline` (12 offices: `CNIPA`, `JPO`, `KIPO`, `USPTO`, `EPO`, `EUIPO`, `TR`, `WIPO`, `UKIPO`, `DPMA`, `CIPO`, `IPAU`), `official_fees` (13 offices + WIPO Madrid CHF total)
+- **Deterministic Calculators & Invoice Audit (3):** `ip_deadline` (12 offices: `CNIPA`, `JPO`, `KIPO`, `USPTO`, `EPO`, `EUIPO`, `TR`, `WIPO`, `UKIPO`, `DPMA`, `CIPO`, `IPAU`), `official_fees` (13 offices + WIPO Madrid CHF total), `ip_invoice_ledes_audit`
 - **EPO Open Patent Services v3.2 & INPADOC (2):** `epo_patent_search`, `epo_patent_dossier`
-- **Official USPTO TSDR, TTAB & Patent File Wrapper (4):** `uspto_trademark_status`, `uspto_trademark_proceedings`, `uspto_patent_search`, `uspto_patent_dossier`
-- **WIPO Madrid, Hague & PCT Intelligence (12):** `madrid_mark`, `madrid_refusals`, `madrid_office_scorecard`, `madrid_top_representatives`, `goods_services_terms`, `madrid_goods_services`, `competitor_filings`, `brand_expansions`, `non_use_candidates`, `hague_designs`, `pct_national_phase_leads`, `pct_applicant_tracker`
+- **Official USPTO TSDR, TTAB & Patent File Wrapper (5):** `uspto_trademark_status`, `uspto_trademark_proceedings`, `uspto_patent_search`, `uspto_patent_dossier`, `uspto_ids_sb08`
+- **WIPO Madrid, Hague & PCT Intelligence (14):** `madrid_mark`, `madrid_refusals`, `madrid_refusal_pack`, `madrid_logo_search`, `madrid_office_scorecard`, `madrid_top_representatives`, `goods_services_terms`, `madrid_goods_services`, `competitor_filings`, `brand_expansions`, `non_use_candidates`, `hague_designs`, `pct_national_phase_leads`, `pct_applicant_tracker`
 - **Member Jurisdiction & Brand Watch (5):** `domain_gaps`, `madrid_renewals`, `madrid_office_leads`, `madrid_portfolio`, `mark_watch_matches`
 
 ## Source Repository, Privacy & Disclaimer

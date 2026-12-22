@@ -18,8 +18,8 @@ parameters:
     label:
       en_US: "Countries"
     human_description:
-      en_US: "Countries to compare (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
-    llm_description: "Countries to compare (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+      en_US: "Countries to compare (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Countries to compare (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
     form: llm
 extra:
   python:

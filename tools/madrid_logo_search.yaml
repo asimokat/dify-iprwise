@@ -1,0 +1,72 @@
+identity:
+  name: madrid_logo_search
+  author: asimokat
+  label:
+    en_US: "WIPO Madrid Logo Search (Vienna Codes)"
+    zh_Hans: "WIPO马德里图形商标检索（维也纳分类）"
+    ja_JP: "マドプロ図形商標検索（ウィーン分類）"
+description:
+  human:
+    en_US: "Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    zh_Hans: "WIPO马德里图形商标检索（维也纳分类） — Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    ja_JP: "マドプロ図形商標検索（ウィーン分類） — Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+  llm: "Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+parameters:
+  - name: classes
+    type: string
+    required: false
+    label:
+      en_US: "Classes"
+    human_description:
+      en_US: "Optional Nice classes (1-45) (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Optional Nice classes (1-45) (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Rows to return (default 20, at most 50)"
+    llm_description: "Rows to return (default 20, at most 50)"
+    form: llm
+  - name: offices
+    type: string
+    required: false
+    label:
+      en_US: "Offices"
+    human_description:
+      en_US: "Optional designated office codes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Optional designated office codes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    form: llm
+  - name: scope
+    type: select
+    required: false
+    label:
+      en_US: "Scope"
+    human_description:
+      en_US: "Search window: 35d (new), 210d (7-month stored logo archive, default), or archive (full historical registry)"
+    llm_description: "Search window: 35d (new), 210d (7-month stored logo archive, default), or archive (full historical registry)"
+    form: llm
+    options:
+      - value: "35d"
+        label:
+          en_US: "35d"
+      - value: "210d"
+        label:
+          en_US: "210d"
+      - value: "archive"
+        label:
+          en_US: "archive"
+  - name: vienna_codes
+    type: string
+    required: true
+    label:
+      en_US: "Vienna Codes"
+    human_description:
+      en_US: "Vienna Classification codes such as \"26.01.03\" or \"26.01\" (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Vienna Classification codes such as \"26.01.03\" or \"26.01\" (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    form: llm
+extra:
+  python:
+    source: tools/madrid_logo_search.py

@@ -45,8 +45,8 @@ parameters:
     label:
       en_US: "Terms"
     human_description:
-      en_US: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
-    llm_description: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+      en_US: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "English MGS terms or Nice basic numbers (6 digits, for example \"050029\") (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
     form: llm
 extra:
   python:

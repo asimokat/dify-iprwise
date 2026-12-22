@@ -24,7 +24,7 @@ def validate_api_key(api_key: str) -> None:
             headers={
                 "Authorization": f"Bearer {key}",
                 "Accept": "application/json",
-                "User-Agent": "iprwise-dify/1.4.1",
+                "User-Agent": "iprwise-dify/1.5.0",
             },
             timeout=(10, 20),
         )
@@ -54,9 +54,23 @@ def parse_str_list(raw: Any) -> list[str] | None:
                 return items or None
         except ValueError:
             pass
-    parts = [p.strip() for chunk in s.splitlines() for p in chunk.split(",")]
+    # Goods and services wording often contains commas; semicolons then separate the entries.
+    separator = ";" if ";" in s else ","
+    parts = [p.strip() for chunk in s.splitlines() for p in chunk.split(separator)]
     items = [p for p in parts if p]
     return items or None
+
+
+# A JSON array of objects, or plain text with one entry per line, stored under main_key.
+def parse_object_list(raw: Any, main_key: str) -> list[dict[str, Any]] | None:
+    if isinstance(raw, str) and raw.strip().startswith("["):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            pass
+    entries = raw if isinstance(raw, list) else str(raw or "").splitlines()
+    items = [e if isinstance(e, dict) else {main_key: str(e).strip()} for e in entries]
+    return [i for i in items if i.get(main_key)] or None
 
 
 def parse_int_list(raw: Any) -> list[int] | None:
@@ -84,7 +98,7 @@ def call_iprwise_tool(api_key: str, tool_name: str, payload: dict[str, Any]) -> 
                 "Authorization": f"Bearer {key}",
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "iprwise-dify/1.4.1",
+                "User-Agent": "iprwise-dify/1.5.0",
             },
             timeout=REQUEST_TIMEOUT,
         )

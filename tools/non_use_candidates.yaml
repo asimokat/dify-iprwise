@@ -18,8 +18,8 @@ parameters:
     label:
       en_US: "Classes"
     human_description:
-      en_US: "Only marks in these Nice classes (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
-    llm_description: "Only marks in these Nice classes (Provide comma-separated values or a JSON array, e.g. US, EM, JP)"
+      en_US: "Only marks in these Nice classes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+    llm_description: "Only marks in these Nice classes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
     form: llm
   - name: limit
     type: number
