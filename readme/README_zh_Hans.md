@@ -12,4 +12,4 @@
 
 - **出站域名要求：** Dify 实例需允许 HTTPS 访问 `https://www.iprwise.com`。
 - **插件开源仓库：** https://github.com/asimokat/dify-iprwise
-- **隐私政策：** [PRIVACY.md](PRIVACY.md) · https://www.iprwise.com/privacy · 联系邮箱：`info@iprwise.com`
+- **隐私政策：** [PRIVACY.md](../PRIVACY.md) · https://www.iprwise.com/privacy · 联系邮箱：`info@iprwise.com`

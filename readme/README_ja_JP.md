@@ -12,4 +12,4 @@ Difyのエージェント（Agent）・チャットフロー・ワークフロ�
 
 - **通信先ドメイン：** `https://www.iprwise.com`（HTTPS 443）
 - **ソースリポジトリ：** https://github.com/asimokat/dify-iprwise
-- **プライバシーポリシー：** [PRIVACY.md](PRIVACY.md) · https://www.iprwise.com/privacy · 連絡先：`info@iprwise.com`
+- **プライバシーポリシー：** [PRIVACY.md](../PRIVACY.md) · https://www.iprwise.com/privacy · 連絡先：`info@iprwise.com`

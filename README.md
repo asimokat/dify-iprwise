@@ -2,7 +2,7 @@
 
 Connect your Dify Agents, Chatflows, and Workflows to **[IPRwise](https://www.iprwise.com/ai)** with **36 strictly read-only intellectual property tools** covering 191 jurisdictions' national IP laws, international treaty routes, statutory office deadlines, official government trademark filing tariffs, WIPO Madrid/Hague/PCT intelligence, WIPO MGS 24-language official goods and services wording, Nice Classification 2027 checks, European Patent Office (EPO OPS v3.2 / INPADOC) patent family dossiers, United States Patent and Trademark Office (USPTO TSDR, TTAB & Patent File Wrapper) dossiers, and 25,000+ international IP attorneys.
 
-Localized documentation: [Simplified Chinese (`README.zh_Hans.md`)](README.zh_Hans.md) | [Japanese (`README.ja_JP.md`)](README.ja_JP.md) | [Korean (`README.ko_KR.md`)](README.ko_KR.md)
+Localized documentation: [Simplified Chinese](readme/README_zh_Hans.md) | [Japanese](readme/README_ja_JP.md) | [Korean](readme/README_ko_KR.md)
 
 ## Setup & Configuration
 

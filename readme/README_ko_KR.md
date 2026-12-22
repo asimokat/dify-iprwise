@@ -9,4 +9,4 @@ Dify 에이전트(Agent), 챗플로우 및 워크플로우에서 **[IPRwise](htt
 3. Dify 플러그인 인증 창에 `iprw_key_...` 를 입력합니다(무료 계정 일일 300회 호출 가능).
 
 - **소스 저장소:** https://github.com/asimokat/dify-iprwise
-- **개인정보 처리방침:** [PRIVACY.md](PRIVACY.md) · https://www.iprwise.com/privacy · 문의: `info@iprwise.com`
+- **개인정보 처리방침:** [PRIVACY.md](../PRIVACY.md) · https://www.iprwise.com/privacy · 문의: `info@iprwise.com`
