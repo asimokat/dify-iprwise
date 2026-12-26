@@ -2,14 +2,14 @@ identity:
   name: ip_news
   author: asimokat
   label:
-    en_US: "IP Office Announcements Radar"
-    zh_Hans: "全球知产局官方公告雷达"
-    ja_JP: "各国特許庁公式アナウンス照会"
+    en_US: "IP Office News"
+    zh_Hans: "知识产权局公告"
+    ja_JP: "知財庁ニュース"
 description:
   human:
-    en_US: "Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
-    zh_Hans: "全球知产局官方公告雷达 — Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
-    ja_JP: "各国特許庁公式アナウンス照会 — Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
+    en_US: "Recent official announcements of IP offices: fee changes, new laws, treaty accessions, practice changes and warnings, each with its official source."
+    zh_Hans: "各知识产权局近期的官方公告：收费调整、新法规、条约加入、实务变化和警示，每条均附官方来源。"
+    ja_JP: "各国知財庁の最近の公式発表を表示します。料金改定、新法、条約加盟、実務変更、注意喚起に、それぞれ公式情報源が付きます。"
   llm: "Recent official announcements from IP offices collected by IPRwise IP Radar: fee changes, new laws and rules, treaty accessions, practice and e-filing changes, decisions, events and warnings. Each item has the office, publication date, a summary, the effective date where one applies (with the quote that states it) and the official source link. Filter by office (country, or WIPO, EUIPO, EPO), by type, or only changes that take effect from today on. Summaries in en, tr, de, fr, es, it, pt, zh-Hans or zh-Hant."
 parameters:
   - name: language
@@ -17,103 +17,163 @@ parameters:
     required: false
     label:
       en_US: "Language"
+      zh_Hans: "语言"
+      ja_JP: "言語"
     human_description:
       en_US: "Language of titles and summaries (default en)"
+      zh_Hans: "标题和摘要的语言（默认 en）"
+      ja_JP: "見出しと要約の言語（既定は en）"
     llm_description: "Language of titles and summaries (default en)"
     form: llm
     options:
       - value: "en"
         label:
-          en_US: "en"
+          en_US: "English"
+          zh_Hans: "英语"
+          ja_JP: "英語"
       - value: "tr"
         label:
-          en_US: "tr"
+          en_US: "Turkish"
+          zh_Hans: "土耳其语"
+          ja_JP: "トルコ語"
       - value: "de"
         label:
-          en_US: "de"
+          en_US: "German"
+          zh_Hans: "德语"
+          ja_JP: "ドイツ語"
       - value: "fr"
         label:
-          en_US: "fr"
+          en_US: "French"
+          zh_Hans: "法语"
+          ja_JP: "フランス語"
       - value: "es"
         label:
-          en_US: "es"
+          en_US: "Spanish"
+          zh_Hans: "西班牙语"
+          ja_JP: "スペイン語"
       - value: "it"
         label:
-          en_US: "it"
+          en_US: "Italian"
+          zh_Hans: "意大利语"
+          ja_JP: "イタリア語"
       - value: "pt"
         label:
-          en_US: "pt"
+          en_US: "Portuguese"
+          zh_Hans: "葡萄牙语"
+          ja_JP: "ポルトガル語"
       - value: "zh-Hans"
         label:
-          en_US: "zh-Hans"
+          en_US: "Chinese (simplified)"
+          zh_Hans: "简体中文"
+          ja_JP: "中国語（簡体字）"
       - value: "zh-Hant"
         label:
-          en_US: "zh-Hant"
+          en_US: "Chinese (traditional)"
+          zh_Hans: "繁体中文"
+          ja_JP: "中国語（繁体字）"
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Items to return (default 10)"
+      zh_Hans: "返回条数（默认 10）"
+      ja_JP: "返す件数（既定は 10）"
     llm_description: "Items to return (default 10)"
     form: llm
+    min: 1
+    max: 20
   - name: office
     type: string
     required: false
     label:
-      en_US: "Office"
+      en_US: "Office or Country"
+      zh_Hans: "主管局或国家"
+      ja_JP: "官庁または国"
     human_description:
       en_US: "Country name or ISO code, or WIPO, EUIPO, EPO"
+      zh_Hans: "国家名称或 ISO 代码，或 WIPO、EUIPO、EPO"
+      ja_JP: "国名または ISO コード、もしくは WIPO、EUIPO、EPO"
     llm_description: "Country name or ISO code, or WIPO, EUIPO, EPO"
     form: llm
   - name: type
     type: select
     required: false
     label:
-      en_US: "Type"
+      en_US: "Kind of Announcement"
+      zh_Hans: "公告类型"
+      ja_JP: "発表の種類"
     human_description:
       en_US: "Kind of announcement (default any)"
+      zh_Hans: "公告类型（默认 any，不限）"
+      ja_JP: "発表の種類（既定は any、指定なし）"
     llm_description: "Kind of announcement (default any)"
     form: llm
     options:
       - value: "any"
         label:
-          en_US: "any"
+          en_US: "Any"
+          zh_Hans: "不限"
+          ja_JP: "指定なし"
       - value: "fee_change"
         label:
-          en_US: "fee_change"
+          en_US: "Fee change"
+          zh_Hans: "收费调整"
+          ja_JP: "料金改定"
       - value: "membership"
         label:
-          en_US: "membership"
+          en_US: "Treaty membership"
+          zh_Hans: "条约加入"
+          ja_JP: "条約加盟"
       - value: "law"
         label:
-          en_US: "law"
+          en_US: "Law or regulation"
+          zh_Hans: "法律法规"
+          ja_JP: "法令"
       - value: "practice"
         label:
-          en_US: "practice"
+          en_US: "Practice change"
+          zh_Hans: "实务变化"
+          ja_JP: "実務変更"
       - value: "systems"
         label:
-          en_US: "systems"
+          en_US: "E-filing and systems"
+          zh_Hans: "电子申请与系统"
+          ja_JP: "電子出願とシステム"
       - value: "decision"
         label:
-          en_US: "decision"
+          en_US: "Decision"
+          zh_Hans: "决定"
+          ja_JP: "決定"
       - value: "event"
         label:
-          en_US: "event"
+          en_US: "Event"
+          zh_Hans: "活动"
+          ja_JP: "イベント"
       - value: "warning"
         label:
-          en_US: "warning"
+          en_US: "Warning"
+          zh_Hans: "警示"
+          ja_JP: "注意喚起"
       - value: "other"
         label:
-          en_US: "other"
+          en_US: "Other"
+          zh_Hans: "其他"
+          ja_JP: "その他"
   - name: upcoming_only
     type: boolean
     required: false
     label:
-      en_US: "Upcoming Only"
+      en_US: "Upcoming Changes Only"
+      zh_Hans: "仅限今后生效"
+      ja_JP: "今後発効するもののみ"
     human_description:
       en_US: "Only items whose effective date is today or later"
+      zh_Hans: "仅限今天或之后生效的公告"
+      ja_JP: "発効日が本日以降のもののみ"
     llm_description: "Only items whose effective date is today or later"
     form: llm
 extra:

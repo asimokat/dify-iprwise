@@ -3,23 +3,27 @@ identity:
   author: asimokat
   label:
     en_US: "IP Attorney Directory Profile"
-    zh_Hans: "知产律师名录详情查询"
-    ja_JP: "知財代理人プロフィール詳細"
+    zh_Hans: "知识产权律师名录资料"
+    ja_JP: "知財代理人プロフィール"
 description:
   human:
-    en_US: "One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
-    zh_Hans: "知产律师名录详情查询 — One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
-    ja_JP: "知財代理人プロフィール詳細 — One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
+    en_US: "Opens one public profile of the IPRwise directory: name, firm, practice, city, website and whether it belongs to a verified IPRwise member."
+    zh_Hans: "打开 IPRwise 名录中的一份公开资料：姓名、事务所、业务领域、城市、网站，以及是否为经核验的 IPRwise 会员。"
+    ja_JP: "IPRwise ディレクトリの公開プロフィールを一件表示します。氏名、事務所、取扱分野、都市、ウェブサイト、確認済みの IPRwise 会員かどうかがわかります。"
   llm: "One public IPRwise directory profile by its slug (from find_attorneys): name, firm, role, practice, city, country, website and whether it is a verified IPRwise member, with the profile link where the user can send an instruction. Removed profiles are never returned."
 parameters:
   - name: slug
     type: string
     required: true
     label:
-      en_US: "Slug"
+      en_US: "Profile Slug"
+      zh_Hans: "资料标识（slug）"
+      ja_JP: "プロフィールの識別名（slug）"
     human_description:
-      en_US: "Profile slug, for example \"jane-doe-2\""
-    llm_description: "Profile slug, for example \"jane-doe-2\""
+      en_US: "Profile slug from the links find_attorneys returns, for example \"jane-doe-2\""
+      zh_Hans: "find_attorneys 返回的链接中的资料标识（slug），例如 \"jane-doe-2\""
+      ja_JP: "find_attorneys が返すリンクに含まれるプロフィールの識別名（slug）。例: \"jane-doe-2\""
+    llm_description: "Profile slug from the links find_attorneys returns, for example \"jane-doe-2\""
     form: llm
 extra:
   python:

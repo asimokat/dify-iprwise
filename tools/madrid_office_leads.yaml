@@ -2,134 +2,200 @@ identity:
   name: madrid_office_leads
   author: asimokat
   label:
-    en_US: "Daily National IP Office Digest"
-    zh_Hans: "本国知产局马德里每日动态摘要"
-    ja_JP: "自国官庁マドプロ日次ダイジェスト"
+    en_US: "Madrid Lists for Your Office"
+    zh_Hans: "本国主管局马德里名单"
+    ja_JP: "自国官庁のマドプロ一覧"
 description:
   human:
-    en_US: "Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    zh_Hans: "本国知产局马德里每日动态摘要 — Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    ja_JP: "自国官庁マドプロ日次ダイジェスト — Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    en_US: "Daily lists from WIPO's Madrid data for your office: lapsed marks, transformation, open priority, use declarations, ownership changes and foreign firms. Member tool: it shows the office of the country in your IPRwise profile, and only the first 10 rows until the profile is verified."
+    zh_Hans: "来自 WIPO 马德里数据的本国主管局每日名单：失效商标、转换为国家申请、优先权期内商标、使用声明、权利人变更和外国事务所。会员工具：仅显示您 IPRwise 资料中所在国家的主管局；资料经核验前只显示前 10 行。"
+    ja_JP: "WIPO のマドプロデータから、自国官庁に関する日次一覧を表示します。失効した商標、国内出願への変更、優先期間内の商標、使用宣誓、名義変更、海外の事務所が対象です。会員向けツールで、対象は IPRwise プロフィールの国の官庁です。プロフィールが確認されるまでは最初の 10 件だけ表示されます。"
   llm: "Daily lists from WIPO's Madrid data for the member's own office, as on the iprwise.com tools pages: lapsed (marks that just lost protection there: not renewed, refused for good, invalidated, renounced, basic mark fell); transformation (international registrations cancelled after the basic mark fell, 3 months to file national applications keeping the date); priority (new international registrations that have not designated the office while the 6-month Paris priority is still open); declarations (US Section 71 and Philippine use declarations coming due); ownership_changes (holder and representative changes; with query, all offices); inbound_firms (foreign firms sending the most marks into the office, with their clients). Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
 parameters:
   - name: change_type
     type: select
     required: false
     label:
-      en_US: "Change Type"
+      en_US: "Kind of Change"
+      zh_Hans: "变更类型"
+      ja_JP: "変更の種類"
     human_description:
-      en_US: "ownership_changes only"
-    llm_description: "ownership_changes only"
+      en_US: "ownership_changes only: holder or representative changes"
+      zh_Hans: "仅用于 ownership_changes：权利人变更或代理人变更"
+      ja_JP: "ownership_changes のみ: 名義人の変更または代理人の変更"
+    llm_description: "ownership_changes only: holder or representative changes"
     form: llm
     options:
       - value: "holder"
         label:
-          en_US: "holder"
+          en_US: "Holder"
+          zh_Hans: "权利人"
+          ja_JP: "名義人"
       - value: "representative"
         label:
-          en_US: "representative"
+          en_US: "Representative"
+          zh_Hans: "代理人"
+          ja_JP: "代理人"
   - name: kind
     type: select
     required: false
     label:
-      en_US: "Kind"
+      en_US: "Reason for Lapse"
+      zh_Hans: "失效原因"
+      ja_JP: "失効の理由"
     human_description:
       en_US: "lapsed only: not renewed (REN2), dropped at renewal (REN3), refusal confirmed (R18NT), refused by later decision (FDNT), final refusal (FINT), invalidated (INNT), renounced (RNN), cancelled by holder (RAN), basic mark fell (CBNT)"
+      zh_Hans: "仅用于 lapsed：未续展（REN2）、续展时放弃（REN3）、驳回已确认（R18NT）、后续决定驳回（FDNT）、最终驳回（FINT）、已宣告无效（INNT）、已放弃（RNN）、权利人注销（RAN）、基础商标失效（CBNT）"
+      ja_JP: "lapsed のみ: 更新なし（REN2）、更新時に放棄（REN3）、拒絶確定（R18NT）、その後の決定による拒絶（FDNT）、最終拒絶（FINT）、無効（INNT）、放棄（RNN）、名義人による取消（RAN）、基礎商標の失効（CBNT）"
     llm_description: "lapsed only: not renewed (REN2), dropped at renewal (REN3), refusal confirmed (R18NT), refused by later decision (FDNT), final refusal (FINT), invalidated (INNT), renounced (RNN), cancelled by holder (RAN), basic mark fell (CBNT)"
     form: llm
     options:
       - value: "REN2"
         label:
-          en_US: "REN2"
+          en_US: "Not renewed"
+          zh_Hans: "未续展"
+          ja_JP: "更新なし"
       - value: "REN3"
         label:
-          en_US: "REN3"
+          en_US: "Dropped at renewal"
+          zh_Hans: "续展时放弃"
+          ja_JP: "更新時に放棄"
       - value: "R18NT"
         label:
-          en_US: "R18NT"
+          en_US: "Refusal confirmed"
+          zh_Hans: "驳回已确认"
+          ja_JP: "拒絶確定"
       - value: "FDNT"
         label:
-          en_US: "FDNT"
+          en_US: "Refused by a later decision"
+          zh_Hans: "后续决定驳回"
+          ja_JP: "その後の決定による拒絶"
       - value: "FINT"
         label:
-          en_US: "FINT"
+          en_US: "Final refusal"
+          zh_Hans: "最终驳回"
+          ja_JP: "最終拒絶"
       - value: "INNT"
         label:
-          en_US: "INNT"
+          en_US: "Invalidated"
+          zh_Hans: "已宣告无效"
+          ja_JP: "無効"
       - value: "RNN"
         label:
-          en_US: "RNN"
+          en_US: "Renounced"
+          zh_Hans: "已放弃"
+          ja_JP: "放棄"
       - value: "RAN"
         label:
-          en_US: "RAN"
+          en_US: "Cancelled by the holder"
+          zh_Hans: "权利人注销"
+          ja_JP: "名義人による取消"
       - value: "CBNT"
         label:
-          en_US: "CBNT"
+          en_US: "Basic mark fell"
+          zh_Hans: "基础商标失效"
+          ja_JP: "基礎商標の失効"
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
   - name: list
     type: select
     required: true
     label:
       en_US: "List"
+      zh_Hans: "名单"
+      ja_JP: "一覧の種類"
     human_description:
-      en_US: "Which list"
-    llm_description: "Which list"
+      en_US: "Which list to return"
+      zh_Hans: "要返回的名单"
+      ja_JP: "表示する一覧"
+    llm_description: "Which list to return"
     form: llm
     options:
       - value: "lapsed"
         label:
-          en_US: "lapsed"
+          en_US: "Lapsed marks"
+          zh_Hans: "失效商标"
+          ja_JP: "失効した商標"
       - value: "transformation"
         label:
-          en_US: "transformation"
+          en_US: "Transformation into national applications"
+          zh_Hans: "转换为国家申请"
+          ja_JP: "国内出願への変更"
       - value: "priority"
         label:
-          en_US: "priority"
+          en_US: "Priority still open"
+          zh_Hans: "优先权期内的商标"
+          ja_JP: "優先期間内の商標"
       - value: "declarations"
         label:
-          en_US: "declarations"
+          en_US: "Use declarations due"
+          zh_Hans: "到期的使用声明"
+          ja_JP: "期限の近い使用宣誓"
       - value: "ownership_changes"
         label:
-          en_US: "ownership_changes"
+          en_US: "Holder and representative changes"
+          zh_Hans: "权利人与代理人变更"
+          ja_JP: "名義人・代理人の変更"
       - value: "inbound_firms"
         label:
-          en_US: "inbound_firms"
+          en_US: "Foreign firms filing here"
+          zh_Hans: "向本国申请的外国事务所"
+          ja_JP: "自国に出願する海外の事務所"
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Firm or Holder"
+      zh_Hans: "事务所或权利人"
+      ja_JP: "事務所または名義人"
     human_description:
       en_US: "ownership_changes only: firm or holder name (searches all offices)"
+      zh_Hans: "仅用于 ownership_changes：事务所或权利人名称（检索所有主管局）"
+      ja_JP: "ownership_changes のみ: 事務所または名義人の名称（全官庁を検索）"
     llm_description: "ownership_changes only: firm or holder name (searches all offices)"
     form: llm
   - name: status
     type: select
     required: false
     label:
-      en_US: "Status"
+      en_US: "Declaration Window"
+      zh_Hans: "声明窗口期状态"
+      ja_JP: "宣誓期間の状態"
     human_description:
       en_US: "declarations only: window open, grace period or opens soon"
+      zh_Hans: "仅用于 declarations：窗口期已开启、宽限期或即将开启"
+      ja_JP: "declarations のみ: 提出期間中、猶予期間、まもなく開始"
     llm_description: "declarations only: window open, grace period or opens soon"
     form: llm
     options:
       - value: "open"
         label:
-          en_US: "open"
+          en_US: "Window open"
+          zh_Hans: "窗口期已开启"
+          ja_JP: "提出期間中"
       - value: "grace"
         label:
-          en_US: "grace"
+          en_US: "Grace period"
+          zh_Hans: "宽限期"
+          ja_JP: "猶予期間"
       - value: "soon"
         label:
-          en_US: "soon"
+          en_US: "Opens soon"
+          zh_Hans: "即将开启"
+          ja_JP: "まもなく開始"
 extra:
   python:
     source: tools/madrid_office_leads.py

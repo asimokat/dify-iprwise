@@ -2,146 +2,259 @@ identity:
   name: ip_deadline
   author: asimokat
   label:
-    en_US: "Statutory IP Deadline Calculator"
-    zh_Hans: "12大知产局法定绝限计算器"
-    ja_JP: "主要12庁・法定期限計算機"
+    en_US: "IP Deadline Calculator"
+    zh_Hans: "知识产权期限计算"
+    ja_JP: "知財期限計算"
 description:
   human:
-    en_US: "Calculates the last day of a statutory IP period at an office, with the legal rule and the closure calendar source. Events: paris_tm (trademark priority, 6 months), paris_pt (patent priority, 12 months), pct (national phase, 30 or 31 months by office), uspto_oa_3, epo_r71_4, madrid_ref_2 (reply to a WIPO Madrid provisional refusal: each office has its own period, for example 15 days at CNIPA, 2 months at EUIPO, 6 months at USPTO; also give start_date_type and refusal_basis when known, they change the last day), tm_renewal_6, custom (give months). Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU; EPO and WIPO have no madrid_ref_2. As on iprwise.com/deadline-calculator, the months are added to the start date (end-of-month rule), then the date moves past weekends and the office's official closure days. Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
-    zh_Hans: "12大知产局法定绝限计算器 — Calculates the last day of a statutory IP period at an office, with the legal rule and the closure calendar source. Events: paris_tm (trademark priority, 6 months), paris_pt (patent priority, 12 months), pct (national phase, 30 or 31 months by office), uspto_oa_3, epo_r71_4, madrid_ref_2 (reply to a WIPO Madrid provisional refusal: each office has its own period, for example 15 days at CNIPA, 2 months at EUIPO, 6 months at USPTO; also give start_date_type and refusal_basis when known, they change the last day), tm_renewal_6, custom (give months). Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU; EPO and WIPO have no madrid_ref_2. As on iprwise.com/deadline-calculator, the months are added to the start date (end-of-month rule), then the date moves past weekends and the office's official closure days. Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
-    ja_JP: "主要12庁・法定期限計算機 — Calculates the last day of a statutory IP period at an office, with the legal rule and the closure calendar source. Events: paris_tm (trademark priority, 6 months), paris_pt (patent priority, 12 months), pct (national phase, 30 or 31 months by office), uspto_oa_3, epo_r71_4, madrid_ref_2 (reply to a WIPO Madrid provisional refusal: each office has its own period, for example 15 days at CNIPA, 2 months at EUIPO, 6 months at USPTO; also give start_date_type and refusal_basis when known, they change the last day), tm_renewal_6, custom (give months). Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU; EPO and WIPO have no madrid_ref_2. As on iprwise.com/deadline-calculator, the months are added to the start date (end-of-month rule), then the date moves past weekends and the office's official closure days. Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
+    en_US: "Calculates the last day of a statutory period at 12 offices and moves it past weekends and official closure days. For a Madrid refusal, state the type of the start date and the basis of the refusal: both change the last day."
+    zh_Hans: "计算 12 个主管局法定期限的最后一日，遇周末和官方休局日顺延。对于马德里驳回，请注明起算日类型和驳回依据：两者都会改变最后一日。"
+    ja_JP: "12 の官庁の法定期間について最終日を計算し、週末と公式の閉庁日の後に繰り下げます。マドプロの拒絶通報では、起算日の種類と拒絶の根拠を指定してください。どちらも最終日を変えます。"
   llm: "Calculates the last day of a statutory IP period at an office, with the legal rule and the closure calendar source. Events: paris_tm (trademark priority, 6 months), paris_pt (patent priority, 12 months), pct (national phase, 30 or 31 months by office), uspto_oa_3, epo_r71_4, madrid_ref_2 (reply to a WIPO Madrid provisional refusal: each office has its own period, for example 15 days at CNIPA, 2 months at EUIPO, 6 months at USPTO; also give start_date_type and refusal_basis when known, they change the last day), tm_renewal_6, custom (give months). Offices: USPTO, EPO, EUIPO, TR (TÜRKPATENT), WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU; EPO and WIPO have no madrid_ref_2. As on iprwise.com/deadline-calculator, the months are added to the start date (end-of-month rule), then the date moves past weekends and the office's official closure days. Where an office has not published its closure days for a year, only weekends are skipped and the answer says so."
 parameters:
   - name: event
     type: select
     required: true
     label:
-      en_US: "Event"
+      en_US: "Kind of Period"
+      zh_Hans: "期限类型"
+      ja_JP: "期間の種類"
     human_description:
       en_US: "Kind of period"
+      zh_Hans: "期限类型"
+      ja_JP: "期間の種類"
     llm_description: "Kind of period"
     form: llm
     options:
       - value: "paris_tm"
         label:
-          en_US: "paris_tm"
+          en_US: "Trademark priority (6 months)"
+          zh_Hans: "商标优先权（6 个月）"
+          ja_JP: "商標の優先権（6 か月）"
       - value: "paris_pt"
         label:
-          en_US: "paris_pt"
+          en_US: "Patent priority (12 months)"
+          zh_Hans: "专利优先权（12 个月）"
+          ja_JP: "特許の優先権（12 か月）"
       - value: "pct"
         label:
-          en_US: "pct"
+          en_US: "PCT national phase (30 or 31 months)"
+          zh_Hans: "进入 PCT 国家阶段（30 或 31 个月）"
+          ja_JP: "PCT 国内移行（30 か月または 31 か月）"
       - value: "uspto_oa_3"
         label:
-          en_US: "uspto_oa_3"
+          en_US: "Reply to a USPTO office action (3 months)"
+          zh_Hans: "答复 USPTO 审查意见（3 个月）"
+          ja_JP: "USPTO の拒絶理由通知への応答（3 か月）"
       - value: "epo_r71_4"
         label:
-          en_US: "epo_r71_4"
+          en_US: "Reply under EPO Rule 71(3) (4 months)"
+          zh_Hans: "按 EPO 细则 71(3) 答复（4 个月）"
+          ja_JP: "EPO 規則 71(3) への応答（4 か月）"
       - value: "madrid_ref_2"
         label:
-          en_US: "madrid_ref_2"
+          en_US: "Reply to a Madrid provisional refusal"
+          zh_Hans: "答复马德里临时驳回"
+          ja_JP: "マドプロ暫定拒絶通報への応答"
       - value: "tm_renewal_6"
         label:
-          en_US: "tm_renewal_6"
+          en_US: "Trademark renewal grace period (6 months)"
+          zh_Hans: "商标续展宽展期（6 个月）"
+          ja_JP: "商標更新の猶予期間（6 か月）"
       - value: "custom"
         label:
-          en_US: "custom"
+          en_US: "Your own number of months"
+          zh_Hans: "自定义月数"
+          ja_JP: "任意の月数"
   - name: months
     type: number
     required: false
     label:
       en_US: "Months"
+      zh_Hans: "月数"
+      ja_JP: "月数"
     human_description:
       en_US: "Number of months, only for event \"custom\""
+      zh_Hans: "月数，仅用于期限类型 \"custom\""
+      ja_JP: "月数。期間の種類が \"custom\" の場合のみ"
     llm_description: "Number of months, only for event \"custom\""
     form: llm
+    min: 1
+    max: 240
   - name: office
     type: select
     required: true
     label:
       en_US: "Office"
+      zh_Hans: "主管局"
+      ja_JP: "官庁"
     human_description:
       en_US: "Office code"
+      zh_Hans: "主管局代码"
+      ja_JP: "官庁コード"
     llm_description: "Office code"
     form: llm
     options:
       - value: "USPTO"
         label:
-          en_US: "USPTO"
+          en_US: "USPTO (United States)"
+          zh_Hans: "USPTO（美国）"
+          ja_JP: "USPTO（米国）"
       - value: "EPO"
         label:
-          en_US: "EPO"
+          en_US: "EPO (European patents)"
+          zh_Hans: "EPO（欧洲专利）"
+          ja_JP: "EPO（欧州特許）"
       - value: "EUIPO"
         label:
-          en_US: "EUIPO"
+          en_US: "EUIPO (European Union)"
+          zh_Hans: "EUIPO（欧盟）"
+          ja_JP: "EUIPO（欧州連合）"
       - value: "TR"
         label:
-          en_US: "TR"
+          en_US: "TÜRKPATENT (Türkiye)"
+          zh_Hans: "TÜRKPATENT（土耳其）"
+          ja_JP: "TÜRKPATENT（トルコ）"
       - value: "WIPO"
         label:
           en_US: "WIPO"
+          zh_Hans: "WIPO"
+          ja_JP: "WIPO"
       - value: "UKIPO"
         label:
-          en_US: "UKIPO"
+          en_US: "UKIPO (United Kingdom)"
+          zh_Hans: "UKIPO（英国）"
+          ja_JP: "UKIPO（英国）"
       - value: "DPMA"
         label:
-          en_US: "DPMA"
+          en_US: "DPMA (Germany)"
+          zh_Hans: "DPMA（德国）"
+          ja_JP: "DPMA（ドイツ）"
       - value: "JPO"
         label:
-          en_US: "JPO"
+          en_US: "JPO (Japan)"
+          zh_Hans: "JPO（日本）"
+          ja_JP: "JPO（日本）"
       - value: "CNIPA"
         label:
-          en_US: "CNIPA"
+          en_US: "CNIPA (China)"
+          zh_Hans: "CNIPA（中国）"
+          ja_JP: "CNIPA（中国）"
       - value: "KIPO"
         label:
-          en_US: "KIPO"
+          en_US: "KIPO (South Korea)"
+          zh_Hans: "KIPO（韩国）"
+          ja_JP: "KIPO（韓国）"
       - value: "CIPO"
         label:
-          en_US: "CIPO"
+          en_US: "CIPO (Canada)"
+          zh_Hans: "CIPO（加拿大）"
+          ja_JP: "CIPO（カナダ）"
       - value: "IPAU"
         label:
-          en_US: "IPAU"
+          en_US: "IPAU (Australia)"
+          zh_Hans: "IPAU（澳大利亚）"
+          ja_JP: "IPAU（オーストラリア）"
   - name: refusal_basis
     type: select
     required: false
     label:
-      en_US: "Refusal Basis"
+      en_US: "Basis of the Refusal"
+      zh_Hans: "驳回依据"
+      ja_JP: "拒絶の根拠"
     human_description:
-      en_US: "Only for madrid_ref_2: refusal raised by the office itself (ex_officio, default) or based on a third party's opposition"
-    llm_description: "Only for madrid_ref_2: refusal raised by the office itself (ex_officio, default) or based on a third party's opposition"
+      en_US: "Only for madrid_ref_2: refusal raised by the office itself (ex_officio) or based on a third party's opposition (opposition). Leave it empty if the basis is not known: the answer then puts a shorter period first."
+      zh_Hans: "仅用于 madrid_ref_2：驳回由主管局依职权提出（ex_officio），或基于第三方异议（opposition）。不清楚依据时请留空：结果会先给出更短的期限。"
+      ja_JP: "madrid_ref_2 のみ: 拒絶が官庁の職権によるもの（ex_officio）か、第三者の異議申立てによるもの（opposition）か。不明な場合は空欄にしてください。短い方の期間が先に表示されます。"
+    llm_description: "Only for madrid_ref_2: refusal raised by the office itself (ex_officio) or based on a third party's opposition (opposition). Leave it empty if the basis is not known: the answer then puts a shorter period first."
     form: llm
     options:
       - value: "ex_officio"
         label:
-          en_US: "ex_officio"
+          en_US: "Raised by the office itself (ex officio)"
+          zh_Hans: "主管局依职权提出（ex officio）"
+          ja_JP: "官庁の職権によるもの（ex officio）"
       - value: "opposition"
         label:
-          en_US: "opposition"
+          en_US: "Based on a third party's opposition"
+          zh_Hans: "基于第三方异议"
+          ja_JP: "第三者の異議申立てによるもの"
   - name: start_date
     type: string
     required: true
     label:
       en_US: "Start Date"
+      zh_Hans: "起算日"
+      ja_JP: "起算日"
     human_description:
       en_US: "Start date YYYY-MM-DD: first filing date for priority, priority date for PCT, notification date for responses, expiry date for renewal grace"
+      zh_Hans: "起算日（YYYY-MM-DD）：优先权为首次申请日，PCT 为优先权日，答复为通知日，续展宽展期为到期日"
+      ja_JP: "起算日（YYYY-MM-DD）。優先権は最初の出願日、PCT は優先日、応答は通報日、更新の猶予期間は満了日"
     llm_description: "Start date YYYY-MM-DD: first filing date for priority, priority date for PCT, notification date for responses, expiry date for renewal grace"
     form: llm
   - name: start_date_type
     type: select
     required: false
     label:
-      en_US: "Start Date Type"
+      en_US: "Type of the Start Date"
+      zh_Hans: "起算日类型"
+      ja_JP: "起算日の種類"
     human_description:
-      en_US: "Only for madrid_ref_2: is start_date the WIPO notification date (default) or the date printed on the office's refusal letter"
-    llm_description: "Only for madrid_ref_2: is start_date the WIPO notification date (default) or the date printed on the office's refusal letter"
+      en_US: "Only for madrid_ref_2: is start_date the WIPO notification date (wipo_notification) or the date printed on the office's refusal letter (office_letter). Leave it empty if this is not known: the date is then read as the WIPO notification date."
+      zh_Hans: "仅用于 madrid_ref_2：start_date 是 WIPO 通知日（wipo_notification），还是主管局驳回通知书上的日期（office_letter）。不清楚时请留空：该日期将按 WIPO 通知日处理。"
+      ja_JP: "madrid_ref_2 のみ: start_date が WIPO の通報日（wipo_notification）か、官庁の拒絶通知書に記載された日付（office_letter）か。不明な場合は空欄にしてください。その日付は WIPO の通報日として扱われます。"
+    llm_description: "Only for madrid_ref_2: is start_date the WIPO notification date (wipo_notification) or the date printed on the office's refusal letter (office_letter). Leave it empty if this is not known: the date is then read as the WIPO notification date."
     form: llm
     options:
       - value: "wipo_notification"
         label:
-          en_US: "wipo_notification"
+          en_US: "WIPO notification date"
+          zh_Hans: "WIPO 通知日"
+          ja_JP: "WIPO の通報日"
       - value: "office_letter"
         label:
-          en_US: "office_letter"
+          en_US: "Date on the office's refusal letter"
+          zh_Hans: "主管局驳回通知书上的日期"
+          ja_JP: "官庁の拒絶通知書の日付"
+output_schema:
+  type: object
+  properties:
+    earliest_date:
+      type: string
+      description: "Earliest last day, YYYY-MM-DD. Empty if there is no day, if a shorter period is possible whose last day is not known, if other refusals of the registration are open and you named no office, or if the start date of a Madrid refusal is still to come: then read deadline_warning first."
+    earliest_date_precision:
+      type: string
+      description: "calculated, estimate or earliest possible day."
+    earliest_date_applies_if:
+      type: string
+      description: "The condition under which earliest_date is the last day of a Madrid refusal. If you gave a registration number and a date, also which of the two it is counted from."
+    deadline_warning:
+      type: string
+      description: "What to check before you rely on a day. Show it together with any day."
+    possible_last_days:
+      type: array
+      items:
+        type: object
+        properties:
+          date:
+            type: string
+          precision:
+            type: string
+          applies_if:
+            type: string
+      description: "Every day that can be calculated, earliest first, each with its condition."
+    period:
+      type: string
+      description: "Period at the office, for a Madrid refusal."
+    legal_rule:
+      type: string
+      description: "Legal rule for days on which the office is closed."
+    period_source_url:
+      type: string
+      description: "WIPO's table of time limits, for a Madrid refusal."
+    calendar_source_url:
+      type: string
+      description: "Source of the office's closure days."
 extra:
   python:
     source: tools/ip_deadline.py

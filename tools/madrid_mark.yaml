@@ -2,41 +2,55 @@ identity:
   name: madrid_mark
   author: asimokat
   label:
-    en_US: "WIPO Madrid Registration Lookup"
-    zh_Hans: "WIPO马德里国际商标档案查询"
-    ja_JP: "WIPOマドプロ国際登録照会"
+    en_US: "Madrid Mark and IRN Lookup"
+    zh_Hans: "马德里商标与国际注册号查询"
+    ja_JP: "マドプロ商標・国際登録番号照会"
 description:
   human:
-    en_US: "Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
-    zh_Hans: "WIPO马德里国际商标档案查询 — Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
-    ja_JP: "WIPOマドプロ国際登録照会 — Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
+    en_US: "Opens an international registration by its number (IRN) or finds it by the beginning of the mark name: holder, dates, classes, offices and recorded refusals."
+    zh_Hans: "按国际注册号（IRN）打开一件国际注册，或按商标名称的开头查找：权利人、日期、类别、指定局和已登记的驳回。"
+    ja_JP: "国際登録番号（IRN）または商標名の先頭の文字で国際登録を検索します。名義人、日付、区分、指定官庁、記録済みの拒絶通報がわかります。"
   llm: "Looks up a specific international (Madrid) trademark registration by its IRN (e.g. \"1823456\") or searches WIPO Madrid registrations by mark name prefix (2 to 80 characters), using IPRwise's live WIPO Madrid database behind iprwise.com/wipo-leads/<irn> and iprwise.com/monitor. For an IRN, returns mark name, holder, representative, registration and expiry dates, Nice classes, designated offices with status, and any recorded provisional refusals with response deadlines, plus links to WIPO Madrid Monitor and iprwise.com."
 parameters:
   - name: irn
     type: string
     required: false
     label:
-      en_US: "Irn"
+      en_US: "IRN (International Registration Number)"
+      zh_Hans: "国际注册号（IRN）"
+      ja_JP: "国際登録番号（IRN）"
     human_description:
       en_US: "International registration number, for example \"1823456\" (optional \"IRN\" or \"ROM.\" prefix is stripped)"
+      zh_Hans: "国际注册号，例如 \"1823456\"（可带 \"IRN\" 或 \"ROM.\" 前缀，会自动去除）"
+      ja_JP: "国際登録番号。例: \"1823456\"（先頭の \"IRN\" または \"ROM.\" は自動で除かれます）"
     llm_description: "International registration number, for example \"1823456\" (optional \"IRN\" or \"ROM.\" prefix is stripped)"
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 10, at most 20)"
+      zh_Hans: "返回条数（默认 10，最多 20）"
+      ja_JP: "返す件数（既定は 10、最大 20）"
     llm_description: "Rows to return (default 10, at most 20)"
     form: llm
+    min: 1
+    max: 20
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Mark Name"
+      zh_Hans: "商标名称"
+      ja_JP: "商標名"
     human_description:
       en_US: "Mark name prefix search in WIPO Madrid records (2 to 80 characters)"
+      zh_Hans: "在 WIPO 马德里记录中按商标名称开头检索（2 至 80 个字符）"
+      ja_JP: "WIPO のマドプロ記録を商標名の先頭の文字で検索（2 から 80 文字）"
     llm_description: "Mark name prefix search in WIPO Madrid records (2 to 80 characters)"
     form: llm
 extra:

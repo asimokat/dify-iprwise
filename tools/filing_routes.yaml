@@ -2,14 +2,14 @@ identity:
   name: filing_routes
   author: asimokat
   label:
-    en_US: "International IP Treaty Routes"
-    zh_Hans: "国际知识产权条约路线核验"
-    ja_JP: "国際知財条約ルート確認"
+    en_US: "International Filing Routes"
+    zh_Hans: "国际申请途径"
+    ja_JP: "国際出願ルート"
 description:
   human:
-    en_US: "Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
-    zh_Hans: "国际知识产权条约路线核验 — Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
-    ja_JP: "国際知財条約ルート確認 — Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
+    en_US: "Shows which routes reach each country: Paris Convention, PCT, Madrid, Hague and the regional systems, with the date each membership took effect."
+    zh_Hans: "显示可到达各国的申请途径：巴黎公约、PCT、马德里、海牙及区域体系，并注明各成员资格的生效日期。"
+    ja_JP: "各国に使える出願ルートを表示します。パリ条約、PCT、マドリッド、ハーグ、地域制度と、それぞれの加盟発効日がわかります。"
   llm: "Which international and regional routes reach each country, from the official membership lists: Paris Convention (priority), PCT, Madrid Protocol, Hague Agreement, EU, Benelux, EPO (member, extension or validation state), EAPO, OAPI and ARIPO (Harare, Banjul). Gives the date each membership took effect and flags accessions that are not yet in force. Pass all countries of a filing plan in one call (up to 25)."
 parameters:
   - name: countries
@@ -17,9 +17,13 @@ parameters:
     required: true
     label:
       en_US: "Countries"
+      zh_Hans: "国家"
+      ja_JP: "国"
     human_description:
-      en_US: "Countries to compare (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Countries to compare (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Countries to compare. Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\"). Separate several names with commas, or with semicolons if a name contains a comma."
+      zh_Hans: "要比较的国家。英文国名（\"Viet Nam\"、\"Türkiye\"）或两位 ISO 代码（\"VN\"）。多个名称请用逗号分隔；名称本身含逗号时请用分号分隔。"
+      ja_JP: "比較する国。英語の国名（\"Viet Nam\"、\"Türkiye\"）または二文字の ISO コード（\"VN\"）。複数の名称はカンマで区切ってください。名称にカンマが含まれる場合はセミコロンで区切ってください。"
+    llm_description: "Countries to compare. Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\"). Separate several names with commas, or with semicolons if a name contains a comma."
     form: llm
 extra:
   python:

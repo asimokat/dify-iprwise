@@ -2,25 +2,31 @@ identity:
   name: mark_watch_matches
   author: asimokat
   label:
-    en_US: "Saved Brand Watch Matches"
-    zh_Hans: "已保存近似商标监测匹配结果"
-    ja_JP: "登録済み類似商標ウォッチ一致結果"
+    en_US: "Similar Mark Watch Matches"
+    zh_Hans: "近似商标监测结果"
+    ja_JP: "類似商標ウォッチの一致結果"
 description:
   human:
-    en_US: "Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    zh_Hans: "已保存近似商标监测匹配结果 — Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    ja_JP: "登録済み類似商標ウォッチ一致結果 — Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    en_US: "New Madrid marks similar to the terms on your own IPRwise watch list, with the opposition deadline at each office. The list is edited on the site."
+    zh_Hans: "与您 IPRwise 监测清单中的词语近似的新马德里商标，并附各局的异议期限。清单在网站上编辑。"
+    ja_JP: "IPRwise のウォッチリストに登録した語に類似する新しいマドプロ商標を、官庁ごとの異議申立期限とともに表示します。リストはサイト上で編集します。"
   llm: "Matches for the member's own similar-mark watch list on iprwise.com/mark-watch: newly published Madrid marks similar to each watched term, with the opposition deadline per office. The list itself is edited on the site. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
 extra:
   python:
     source: tools/mark_watch_matches.py

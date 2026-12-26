@@ -2,14 +2,14 @@ identity:
   name: country_ip_facts
   author: asimokat
   label:
-    en_US: "Country IP Facts (191 Jurisdictions)"
-    zh_Hans: "各国知识产权法规查询（191国）"
-    ja_JP: "各国知財法規・制度照会（191法域）"
+    en_US: "Country IP Facts"
+    zh_Hans: "各国知识产权要点"
+    ja_JP: "各国の知財制度情報"
 description:
   human:
-    en_US: "Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
-    zh_Hans: "各国知识产权法规查询（191国） — Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
-    ja_JP: "各国知財法規・制度照会（191法域） — Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
+    en_US: "Key IP rules of one country (191 countries covered): terms, opposition, non-use, local agent and power of attorney, each with its official source and a short quote."
+    zh_Hans: "查询一个国家的知识产权要点（覆盖 191 个国家）：保护期、异议、不使用撤销、当地代理人和委托书要求，每项均附官方来源和简短原文引用。"
+    ja_JP: "一か国の知財制度の要点を表示します（191 か国対応）。存続期間、異議申立て、不使用取消、現地代理人、委任状の要件に、公式情報源と短い原文引用が付きます。"
   llm: "Key IP facts for one country, each with its official source link and a short verbatim quote from that source: IP office, main law, trademark term, opposition period, non-use cancellation, patent and utility model terms, design protection, whether foreign applicants need a local agent, power of attorney formalities and filing language. Covers 191 countries, checked against official sources by IPRwise. Call it before stating any term, deadline or formality, and cite the source link it returns."
 parameters:
   - name: country
@@ -17,8 +17,12 @@ parameters:
     required: true
     label:
       en_US: "Country"
+      zh_Hans: "国家"
+      ja_JP: "国"
     human_description:
       en_US: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+      zh_Hans: "英文国名（\"Viet Nam\"、\"Türkiye\"）或两位 ISO 代码（\"VN\"）"
+      ja_JP: "英語の国名（\"Viet Nam\"、\"Türkiye\"）または二文字の ISO コード（\"VN\"）"
     llm_description: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
     form: llm
 extra:

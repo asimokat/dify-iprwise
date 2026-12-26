@@ -2,120 +2,184 @@ identity:
   name: non_use_candidates
   author: asimokat
   label:
-    en_US: "Trademark Non-Use Candidates"
-    zh_Hans: "17国满期可提撤三商标筛查"
-    ja_JP: "不使用取消対象候補商標リスト"
+    en_US: "Non-Use Cancellation Candidates"
+    zh_Hans: "不使用撤销候选商标"
+    ja_JP: "不使用取消の候補商標"
 description:
   human:
-    en_US: "International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
-    zh_Hans: "17国满期可提撤三商标筛查 — International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
-    ja_JP: "不使用取消対象候補商標リスト — International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
+    en_US: "International registrations old enough for a non-use cancellation in 17 jurisdictions, with the statute. A candidate is not proof of non-use."
+    zh_Hans: "在 17 个法域中已达到可提起不使用撤销年限的国际注册，并附法律依据。列为候选并不证明未使用。"
+    ja_JP: "17 の国・地域で不使用取消の対象となり得る年数を経過した国際登録を、根拠条文とともに表示します。候補であることは不使用の証明ではありません。"
   llm: "International (Madrid) registrations old enough to be attacked for non-use in a jurisdiction (EU 5 years, US 3, CN 3, GB 5, TR 5, and DE, FR, JP, KR, AU, CA, IN, BR, CH, IT, ES, MX), ranked by a vulnerability score, with the statute, as on iprwise.com/non-use-cancellation. Search a mark or holder (3+ characters searches all Madrid marks). A candidate is not proof of non-use."
 parameters:
   - name: classes
     type: string
     required: false
     label:
-      en_US: "Classes"
+      en_US: "Nice Classes"
+      zh_Hans: "尼斯类别"
+      ja_JP: "ニース分類の区分"
     human_description:
-      en_US: "Only marks in these Nice classes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Only marks in these Nice classes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Only marks in these Nice classes. Separate several values with commas, semicolons or new lines."
+      zh_Hans: "仅限这些尼斯类别的商标。多个值请用逗号、分号或换行分隔。"
+      ja_JP: "これらのニース区分の商標のみ。複数の値はカンマ、セミコロンまたは改行で区切ってください。"
+    llm_description: "Only marks in these Nice classes. Separate several values with commas, semicolons or new lines."
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 15, at most 50)"
+      zh_Hans: "返回条数（默认 15，最多 50）"
+      ja_JP: "返す件数（既定は 15、最大 50）"
     llm_description: "Rows to return (default 15, at most 50)"
     form: llm
+    min: 1
+    max: 50
   - name: min_age_years
     type: number
     required: false
     label:
-      en_US: "Min Age Years"
+      en_US: "Minimum Age in Years"
+      zh_Hans: "最低保护年数"
+      ja_JP: "最低経過年数"
     human_description:
       en_US: "Minimum years of protection (default: the statutory period)"
+      zh_Hans: "最低保护年数（默认：法定年限）"
+      ja_JP: "保護の最低年数（既定: 法定期間）"
     llm_description: "Minimum years of protection (default: the statutory period)"
     form: llm
+    min: 3
+    max: 50
   - name: office
     type: select
     required: false
     label:
-      en_US: "Office"
+      en_US: "Jurisdiction"
+      zh_Hans: "法域"
+      ja_JP: "国・地域"
     human_description:
       en_US: "Jurisdiction (default EM, the EU)"
+      zh_Hans: "法域（默认 EM，即欧盟）"
+      ja_JP: "国・地域（既定は EM、欧州連合）"
     llm_description: "Jurisdiction (default EM, the EU)"
     form: llm
     options:
       - value: "EM"
         label:
-          en_US: "EM"
+          en_US: "EM (European Union)"
+          zh_Hans: "EM（欧盟）"
+          ja_JP: "EM（欧州連合）"
       - value: "US"
         label:
-          en_US: "US"
+          en_US: "US (United States)"
+          zh_Hans: "US（美国）"
+          ja_JP: "US（米国）"
       - value: "CN"
         label:
-          en_US: "CN"
+          en_US: "CN (China)"
+          zh_Hans: "CN（中国）"
+          ja_JP: "CN（中国）"
       - value: "GB"
         label:
-          en_US: "GB"
+          en_US: "GB (United Kingdom)"
+          zh_Hans: "GB（英国）"
+          ja_JP: "GB（英国）"
       - value: "TR"
         label:
-          en_US: "TR"
+          en_US: "TR (Türkiye)"
+          zh_Hans: "TR（土耳其）"
+          ja_JP: "TR（トルコ）"
       - value: "DE"
         label:
-          en_US: "DE"
+          en_US: "DE (Germany)"
+          zh_Hans: "DE（德国）"
+          ja_JP: "DE（ドイツ）"
       - value: "FR"
         label:
-          en_US: "FR"
+          en_US: "FR (France)"
+          zh_Hans: "FR（法国）"
+          ja_JP: "FR（フランス）"
       - value: "JP"
         label:
-          en_US: "JP"
+          en_US: "JP (Japan)"
+          zh_Hans: "JP（日本）"
+          ja_JP: "JP（日本）"
       - value: "KR"
         label:
-          en_US: "KR"
+          en_US: "KR (South Korea)"
+          zh_Hans: "KR（韩国）"
+          ja_JP: "KR（韓国）"
       - value: "AU"
         label:
-          en_US: "AU"
+          en_US: "AU (Australia)"
+          zh_Hans: "AU（澳大利亚）"
+          ja_JP: "AU（オーストラリア）"
       - value: "CA"
         label:
-          en_US: "CA"
+          en_US: "CA (Canada)"
+          zh_Hans: "CA（加拿大）"
+          ja_JP: "CA（カナダ）"
       - value: "IN"
         label:
-          en_US: "IN"
+          en_US: "IN (India)"
+          zh_Hans: "IN（印度）"
+          ja_JP: "IN（インド）"
       - value: "BR"
         label:
-          en_US: "BR"
+          en_US: "BR (Brazil)"
+          zh_Hans: "BR（巴西）"
+          ja_JP: "BR（ブラジル）"
       - value: "CH"
         label:
-          en_US: "CH"
+          en_US: "CH (Switzerland)"
+          zh_Hans: "CH（瑞士）"
+          ja_JP: "CH（スイス）"
       - value: "IT"
         label:
-          en_US: "IT"
+          en_US: "IT (Italy)"
+          zh_Hans: "IT（意大利）"
+          ja_JP: "IT（イタリア）"
       - value: "ES"
         label:
-          en_US: "ES"
+          en_US: "ES (Spain)"
+          zh_Hans: "ES（西班牙）"
+          ja_JP: "ES（スペイン）"
       - value: "MX"
         label:
-          en_US: "MX"
+          en_US: "MX (Mexico)"
+          zh_Hans: "MX（墨西哥）"
+          ja_JP: "MX（メキシコ）"
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Skip this many rows (from the previous answer)"
+      zh_Hans: "跳过的条数（见上一次结果）"
+      ja_JP: "スキップする件数（前回の結果に表示）"
     llm_description: "Skip this many rows (from the previous answer)"
     form: llm
+    min: 0
+    max: 5000
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Mark or Holder"
+      zh_Hans: "商标或权利人"
+      ja_JP: "商標または名義人"
     human_description:
       en_US: "Mark or holder name"
+      zh_Hans: "商标或权利人名称"
+      ja_JP: "商標名または名義人名"
     llm_description: "Mark or holder name"
     form: llm
 extra:

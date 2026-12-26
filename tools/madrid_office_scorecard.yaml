@@ -2,32 +2,42 @@ identity:
   name: madrid_office_scorecard
   author: asimokat
   label:
-    en_US: "WIPO Madrid Office Scorecard"
-    zh_Hans: "马德里各指定局驳回率与周期统计"
-    ja_JP: "マドプロ指定官庁別統計・拒絶率"
+    en_US: "Madrid Office Scorecard"
+    zh_Hans: "马德里各局审查统计"
+    ja_JP: "マドプロ官庁別審査統計"
 description:
   human:
-    en_US: "How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
-    zh_Hans: "马德里各指定局驳回率与周期统计 — How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
-    ja_JP: "マドプロ指定官庁別統計・拒絶率 — How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
+    en_US: "How an office treats Madrid designations: refusals, how they ended, the time to a decision and refusal rates by class. Without an office it ranks all offices."
+    zh_Hans: "某主管局对马德里指定的处理情况：驳回及其结果、作出决定所需时间和各类别驳回率。不填主管局时对所有主管局排名。"
+    ja_JP: "官庁がマドプロ指定をどう扱うかを示します。拒絶通報とその結果、決定までの期間、区分別の拒絶率がわかります。官庁を指定しない場合は全官庁を順位付けします。"
   llm: "How an office treats international (Madrid) trademark designations, from WIPO data as on iprwise.com/office-scorecard: provisional refusals recorded (total or partial) and how they ended (protection, partial protection, final refusal), median days from refusal to closure, first decisions in the last year with the median days to decide, and refusal rates by Nice class. Without an office it ranks all offices."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 40, at most 150)"
+      zh_Hans: "返回条数（默认 40，最多 150）"
+      ja_JP: "返す件数（既定は 40、最大 150）"
     llm_description: "Rows to return (default 40, at most 150)"
     form: llm
+    min: 1
+    max: 150
   - name: office
     type: string
     required: false
     label:
       en_US: "Office"
+      zh_Hans: "主管局"
+      ja_JP: "官庁"
     human_description:
       en_US: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+      zh_Hans: "两位 WIPO 主管局代码，例如 \"US\"、\"EM\"（欧盟）、\"GB\"、\"CN\"、\"TR\""
+      ja_JP: "二文字の WIPO 官庁コード。例: \"US\"、\"EM\"（欧州連合）、\"GB\"、\"CN\"、\"TR\""
     llm_description: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
     form: llm
 extra:

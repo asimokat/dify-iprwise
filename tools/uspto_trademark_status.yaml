@@ -2,48 +2,66 @@ identity:
   name: uspto_trademark_status
   author: asimokat
   label:
-    en_US: "USPTO TSDR Trademark Status"
-    zh_Hans: "美国USPTO联邦商标实时状态"
-    ja_JP: "米国USPTO TSDR商標ステータス照会"
+    en_US: "USPTO Trademark Status (TSDR)"
+    zh_Hans: "美国商标状态（TSDR）"
+    ja_JP: "米国商標ステータス（TSDR）"
 description:
   human:
-    en_US: "Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
-    zh_Hans: "美国USPTO联邦商标实时状态 — Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
-    ja_JP: "米国USPTO TSDR商標ステータス照会 — Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
+    en_US: "Live status of a U.S. trademark from USPTO TSDR by serial or registration number: owner, classes, dates and recent history."
+    zh_Hans: "按申请号或注册号从美国专利商标局 TSDR 查询美国商标的实时状态：所有人、类别、日期和近期历史。"
+    ja_JP: "出願番号または登録番号で USPTO TSDR から米国商標の最新ステータスを取得します。権利者、区分、日付、最近の経過がわかります。"
   llm: "Retrieves live U.S. federal trademark status, owner(s), attorney of record, Nice classes, goods/services, filing/publication/registration/renewal dates, and recent prosecution history by USPTO Serial Number (8 digits, e.g. \"78787878\") or Registration Number (e.g. \"rn5123456\" / \"5123456\") via the official USPTO TSDR API behind iprwise.com/uspto-lookup, with direct official TSDR, TTABVUE, and Assignment links."
 parameters:
   - name: kind
     type: select
     required: false
     label:
-      en_US: "Kind"
+      en_US: "Kind of Number"
+      zh_Hans: "号码类型"
+      ja_JP: "番号の種類"
     human_description:
       en_US: "Optional disambiguation when passing raw digits"
+      zh_Hans: "可选：只填数字时用于区分号码类型"
+      ja_JP: "任意: 数字だけを入力した場合の番号の種類"
     llm_description: "Optional disambiguation when passing raw digits"
     form: llm
     options:
       - value: "serial"
         label:
-          en_US: "serial"
+          en_US: "Serial number"
+          zh_Hans: "申请号"
+          ja_JP: "出願番号"
       - value: "registration"
         label:
-          en_US: "registration"
+          en_US: "Registration number"
+          zh_Hans: "注册号"
+          ja_JP: "登録番号"
   - name: max_events
     type: number
     required: false
     label:
-      en_US: "Max Events"
+      en_US: "Maximum History Events"
+      zh_Hans: "历史事件最多条数"
+      ja_JP: "経過の最大件数"
     human_description:
       en_US: "Maximum prosecution history events to return (default 8)"
+      zh_Hans: "最多返回的审查历史事件数（默认 8）"
+      ja_JP: "返す審査経過の最大件数（既定は 8）"
     llm_description: "Maximum prosecution history events to return (default 8)"
     form: llm
+    min: 1
+    max: 25
   - name: number
     type: string
     required: true
     label:
-      en_US: "Number"
+      en_US: "Serial or Registration Number"
+      zh_Hans: "申请号或注册号"
+      ja_JP: "出願番号または登録番号"
     human_description:
       en_US: "USPTO Serial Number (8 digits, e.g. \"78787878\" or \"sn78787878\") or Registration Number (5-7 digits, e.g. \"5123456\" or \"rn5123456\")"
+      zh_Hans: "USPTO 申请号（8 位数字，例如 \"78787878\" 或 \"sn78787878\"）或注册号（5-7 位数字，例如 \"5123456\" 或 \"rn5123456\"）"
+      ja_JP: "USPTO の出願番号（8 桁、例: \"78787878\"、\"sn78787878\"）または登録番号（5-7 桁、例: \"5123456\"、\"rn5123456\"）"
     llm_description: "USPTO Serial Number (8 digits, e.g. \"78787878\" or \"sn78787878\") or Registration Number (5-7 digits, e.g. \"5123456\" or \"rn5123456\")"
     form: llm
 extra:

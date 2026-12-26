@@ -2,23 +2,27 @@ identity:
   name: pct_applicant_tracker
   author: asimokat
   label:
-    en_US: "PCT & Madrid Applicant Portfolio"
-    zh_Hans: "申请人PCT专利与马德里商标组合"
-    ja_JP: "出願人別PCT・マドプロポートフォリオ"
+    en_US: "PCT Applicant and Inventor Profile"
+    zh_Hans: "PCT 申请人与发明人概况"
+    ja_JP: "PCT 出願人・発明者プロフィール"
 description:
   human:
-    en_US: "Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
-    zh_Hans: "申请人PCT专利与马德里商标组合 — Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
-    ja_JP: "出願人別PCT・マドプロポートフォリオ — Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
+    en_US: "Profile of a PCT applicant or inventor: number of PCT applications and Madrid marks, open refusals, main classes and recent filings."
+    zh_Hans: "PCT 申请人或发明人的概况：PCT 申请和马德里商标数量、未结驳回、主要分类和近期申请。"
+    ja_JP: "PCT の出願人または発明者の概要を表示します。PCT 出願とマドプロ商標の件数、未処理の拒絶通報、主な分類、最近の出願がわかります。"
   llm: "Profile of a PCT applicant (company, university) or inventor, as on iprwise.com/inventor-tracker: number of PCT applications and Madrid marks, open refusals, main IPC and Nice classes, recent applications and marks; other matching names are listed with a slug to call again."
 parameters:
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Company or Inventor"
+      zh_Hans: "公司或发明人"
+      ja_JP: "企業または発明者"
     human_description:
       en_US: "Company or inventor name"
+      zh_Hans: "公司或发明人名称"
+      ja_JP: "企業名または発明者名"
     llm_description: "Company or inventor name"
     form: llm
   - name: slug
@@ -26,8 +30,12 @@ parameters:
     required: false
     label:
       en_US: "Slug"
+      zh_Hans: "标识（slug）"
+      ja_JP: "識別名（slug）"
     human_description:
       en_US: "Slug from a previous answer"
+      zh_Hans: "上一次结果中的标识（slug）"
+      ja_JP: "前回の結果にある識別名（slug）"
     llm_description: "Slug from a previous answer"
     form: llm
 extra:

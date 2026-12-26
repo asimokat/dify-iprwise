@@ -2,70 +2,98 @@ identity:
   name: madrid_logo_search
   author: asimokat
   label:
-    en_US: "WIPO Madrid Logo Search (Vienna Codes)"
-    zh_Hans: "WIPO马德里图形商标检索（维也纳分类）"
+    en_US: "Madrid Logo Search (Vienna Codes)"
+    zh_Hans: "马德里图形商标检索（维也纳分类）"
     ja_JP: "マドプロ図形商標検索（ウィーン分類）"
 description:
   human:
-    en_US: "Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    zh_Hans: "WIPO马德里图形商标检索（维也纳分类） — Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    ja_JP: "マドプロ図形商標検索（ウィーン分類） — Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    en_US: "Searches Madrid figurative marks by Vienna Classification codes. Member tool: it shows the office of the country in your IPRwise profile, and only the first 10 rows until the profile is verified."
+    zh_Hans: "按维也纳分类代码检索马德里图形商标。会员工具：仅显示您 IPRwise 资料中所在国家的主管局；资料经核验前只显示前 10 行。"
+    ja_JP: "ウィーン分類コードでマドプロの図形商標を検索します。会員向けツールで、対象は IPRwise プロフィールの国の官庁です。プロフィールが確認されるまでは最初の 10 件だけ表示されます。"
   llm: "Searches WIPO Madrid figurative trademarks by Vienna Classification codes (e.g. \"26.01.03\", \"03.01\"), optional Nice classes, designated offices, and archive scope (\"35d\", \"210d\", or full \"archive\"), matching iprwise.com/logo-watch. Returns matching marks, Vienna codes, classes, designated offices, and direct WIPO Madrid Monitor links. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
 parameters:
   - name: classes
     type: string
     required: false
     label:
-      en_US: "Classes"
+      en_US: "Nice Classes"
+      zh_Hans: "尼斯类别"
+      ja_JP: "ニース分類の区分"
     human_description:
-      en_US: "Optional Nice classes (1-45) (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Optional Nice classes (1-45) (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Optional Nice classes (1-45). Separate several values with commas, semicolons or new lines."
+      zh_Hans: "可选：尼斯类别（1-45）。多个值请用逗号、分号或换行分隔。"
+      ja_JP: "任意: ニース分類の区分（1-45）。複数の値はカンマ、セミコロンまたは改行で区切ってください。"
+    llm_description: "Optional Nice classes (1-45). Separate several values with commas, semicolons or new lines."
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 50)"
+      zh_Hans: "返回条数（默认 20，最多 50）"
+      ja_JP: "返す件数（既定は 20、最大 50）"
     llm_description: "Rows to return (default 20, at most 50)"
     form: llm
+    min: 1
+    max: 50
   - name: offices
     type: string
     required: false
     label:
-      en_US: "Offices"
+      en_US: "Designated Offices"
+      zh_Hans: "指定局"
+      ja_JP: "指定官庁"
     human_description:
-      en_US: "Optional designated office codes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Optional designated office codes (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Optional designated office codes. Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\". Separate several values with commas, semicolons or new lines."
+      zh_Hans: "可选：指定局代码。两位 WIPO 主管局代码，例如 \"US\"、\"EM\"（欧盟）、\"GB\"、\"CN\"、\"TR\"。多个值请用逗号、分号或换行分隔。"
+      ja_JP: "任意: 指定官庁コード。二文字の WIPO 官庁コード。例: \"US\"、\"EM\"（欧州連合）、\"GB\"、\"CN\"、\"TR\"。複数の値はカンマ、セミコロンまたは改行で区切ってください。"
+    llm_description: "Optional designated office codes. Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\". Separate several values with commas, semicolons or new lines."
     form: llm
   - name: scope
     type: select
     required: false
     label:
-      en_US: "Scope"
+      en_US: "Search Window"
+      zh_Hans: "检索范围"
+      ja_JP: "検索範囲"
     human_description:
       en_US: "Search window: 35d (new), 210d (7-month stored logo archive, default), or archive (full historical registry)"
+      zh_Hans: "检索范围：35d（新公布）、210d（保存 7 个月的图形存档，默认）或 archive（完整历史登记）"
+      ja_JP: "検索範囲: 35d（新着）、210d（7 か月分の図形アーカイブ、既定）、archive（全履歴の登録簿）"
     llm_description: "Search window: 35d (new), 210d (7-month stored logo archive, default), or archive (full historical registry)"
     form: llm
     options:
       - value: "35d"
         label:
-          en_US: "35d"
+          en_US: "Last 35 days"
+          zh_Hans: "最近 35 天"
+          ja_JP: "直近 35 日"
       - value: "210d"
         label:
-          en_US: "210d"
+          en_US: "Last 210 days"
+          zh_Hans: "最近 210 天"
+          ja_JP: "直近 210 日"
       - value: "archive"
         label:
-          en_US: "archive"
+          en_US: "Full archive"
+          zh_Hans: "完整存档"
+          ja_JP: "全履歴"
   - name: vienna_codes
     type: string
     required: true
     label:
       en_US: "Vienna Codes"
+      zh_Hans: "维也纳分类代码"
+      ja_JP: "ウィーン分類コード"
     human_description:
-      en_US: "Vienna Classification codes such as \"26.01.03\" or \"26.01\" (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Vienna Classification codes such as \"26.01.03\" or \"26.01\" (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Vienna Classification codes such as \"26.01.03\" or \"26.01\". Separate several values with commas, semicolons or new lines."
+      zh_Hans: "维也纳分类代码，例如 \"26.01.03\" 或 \"26.01\"。多个值请用逗号、分号或换行分隔。"
+      ja_JP: "ウィーン分類コード。例: \"26.01.03\"、\"26.01\"。複数の値はカンマ、セミコロンまたは改行で区切ってください。"
+    llm_description: "Vienna Classification codes such as \"26.01.03\" or \"26.01\". Separate several values with commas, semicolons or new lines."
     form: llm
 extra:
   python:

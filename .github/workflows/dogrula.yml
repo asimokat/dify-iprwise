@@ -1,0 +1,28 @@
+# Checks the package without Dify, without network calls of the plugin and without secrets. Run it locally with:
+#   python -B -m unittest discover -s .github/tests -v      (needs PyYAML)
+name: Check package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The system Python of the runner takes no pip packages.
+      - name: Install PyYAML
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet PyYAML==6.0.3
+      - name: Package tests
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s .github/tests -v

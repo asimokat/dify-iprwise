@@ -2,14 +2,14 @@ identity:
   name: open_tasks
   author: asimokat
   label:
-    en_US: "Open Cross-Border IP Requests"
-    zh_Hans: "公开跨境知识产权需求查询"
-    ja_JP: "クロスボーダー知財案件一覧"
+    en_US: "Open Cross-Border IP Tasks"
+    zh_Hans: "公开的跨境知识产权委托"
+    ja_JP: "公開中の国際知財案件"
 description:
   human:
-    en_US: "Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
-    zh_Hans: "公开跨境知识产权需求查询 — Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
-    ja_JP: "クロスボーダー知財案件一覧 — Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
+    en_US: "Open cross-border IP instructions posted on IPRwise: title, country, category, budget and deadline. Client names and confidential details are not shown."
+    zh_Hans: "IPRwise 上公开征集中的跨境知识产权委托：标题、国家、类别、预算和截止日期。不显示客户名称和保密信息。"
+    ja_JP: "IPRwise に掲載中の国際知財案件を表示します。件名、国、分野、予算、期限がわかります。依頼者名と秘密情報は表示されません。"
   llm: "Lists real, currently open cross-border IP instructions posted on the IPRwise marketplace (excluding demo/example tasks and expired deadlines): public title, target jurisdiction or office, IP category, public budget or bidding status, deadline, proposal count, NDA requirement status, and the direct iprwise.com/tasks/<id> link where verified attorneys can sign any required NDA and submit a proposal. Confidential NDA details, client names, emails and attachments are never exposed."
 parameters:
   - name: category
@@ -17,47 +17,73 @@ parameters:
     required: false
     label:
       en_US: "Category"
+      zh_Hans: "类别"
+      ja_JP: "分野"
     human_description:
       en_US: "Optional IP category filter: trademark, patent, design, litigation, search, or other"
+      zh_Hans: "可选：按类别筛选（商标、专利、外观设计、诉讼、检索或其他）"
+      ja_JP: "任意: 分野で絞り込み（商標、特許、意匠、訴訟、調査、その他）"
     llm_description: "Optional IP category filter: trademark, patent, design, litigation, search, or other"
     form: llm
     options:
       - value: "trademark"
         label:
-          en_US: "trademark"
+          en_US: "Trademark"
+          zh_Hans: "商标"
+          ja_JP: "商標"
       - value: "patent"
         label:
-          en_US: "patent"
+          en_US: "Patent"
+          zh_Hans: "专利"
+          ja_JP: "特許"
       - value: "design"
         label:
-          en_US: "design"
+          en_US: "Design"
+          zh_Hans: "外观设计"
+          ja_JP: "意匠"
       - value: "litigation"
         label:
-          en_US: "litigation"
+          en_US: "Litigation"
+          zh_Hans: "诉讼"
+          ja_JP: "訴訟"
       - value: "search"
         label:
-          en_US: "search"
+          en_US: "Search"
+          zh_Hans: "检索"
+          ja_JP: "調査"
       - value: "other"
         label:
-          en_US: "other"
+          en_US: "Other"
+          zh_Hans: "其他"
+          ja_JP: "その他"
   - name: country
     type: string
     required: false
     label:
-      en_US: "Country"
+      en_US: "Target Country"
+      zh_Hans: "目标国家"
+      ja_JP: "対象国"
     human_description:
       en_US: "Optional target country name or two-letter ISO/WIPO office code, for example \"TR\", \"US\", \"EM\", \"Germany\""
+      zh_Hans: "可选：目标国家名称或两位 ISO/WIPO 代码，例如 \"TR\"、\"US\"、\"EM\"、\"Germany\""
+      ja_JP: "任意: 対象国の名称または二文字の ISO/WIPO コード。例: \"TR\"、\"US\"、\"EM\"、\"Germany\""
     llm_description: "Optional target country name or two-letter ISO/WIPO office code, for example \"TR\", \"US\", \"EM\", \"Germany\""
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 15, at most 25)"
+      zh_Hans: "返回条数（默认 15，最多 25）"
+      ja_JP: "返す件数（既定は 15、最大 25）"
     llm_description: "Rows to return (default 15, at most 25)"
     form: llm
+    min: 1
+    max: 25
 extra:
   python:
     source: tools/open_tasks.py

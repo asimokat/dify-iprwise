@@ -2,41 +2,57 @@ identity:
   name: goods_services_terms
   author: asimokat
   label:
-    en_US: "Office-Objected Goods & Services"
-    zh_Hans: "马德里各局高频审查删减词条"
-    ja_JP: "指定官庁での補正・削除対象商品表示"
+    en_US: "Goods Wording Cut by Offices"
+    zh_Hans: "各局删减的商品服务用语"
+    ja_JP: "官庁が削除・限定した商品役務表示"
 description:
   human:
-    en_US: "Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
-    zh_Hans: "马德里各局高频审查删减词条 — Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
-    ja_JP: "指定官庁での補正・削除対象商品表示 — Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
+    en_US: "Goods and services wording that an office cut or limited in Madrid designations, by Nice class. Check it before you draft a specification for that office."
+    zh_Hans: "按尼斯类别列出某主管局在马德里指定中删除或限缩的商品和服务用语。为该局撰写商品服务清单前可先查看。"
+    ja_JP: "指定国官庁がマドプロ指定で削除・限定した商品・役務表示を、ニース分類の区分ごとに示します。その官庁向けの指定商品・役務を作成する前に確認してください。"
   llm: "Goods and services wording that an office cut or limited when deciding on Madrid designations, by Nice class, from WIPO data as on iprwise.com/goods-terms. Without an office it lists the offices with data; with an office and no class it lists the classes. Use it before drafting a specification for that office."
 parameters:
   - name: class
     type: number
     required: false
     label:
-      en_US: "Class"
+      en_US: "Nice Class"
+      zh_Hans: "尼斯类别"
+      ja_JP: "ニース分類の区分"
     human_description:
       en_US: "Nice class"
+      zh_Hans: "尼斯类别"
+      ja_JP: "ニース分類の区分"
     llm_description: "Nice class"
     form: llm
+    min: 1
+    max: 45
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 40, at most 150)"
+      zh_Hans: "返回条数（默认 40，最多 150）"
+      ja_JP: "返す件数（既定は 40、最大 150）"
     llm_description: "Rows to return (default 40, at most 150)"
     form: llm
+    min: 1
+    max: 150
   - name: office
     type: string
     required: false
     label:
       en_US: "Office"
+      zh_Hans: "主管局"
+      ja_JP: "官庁"
     human_description:
       en_US: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
+      zh_Hans: "两位 WIPO 主管局代码，例如 \"US\"、\"EM\"（欧盟）、\"GB\"、\"CN\"、\"TR\""
+      ja_JP: "二文字の WIPO 官庁コード。例: \"US\"、\"EM\"（欧州連合）、\"GB\"、\"CN\"、\"TR\""
     llm_description: "Two-letter WIPO office code, for example \"US\", \"EM\" (European Union), \"GB\", \"CN\", \"TR\""
     form: llm
 extra:

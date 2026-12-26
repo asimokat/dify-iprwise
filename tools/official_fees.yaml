@@ -2,41 +2,55 @@ identity:
   name: official_fees
   author: asimokat
   label:
-    en_US: "Official Trademark Filing Tariffs"
-    zh_Hans: "13局官方商标规费与马德里测算"
-    ja_JP: "13庁商標出願印紙代・マドプロ試算"
+    en_US: "Official Trademark Fees"
+    zh_Hans: "商标官费"
+    ja_JP: "商標の庁費用"
 description:
   human:
-    en_US: "Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
-    zh_Hans: "13局官方商标规费与马德里测算 — Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
-    ja_JP: "13庁商標出願印紙代・マドプロ試算 — Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
+    en_US: "Government trademark filing fees of 13 offices with their source and tariff date, and on request the Madrid total in CHF. Attorney fees are not included."
+    zh_Hans: "13 个主管局的商标申请官费，附来源和收费标准日期；可另算以瑞士法郎计的马德里总费用。不含律师费。"
+    ja_JP: "13 の官庁の商標出願の庁費用を、情報源と料金表の日付とともに表示します。必要に応じてマドプロの合計額（CHF）も計算します。代理人費用は含みません。"
   llm: "Official (government) trademark filing fees from the single fee table behind iprwise.com/fee-estimator, each office with its source page and tariff date: national filing fees for US, EM (EU), GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN, and optionally the Madrid route total in CHF with WIPO's formula (basic fee, individual or complementary fee per designated office, supplementary class fee). Attorney fees are not included."
 parameters:
   - name: classes
     type: number
     required: false
     label:
-      en_US: "Classes"
+      en_US: "Number of Classes"
+      zh_Hans: "类别数量"
+      ja_JP: "区分数"
     human_description:
       en_US: "Number of Nice classes (default 1)"
+      zh_Hans: "尼斯类别数量（默认 1）"
+      ja_JP: "ニース分類の区分数（既定は 1）"
     llm_description: "Number of Nice classes (default 1)"
     form: llm
+    min: 1
+    max: 45
   - name: color_mark
     type: boolean
     required: false
     label:
-      en_US: "Color Mark"
+      en_US: "Mark in Colour"
+      zh_Hans: "彩色商标"
+      ja_JP: "色彩付き商標"
     human_description:
       en_US: "Madrid only: the mark is claimed in colour (higher basic fee)"
+      zh_Hans: "仅用于马德里：商标要求颜色保护（基本费较高）"
+      ja_JP: "マドプロのみ: 色彩を主張する商標（基本手数料が高くなります）"
     llm_description: "Madrid only: the mark is claimed in colour (higher basic fee)"
     form: llm
   - name: madrid
     type: boolean
     required: false
     label:
-      en_US: "Madrid"
+      en_US: "Add the Madrid Route"
+      zh_Hans: "同时计算马德里途径"
+      ja_JP: "マドプロ費用も計算"
     human_description:
       en_US: "Also compute the Madrid route total for these offices as designations"
+      zh_Hans: "同时计算以这些主管局为指定局的马德里总费用"
+      ja_JP: "これらの官庁を指定した場合のマドプロの合計額も計算"
     llm_description: "Also compute the Madrid route total for these offices as designations"
     form: llm
   - name: offices
@@ -44,19 +58,71 @@ parameters:
     required: true
     label:
       en_US: "Offices"
+      zh_Hans: "主管局"
+      ja_JP: "官庁"
     human_description:
-      en_US: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Office codes, for example [\"US\",\"EM\",\"CN\"] (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Office codes, for example \"US, EM, CN\". Separate several values with commas, semicolons or new lines."
+      zh_Hans: "主管局代码，例如 \"US, EM, CN\"。多个值请用逗号、分号或换行分隔。"
+      ja_JP: "官庁コード。例: \"US, EM, CN\"。複数の値はカンマ、セミコロンまたは改行で区切ってください。"
+    llm_description: "Office codes, for example \"US, EM, CN\". Separate several values with commas, semicolons or new lines."
     form: llm
   - name: origin_agreement_state
     type: boolean
     required: false
     label:
-      en_US: "Origin Agreement State"
+      en_US: "Origin Bound by the Madrid Agreement"
+      zh_Hans: "原属局受马德里协定约束"
+      ja_JP: "本国官庁がマドリッド協定の締約国"
     human_description:
       en_US: "Madrid only: the office of origin is also bound by the Madrid Agreement (Art. 9sexies changes some fees)"
+      zh_Hans: "仅用于马德里：原属局同时受《马德里协定》约束（第 9sexies 条会改变部分费用）"
+      ja_JP: "マドプロのみ: 本国官庁がマドリッド協定にも拘束される（第 9sexies 条により一部の手数料が変わります）"
     llm_description: "Madrid only: the office of origin is also bound by the Madrid Agreement (Art. 9sexies changes some fees)"
     form: llm
+output_schema:
+  type: object
+  properties:
+    fees:
+      type: array
+      items:
+        type: object
+        properties:
+          office:
+            type: string
+          amount:
+            type: number
+          currency:
+            type: string
+          option:
+            type: string
+          tariff_since:
+            type: string
+          source_url:
+            type: string
+      description: "National filing fees, one entry per office and filing option."
+    madrid_total_chf:
+      type: number
+      description: "Total payable to WIPO in CHF. Only if madrid is true."
+    madrid_fees_chf:
+      type: array
+      items:
+        type: object
+        properties:
+          item:
+            type: string
+          kind:
+            type: string
+          amount:
+            type: number
+          since:
+            type: string
+      description: "Parts of the Madrid total in CHF. Empty if madrid is not true."
+    table_checked_on:
+      type: string
+      description: "Day on which IPRwise last checked the fee table."
+    fee_estimator_url:
+      type: string
+      description: "Fee estimator on iprwise.com."
 extra:
   python:
     source: tools/official_fees.py

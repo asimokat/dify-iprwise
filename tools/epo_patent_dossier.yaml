@@ -2,50 +2,68 @@ identity:
   name: epo_patent_dossier
   author: asimokat
   label:
-    en_US: "EPO Patent & INPADOC Family Dossier"
-    zh_Hans: "EPO专利与INPADOC同族法律状态"
-    ja_JP: "EPO特許包袋・INPADOCファミリー照会"
+    en_US: "EPO Patent Dossier and Family"
+    zh_Hans: "EPO 专利档案与同族"
+    ja_JP: "EPO 特許情報とファミリー"
 description:
   human:
-    en_US: "Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
-    zh_Hans: "EPO专利与INPADOC同族法律状态 — Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
-    ja_JP: "EPO特許包袋・INPADOCファミリー照会 — Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
+    en_US: "Opens one patent publication from the EPO's Open Patent Services: bibliographic data, INPADOC family and legal status events."
+    zh_Hans: "通过欧洲专利局 OPS 查询一件专利公布文献：著录项目、INPADOC 同族和法律状态事件。"
+    ja_JP: "欧州特許庁の OPS から特許公報を一件取得します。書誌事項、INPADOC ファミリー、法的状態のイベントがわかります。"
   llm: "Retrieves a complete patent dossier for any global publication number (e.g. \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", \"TR202012345A2\") from the official EPO Open Patent Services API (OPS v3.2) behind iprwise.com/epo-patent-search: (1) bibliographic data, applicants, inventors, filing/priority dates, IPC/CPC classes, and abstract; (2) INPADOC worldwide patent family members and major-hub jurisdiction coverage / gap snapshot; and (3) INPADOC legal status events (grants, national phase entries, validations, annuity lapses, withdrawals) with the official Espacenet link."
 parameters:
   - name: include_family
     type: boolean
     required: false
     label:
-      en_US: "Include Family"
+      en_US: "Include Patent Family"
+      zh_Hans: "包含同族专利"
+      ja_JP: "パテントファミリーを含める"
     human_description:
       en_US: "Include INPADOC worldwide patent family and territory coverage snapshot (default true)"
+      zh_Hans: "包含 INPADOC 全球同族专利和地域覆盖概况（默认 true）"
+      ja_JP: "INPADOC の世界パテントファミリーと地域カバー状況を含める（既定は true）"
     llm_description: "Include INPADOC worldwide patent family and territory coverage snapshot (default true)"
     form: llm
   - name: include_legal
     type: boolean
     required: false
     label:
-      en_US: "Include Legal"
+      en_US: "Include Legal Status"
+      zh_Hans: "包含法律状态"
+      ja_JP: "法的状態を含める"
     human_description:
       en_US: "Include INPADOC legal status events and active/lapse signals (default true)"
+      zh_Hans: "包含 INPADOC 法律状态事件以及有效或失效信号（默认 true）"
+      ja_JP: "INPADOC の法的状態イベントと存続・失効の情報を含める（既定は true）"
     llm_description: "Include INPADOC legal status events and active/lapse signals (default true)"
     form: llm
   - name: max_legal_events
     type: number
     required: false
     label:
-      en_US: "Max Legal Events"
+      en_US: "Maximum Legal Events"
+      zh_Hans: "法律事件最多条数"
+      ja_JP: "法的イベントの最大件数"
     human_description:
       en_US: "Maximum recent legal events to return (default 12)"
+      zh_Hans: "最多返回的近期法律事件数（默认 12）"
+      ja_JP: "返す最近の法的イベントの最大件数（既定は 12）"
     llm_description: "Maximum recent legal events to return (default 12)"
     form: llm
+    min: 1
+    max: 40
   - name: publication_number
     type: string
     required: true
     label:
       en_US: "Publication Number"
+      zh_Hans: "公布号"
+      ja_JP: "公報番号"
     human_description:
       en_US: "Patent publication number, for example \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", or \"TR202012345A2\""
+      zh_Hans: "专利公布号，例如 \"EP1000000A1\"、\"WO/2026/074187\"、\"US10123456B2\" 或 \"TR202012345A2\""
+      ja_JP: "特許公報の番号。例: \"EP1000000A1\"、\"WO/2026/074187\"、\"US10123456B2\"、\"TR202012345A2\""
     llm_description: "Patent publication number, for example \"EP1000000A1\", \"WO/2026/074187\", \"US10123456B2\", or \"TR202012345A2\""
     form: llm
 extra:

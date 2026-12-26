@@ -2,50 +2,70 @@ identity:
   name: pct_national_phase_leads
   author: asimokat
   label:
-    en_US: "PCT National Phase Entry Tracker"
-    zh_Hans: "PCT即将进入国家阶段专利检索"
-    ja_JP: "PCT国内移行期限接近出願リスト"
+    en_US: "PCT National Phase Deadlines"
+    zh_Hans: "PCT 进入国家阶段期限"
+    ja_JP: "PCT 国内移行期限"
 description:
   human:
-    en_US: "PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
-    zh_Hans: "PCT即将进入国家阶段专利检索 — PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
-    ja_JP: "PCT国内移行期限接近出願リスト — PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
+    en_US: "PCT applications whose national phase deadline at an office falls in the coming days, from WIPO's weekly PCT gazettes."
+    zh_Hans: "来自 WIPO 每周 PCT 公报、在某主管局进入国家阶段的期限即将届满的 PCT 申请。"
+    ja_JP: "WIPO が毎週発行する PCT 公報から、官庁への国内移行期限が近い PCT 出願を表示します。"
   llm: "PCT applications whose national phase entry deadline at a target office falls in the coming days (default 120), from WIPO PATENTSCOPE weekly gazettes as on iprwise.com/pct-leads: publication number, title, applicant, receiving office, IPC, priority date and deadline (30 or 31 months, late-entry limit where allowed). Filter by target office (EP, US, CN, JP, KR, TR, GB, DE, CA, AU, IN ...), receiving office, IPC section or class, or a word."
 parameters:
   - name: ipc
     type: string
     required: false
     label:
-      en_US: "Ipc"
+      en_US: "IPC Section or Class"
+      zh_Hans: "IPC 部或大类"
+      ja_JP: "IPC セクションまたはクラス"
     human_description:
       en_US: "IPC section letter or class, for example \"A\" or \"H04\""
+      zh_Hans: "IPC 部的字母或大类，例如 \"A\" 或 \"H04\""
+      ja_JP: "IPC のセクション記号またはクラス。例: \"A\"、\"H04\""
     llm_description: "IPC section letter or class, for example \"A\" or \"H04\""
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 15, at most 50)"
+      zh_Hans: "返回条数（默认 15，最多 50）"
+      ja_JP: "返す件数（既定は 15、最大 50）"
     llm_description: "Rows to return (default 15, at most 50)"
     form: llm
+    min: 1
+    max: 50
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Skip this many rows (from the previous answer)"
+      zh_Hans: "跳过的条数（见上一次结果）"
+      ja_JP: "スキップする件数（前回の結果に表示）"
     llm_description: "Skip this many rows (from the previous answer)"
     form: llm
+    min: 0
+    max: 5000
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Search Words"
+      zh_Hans: "检索词"
+      ja_JP: "検索語"
     human_description:
       en_US: "Word in title or applicant"
+      zh_Hans: "标题或申请人中的词"
+      ja_JP: "発明の名称または出願人に含まれる語"
     llm_description: "Word in title or applicant"
     form: llm
   - name: receiving_office
@@ -53,8 +73,12 @@ parameters:
     required: false
     label:
       en_US: "Receiving Office"
+      zh_Hans: "受理局"
+      ja_JP: "受理官庁"
     human_description:
       en_US: "PCT receiving office of the applications"
+      zh_Hans: "这些申请的 PCT 受理局"
+      ja_JP: "出願の PCT 受理官庁"
     llm_description: "PCT receiving office of the applications"
     form: llm
   - name: target_office
@@ -62,19 +86,29 @@ parameters:
     required: false
     label:
       en_US: "Target Office"
+      zh_Hans: "目标局"
+      ja_JP: "移行先官庁"
     human_description:
       en_US: "Office where national phase would be entered, for example \"EP\", \"US\", \"TR\""
+      zh_Hans: "拟进入国家阶段的主管局，例如 \"EP\"、\"US\"、\"TR\""
+      ja_JP: "国内移行先の官庁。例: \"EP\"、\"US\"、\"TR\""
     llm_description: "Office where national phase would be entered, for example \"EP\", \"US\", \"TR\""
     form: llm
   - name: window_days
     type: number
     required: false
     label:
-      en_US: "Window Days"
+      en_US: "Days Ahead"
+      zh_Hans: "未来天数"
+      ja_JP: "対象日数"
     human_description:
       en_US: "Days ahead to look (default 120)"
+      zh_Hans: "向前查看的天数（默认 120）"
+      ja_JP: "何日先まで見るか（既定は 120）"
     llm_description: "Days ahead to look (default 120)"
     form: llm
+    min: 15
+    max: 240
 extra:
   python:
     source: tools/pct_national_phase_leads.py

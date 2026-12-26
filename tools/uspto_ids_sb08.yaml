@@ -2,14 +2,14 @@ identity:
   name: uspto_ids_sb08
   author: asimokat
   label:
-    en_US: "USPTO IDS Citation Formatter (SB/08)"
-    zh_Hans: "美国USPTO IDS引用文献表格（SB/08）"
-    ja_JP: "米国USPTO IDS引用文献フォーム（SB/08）"
+    en_US: "USPTO IDS Citation List (SB/08)"
+    zh_Hans: "美国 IDS 引用文献表（SB/08）"
+    ja_JP: "米国 IDS 引用文献リスト（SB/08）"
 description:
   human:
-    en_US: "Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
-    zh_Hans: "美国USPTO IDS引用文献表格（SB/08） — Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
-    ja_JP: "米国USPTO IDS引用文献フォーム（SB/08） — Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
+    en_US: "Sorts, deduplicates and formats patent and non-patent citations into the sections of USPTO form PTO/SB/08. Working copy only."
+    zh_Hans: "将专利和非专利引用文献分类、去重，并按美国专利商标局 PTO/SB/08 表格的各部分排版。仅为工作稿。"
+    ja_JP: "特許文献と非特許文献の引用を整理し、重複を除いて、USPTO 様式 PTO/SB/08 の各欄に合わせて整えます。作業用の下書きです。"
   llm: "Categorizes, deduplicates, and formats patent and non-patent literature citations into the four official section orders of USPTO form PTO/SB/08a-b (U.S. Patents, U.S. Patent Application Publications, Foreign Patent Documents, and Non-Patent Literature Documents) as on iprwise.com/ids-extractor. Zero AI cost, working copy only."
 parameters:
   - name: citations
@@ -17,9 +17,13 @@ parameters:
     required: true
     label:
       en_US: "Citations"
+      zh_Hans: "引用文献"
+      ja_JP: "引用文献"
     human_description:
-      en_US: "List of cited references to categorize and deduplicate (One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages)"
-    llm_description: "List of cited references to categorize and deduplicate (One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages)"
+      en_US: "List of cited references to categorize and deduplicate. One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages."
+      zh_Hans: "要分类和去重的引用文献清单。每行一条，或使用包含以下键的 JSON 对象数组：document_number, date, name, country_code, kind_code, type, relevant_passages。"
+      ja_JP: "分類して重複を除く引用文献の一覧。一行に一件ずつ、または次のキーを持つオブジェクトの JSON 配列で入力してください: document_number, date, name, country_code, kind_code, type, relevant_passages。"
+    llm_description: "List of cited references to categorize and deduplicate. One entry per line, or a JSON array of objects with these keys: document_number, date, name, country_code, kind_code, type, relevant_passages."
     form: llm
 extra:
   python:

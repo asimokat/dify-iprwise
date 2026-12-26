@@ -2,44 +2,60 @@ identity:
   name: madrid_renewals
   author: asimokat
   label:
-    en_US: "WIPO Madrid Upcoming Renewals"
-    zh_Hans: "马德里国际商标续展与宽展提醒"
-    ja_JP: "マドプロ更新期限・猶予期間リスト"
+    en_US: "Madrid Renewals Due"
+    zh_Hans: "马德里续展到期"
+    ja_JP: "マドプロ更新期限"
 description:
   human:
-    en_US: "International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    zh_Hans: "马德里国际商标续展与宽展提醒 — International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
-    ja_JP: "マドプロ更新期限・猶予期間リスト — International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
+    en_US: "International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the grace period. Member tool: it shows the office of the country in your IPRwise profile, and only the first 10 rows until the profile is verified."
+    zh_Hans: "未来 6 个月或 12 个月内到期，或最近 6 个月内已到期、处于宽展期的国际注册。会员工具：仅显示您 IPRwise 资料中所在国家的主管局；资料经核验前只显示前 10 行。"
+    ja_JP: "今後 6 か月または 12 か月以内に満了する国際登録と、過去 6 か月以内に満了し猶予期間中の国際登録を表示します。会員向けツールで、対象は IPRwise プロフィールの国の官庁です。プロフィールが確認されるまでは最初の 10 件だけ表示されます。"
   llm: "International registrations that expire in the next 6 or 12 months, or that expired in the last 6 months and are in the renewal grace period, from WIPO data as on iprwise.com/expiring-trademarks. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
   - name: window
     type: select
     required: false
     label:
-      en_US: "Window"
+      en_US: "Renewal Window"
+      zh_Hans: "续展时段"
+      ja_JP: "更新時期"
     human_description:
-      en_US: "Default next6"
-    llm_description: "Default next6"
+      en_US: "When the registration expires (default next6)"
+      zh_Hans: "注册的到期时间（默认 next6）"
+      ja_JP: "登録の満了時期（既定は next6）"
+    llm_description: "When the registration expires (default next6)"
     form: llm
     options:
       - value: "next6"
         label:
-          en_US: "next6"
+          en_US: "Expires in the next 6 months"
+          zh_Hans: "未来 6 个月内到期"
+          ja_JP: "今後 6 か月以内に満了"
       - value: "next12"
         label:
-          en_US: "next12"
+          en_US: "Expires in the next 12 months"
+          zh_Hans: "未来 12 个月内到期"
+          ja_JP: "今後 12 か月以内に満了"
       - value: "grace"
         label:
-          en_US: "grace"
+          en_US: "In the renewal grace period"
+          zh_Hans: "处于续展宽展期"
+          ja_JP: "更新の猶予期間中"
 extra:
   python:
     source: tools/madrid_renewals.py

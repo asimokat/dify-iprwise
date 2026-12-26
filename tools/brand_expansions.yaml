@@ -2,69 +2,99 @@ identity:
   name: brand_expansions
   author: asimokat
   label:
-    en_US: "WIPO Madrid Brand Expansions"
-    zh_Hans: "马德里跨国品牌新指定国家动态"
-    ja_JP: "マドプロ新規領域拡大ブランド照会"
+    en_US: "Madrid Brand Expansions"
+    zh_Hans: "马德里品牌海外扩展"
+    ja_JP: "マドプロ・ブランド海外展開"
 description:
   human:
-    en_US: "Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
-    zh_Hans: "马德里跨国品牌新指定国家动态 — Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
-    ja_JP: "マドプロ新規領域拡大ブランド照会 — Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
+    en_US: "Lists brands that go abroad: new international registrations and subsequent designations from WIPO's daily Madrid data."
+    zh_Hans: "列出正在向海外扩展的品牌：来自 WIPO 马德里每日数据的新国际注册和后期指定。"
+    ja_JP: "海外に展開するブランドを一覧します。WIPO のマドプロ日次データにある新規国際登録と事後指定が対象です。"
   llm: "Brands expanding abroad, from WIPO's daily Madrid data as on iprwise.com/brand-expansion-alerts: new international registrations and subsequent designations (a registered brand adding countries), with holder, representative, classes and countries. Filter by designated office, kind or a word."
 parameters:
   - name: kind
     type: select
     required: false
     label:
-      en_US: "Kind"
+      en_US: "Kind of Filing"
+      zh_Hans: "申请类型"
+      ja_JP: "出願の種類"
     human_description:
-      en_US: "Default all"
-    llm_description: "Default all"
+      en_US: "Kind of filing (default all)"
+      zh_Hans: "申请类型（默认 all，即全部）"
+      ja_JP: "出願の種類（既定は all、すべて）"
+    llm_description: "Kind of filing (default all)"
     form: llm
     options:
       - value: "all"
         label:
-          en_US: "all"
+          en_US: "All"
+          zh_Hans: "全部"
+          ja_JP: "すべて"
       - value: "new_registration"
         label:
-          en_US: "new_registration"
+          en_US: "New registration"
+          zh_Hans: "新国际注册"
+          ja_JP: "新規国際登録"
       - value: "subsequent_designation"
         label:
-          en_US: "subsequent_designation"
+          en_US: "Subsequent designation"
+          zh_Hans: "后期指定"
+          ja_JP: "事後指定"
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 50)"
+      zh_Hans: "返回条数（默认 20，最多 50）"
+      ja_JP: "返す件数（既定は 20、最大 50）"
     llm_description: "Rows to return (default 20, at most 50)"
     form: llm
+    min: 1
+    max: 50
   - name: office
     type: string
     required: false
     label:
-      en_US: "Office"
+      en_US: "Designated Office"
+      zh_Hans: "指定局"
+      ja_JP: "指定官庁"
     human_description:
       en_US: "Only filings that designate this office"
+      zh_Hans: "仅限指定该主管局的申请"
+      ja_JP: "この官庁を指定した出願のみ"
     llm_description: "Only filings that designate this office"
     form: llm
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Skip this many rows (from the previous answer)"
+      zh_Hans: "跳过的条数（见上一次结果）"
+      ja_JP: "スキップする件数（前回の結果に表示）"
     llm_description: "Skip this many rows (from the previous answer)"
     form: llm
+    min: 0
+    max: 5000
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Search Words"
+      zh_Hans: "检索词"
+      ja_JP: "検索語"
     human_description:
       en_US: "Word in mark, holder or registration number"
+      zh_Hans: "商标、权利人或注册号中包含的词"
+      ja_JP: "商標、名義人または登録番号に含まれる語"
     llm_description: "Word in mark, holder or registration number"
     form: llm
 extra:

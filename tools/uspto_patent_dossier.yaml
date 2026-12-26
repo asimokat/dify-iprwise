@@ -2,68 +2,94 @@ identity:
   name: uspto_patent_dossier
   author: asimokat
   label:
-    en_US: "USPTO Patent Dossier & Assignments"
-    zh_Hans: "美国USPTO专利审查档案与转让记录"
-    ja_JP: "米国USPTO特許包袋・譲渡履歴照会"
+    en_US: "USPTO Patent Dossier"
+    zh_Hans: "美国专利档案"
+    ja_JP: "米国特許の包袋情報"
 description:
   human:
-    en_US: "Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
-    zh_Hans: "美国USPTO专利审查档案与转让记录 — Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
-    ja_JP: "米国USPTO特許包袋・譲渡履歴照会 — Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
-  llm: "Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution prosecution events, and optional file wrapper document list."
+    en_US: "Opens a U.S. application or patent from the USPTO Open Data Portal: status, examiner, assignments, parent and child applications and prosecution history."
+    zh_Hans: "通过美国专利商标局开放数据门户查询一件美国申请或专利：状态、审查员、转让记录、母案与子案以及审查历史。"
+    ja_JP: "USPTO Open Data Portal から米国の出願または特許を取得します。ステータス、審査官、譲渡記録、親出願・子出願、審査経過がわかります。"
+  llm: "Retrieves a complete U.S. Patent File Wrapper dossier for any U.S. application number (e.g. \"16/123,456\", \"16123456\") or granted patent number (e.g. \"US10123456B2\", \"D912345\") via the official USPTO Open Data Portal API behind iprwise.com/uspto-lookup: metadata & examiner/art unit, recorded patent assignments (reel/frame, conveyance, assignors/assignees), parent/child continuity, prosecution history events, and optional file wrapper document list."
 parameters:
   - name: include_assignments
     type: boolean
     required: false
     label:
       en_US: "Include Assignments"
+      zh_Hans: "包含转让记录"
+      ja_JP: "譲渡記録を含める"
     human_description:
       en_US: "Include recorded USPTO patent assignments (default true)"
+      zh_Hans: "包含 USPTO 登记的专利转让（默认 true）"
+      ja_JP: "USPTO に記録された特許の譲渡を含める（既定は true）"
     llm_description: "Include recorded USPTO patent assignments (default true)"
     form: llm
   - name: include_continuity
     type: boolean
     required: false
     label:
-      en_US: "Include Continuity"
+      en_US: "Include Parent and Child Applications"
+      zh_Hans: "包含母案与子案"
+      ja_JP: "親出願・子出願を含める"
     human_description:
       en_US: "Include parent/child continuity relationships (default true)"
+      zh_Hans: "包含母案与子案的延续关系（默认 true）"
+      ja_JP: "親出願・子出願の継続関係を含める（既定は true）"
     llm_description: "Include parent/child continuity relationships (default true)"
     form: llm
   - name: include_documents
     type: boolean
     required: false
     label:
-      en_US: "Include Documents"
+      en_US: "Include Document List"
+      zh_Hans: "包含文件清单"
+      ja_JP: "書類一覧を含める"
     human_description:
       en_US: "Include recent file wrapper document list (default false)"
+      zh_Hans: "包含近期审查档案的文件清单（默认 false）"
+      ja_JP: "最近の包袋書類の一覧を含める（既定は false）"
     llm_description: "Include recent file wrapper document list (default false)"
     form: llm
   - name: include_transactions
     type: boolean
     required: false
     label:
-      en_US: "Include Prosecution Events"
+      en_US: "Include Prosecution History"
+      zh_Hans: "包含审查历史"
+      ja_JP: "審査経過を含める"
     human_description:
-      en_US: "Include recent prosecution history prosecution events (default true)"
-    llm_description: "Include recent prosecution history prosecution events (default true)"
+      en_US: "Include recent prosecution history events (default true)"
+      zh_Hans: "包含近期审查历史记录（默认 true）"
+      ja_JP: "最近の審査経過を含める（既定は true）"
+    llm_description: "Include recent prosecution history events (default true)"
     form: llm
   - name: max_transactions
     type: number
     required: false
     label:
-      en_US: "Max Prosecution Events"
+      en_US: "Maximum History Entries"
+      zh_Hans: "审查历史最多条数"
+      ja_JP: "審査経過の最大件数"
     human_description:
-      en_US: "Maximum prosecution prosecution events to return (default 10)"
-    llm_description: "Maximum prosecution prosecution events to return (default 10)"
+      en_US: "Maximum prosecution history events to return (default 10)"
+      zh_Hans: "最多返回的审查历史条数（默认 10）"
+      ja_JP: "返す審査経過の最大件数（既定は 10）"
+    llm_description: "Maximum prosecution history events to return (default 10)"
     form: llm
+    min: 1
+    max: 25
   - name: number
     type: string
     required: true
     label:
-      en_US: "Number"
+      en_US: "Application or Patent Number"
+      zh_Hans: "申请号或专利号"
+      ja_JP: "出願番号または特許番号"
     human_description:
       en_US: "U.S. application number (\"16/123,456\", \"16123456\") or granted patent number (\"US10123456B2\", \"D912345\")"
+      zh_Hans: "美国申请号（\"16/123,456\"、\"16123456\"）或授权专利号（\"US10123456B2\"、\"D912345\"）"
+      ja_JP: "米国の出願番号（\"16/123,456\"、\"16123456\"）または特許番号（\"US10123456B2\"、\"D912345\"）"
     llm_description: "U.S. application number (\"16/123,456\", \"16123456\") or granted patent number (\"US10123456B2\", \"D912345\")"
     form: llm
 extra:

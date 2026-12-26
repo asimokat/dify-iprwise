@@ -3,13 +3,13 @@ identity:
   author: asimokat
   label:
     en_US: "EPO Global Patent Search"
-    zh_Hans: "EPO全球专利文献检索"
-    ja_JP: "EPOグローバル特許公報検索"
+    zh_Hans: "EPO 全球专利检索"
+    ja_JP: "EPO グローバル特許検索"
 description:
   human:
-    en_US: "Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
-    zh_Hans: "EPO全球专利文献检索 — Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
-    ja_JP: "EPOグローバル特許公報検索 — Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
+    en_US: "Searches patent publications of more than 100 authorities through the EPO's Open Patent Services: words, applicant, inventor, IPC or CPC, country and date."
+    zh_Hans: "通过欧洲专利局 OPS 检索 100 多个专利机构的公布文献：关键词、申请人、发明人、IPC 或 CPC、国家和日期。"
+    ja_JP: "欧州特許庁の OPS で 100 を超える官庁の特許公報を検索します。キーワード、出願人、発明者、IPC または CPC、国、日付で絞り込めます。"
   llm: "Searches global published patent documents (EP, WIPO PCT WO, US, TR, DE, CN, JP, KR and 100+ authorities) via the official European Patent Office Open Patent Services API (OPS v3.2 / INPADOC) behind iprwise.com/epo-patent-search. Filter by keywords in title/abstract (query), applicant/company name (applicant), inventor name (inventor), IPC/CPC classification (ipc), two-letter publication authority (country), publication date range (date_from, date_to), or a raw EPO CQL expression (cql). Returns bibliographic summaries, INPADOC family IDs, and direct official Espacenet links."
 parameters:
   - name: applicant
@@ -17,44 +17,64 @@ parameters:
     required: false
     label:
       en_US: "Applicant"
+      zh_Hans: "申请人"
+      ja_JP: "出願人"
     human_description:
       en_US: "Applicant / company / assignee name, for example \"Aselsan\" or \"Siemens\""
+      zh_Hans: "申请人、公司或受让人名称，例如 \"Aselsan\" 或 \"Siemens\""
+      ja_JP: "出願人、企業または譲受人の名称。例: \"Aselsan\"、\"Siemens\""
     llm_description: "Applicant / company / assignee name, for example \"Aselsan\" or \"Siemens\""
     form: llm
   - name: country
     type: string
     required: false
     label:
-      en_US: "Country"
+      en_US: "Publication Authority"
+      zh_Hans: "公布机构"
+      ja_JP: "公報発行官庁"
     human_description:
       en_US: "Two-letter publication authority prefix, for example \"EP\", \"WO\", \"US\", \"TR\", \"DE\", \"CN\", \"JP\", \"KR\""
+      zh_Hans: "公布机构的两位代码，例如 \"EP\"、\"WO\"、\"US\"、\"TR\"、\"DE\"、\"CN\"、\"JP\"、\"KR\""
+      ja_JP: "公報発行官庁の二文字コード。例: \"EP\"、\"WO\"、\"US\"、\"TR\"、\"DE\"、\"CN\"、\"JP\"、\"KR\""
     llm_description: "Two-letter publication authority prefix, for example \"EP\", \"WO\", \"US\", \"TR\", \"DE\", \"CN\", \"JP\", \"KR\""
     form: llm
   - name: cql
     type: string
     required: false
     label:
-      en_US: "Cql"
+      en_US: "CQL Query"
+      zh_Hans: "CQL 检索式"
+      ja_JP: "CQL 検索式"
     human_description:
       en_US: "Optional raw EPO OPS CQL query"
+      zh_Hans: "可选：EPO OPS 原始 CQL 检索式"
+      ja_JP: "任意: EPO OPS の CQL 検索式"
     llm_description: "Optional raw EPO OPS CQL query"
     form: llm
   - name: date_from
     type: string
     required: false
     label:
-      en_US: "Date From"
+      en_US: "Published From"
+      zh_Hans: "公布日起"
+      ja_JP: "公開日（開始）"
     human_description:
       en_US: "Earliest publication date (YYYY-MM-DD or YYYYMMDD)"
+      zh_Hans: "最早公布日（YYYY-MM-DD 或 YYYYMMDD）"
+      ja_JP: "最も早い公開日（YYYY-MM-DD または YYYYMMDD）"
     llm_description: "Earliest publication date (YYYY-MM-DD or YYYYMMDD)"
     form: llm
   - name: date_to
     type: string
     required: false
     label:
-      en_US: "Date To"
+      en_US: "Published To"
+      zh_Hans: "公布日止"
+      ja_JP: "公開日（終了）"
     human_description:
       en_US: "Latest publication date (YYYY-MM-DD or YYYYMMDD)"
+      zh_Hans: "最晚公布日（YYYY-MM-DD 或 YYYYMMDD）"
+      ja_JP: "最も遅い公開日（YYYY-MM-DD または YYYYMMDD）"
     llm_description: "Latest publication date (YYYY-MM-DD or YYYYMMDD)"
     form: llm
   - name: inventor
@@ -62,44 +82,68 @@ parameters:
     required: false
     label:
       en_US: "Inventor"
+      zh_Hans: "发明人"
+      ja_JP: "発明者"
     human_description:
       en_US: "Inventor surname or full name"
+      zh_Hans: "发明人的姓氏或全名"
+      ja_JP: "発明者の姓またはフルネーム"
     llm_description: "Inventor surname or full name"
     form: llm
   - name: ipc
     type: string
     required: false
     label:
-      en_US: "Ipc"
+      en_US: "IPC or CPC Symbol"
+      zh_Hans: "IPC 或 CPC 分类号"
+      ja_JP: "IPC または CPC 記号"
     human_description:
       en_US: "IPC or CPC classification symbol, for example \"H04W\" or \"A61K 31/00\""
+      zh_Hans: "IPC 或 CPC 分类号，例如 \"H04W\" 或 \"A61K 31/00\""
+      ja_JP: "IPC または CPC の分類記号。例: \"H04W\"、\"A61K 31/00\""
     llm_description: "IPC or CPC classification symbol, for example \"H04W\" or \"A61K 31/00\""
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 10, at most 25)"
+      zh_Hans: "返回条数（默认 10，最多 25）"
+      ja_JP: "返す件数（既定は 10、最大 25）"
     llm_description: "Rows to return (default 10, at most 25)"
     form: llm
+    min: 1
+    max: 25
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Zero-based result offset for pagination (default 0, up to 1975)"
+      zh_Hans: "翻页用的结果偏移量，从零开始（默认 0，最大 1975）"
+      ja_JP: "ページ送り用の開始位置。ゼロから数えます（既定は 0、最大 1975）"
     llm_description: "Zero-based result offset for pagination (default 0, up to 1975)"
     form: llm
+    min: 0
+    max: 1975
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Search Words"
+      zh_Hans: "检索词"
+      ja_JP: "検索語"
     human_description:
       en_US: "Keywords in patent title or abstract, for example \"solid state battery\""
+      zh_Hans: "专利标题或摘要中的关键词，例如 \"solid state battery\""
+      ja_JP: "特許の発明の名称または要約に含まれるキーワード。例: \"solid state battery\""
     llm_description: "Keywords in patent title or abstract, for example \"solid state battery\""
     form: llm
 extra:

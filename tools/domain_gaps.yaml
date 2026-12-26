@@ -2,32 +2,42 @@ identity:
   name: domain_gaps
   author: asimokat
   label:
-    en_US: "Madrid Brand Local Domain Gaps"
-    zh_Hans: "新指定马德里品牌国别域名空缺"
-    ja_JP: "マドプロ指定ブランドのローカルドメイン空き状況"
+    en_US: "Domain Gaps of New Madrid Marks"
+    zh_Hans: "新指定马德里商标的域名空缺"
+    ja_JP: "新規指定マドプロ商標の空きドメイン"
 description:
   human:
-    en_US: "International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
-    zh_Hans: "新指定马德里品牌国别域名空缺 — International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
-    ja_JP: "マドプロ指定ブランドのローカルドメイン空き状況 — International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
+    en_US: "Marks that designated your office in the last 28 days and whose local domain name appears to be free. Member tool: it shows the office of the country in your IPRwise profile, and only the first 10 rows until the profile is verified."
+    zh_Hans: "最近 28 天内指定贵国主管局、且对应的本地域名似乎尚未注册的商标。会员工具：仅显示您 IPRwise 资料中所在国家的主管局；资料经核验前只显示前 10 行。"
+    ja_JP: "過去 28 日間に自国官庁を指定し、対応する現地ドメイン名が未登録とみられる商標を表示します。会員向けツールで、対象は IPRwise プロフィールの国の官庁です。プロフィールが確認されるまでは最初の 10 件だけ表示されます。"
   llm: "International (Madrid) trademark registrations that newly designated the member's own office in the last 28 days where the corresponding local country-code domain appears unregistered/free, as on iprwise.com/domain-gaps: mark name, IRN, unregistered local domains, Nice classes, holder, foreign representative, WIPO Madrid Monitor link and the iprwise.com/domain-gaps tool link. Member tool: works for signed-in IPRwise members and shows exactly what the member sees on the site: only the office of the country in their IPRwise profile, and for members not yet verified the first 10 rows with the total. Administrators may pass an optional office code."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
   - name: office
     type: string
     required: false
     label:
-      en_US: "Office"
+      en_US: "Office (Administrators Only)"
+      zh_Hans: "主管局（仅限管理员）"
+      ja_JP: "官庁（管理者のみ）"
     human_description:
       en_US: "Administrator only: two-letter WIPO office code; regular members always see the office of their IPRwise profile country"
+      zh_Hans: "仅限管理员：两位 WIPO 主管局代码；普通会员始终看到其 IPRwise 资料所在国家的主管局"
+      ja_JP: "管理者のみ: 二文字の WIPO 官庁コード。一般会員には常に IPRwise プロフィールの国の官庁が表示されます"
     llm_description: "Administrator only: two-letter WIPO office code; regular members always see the office of their IPRwise profile country"
     form: llm
 extra:

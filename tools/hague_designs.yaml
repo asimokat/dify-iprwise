@@ -2,32 +2,42 @@ identity:
   name: hague_designs
   author: asimokat
   label:
-    en_US: "WIPO Hague International Designs"
-    zh_Hans: "WIPO海牙国际外观设计查询"
-    ja_JP: "WIPOハーグ国際意匠データ照会"
+    en_US: "Hague International Designs"
+    zh_Hans: "海牙国际外观设计"
+    ja_JP: "ハーグ国際意匠登録"
 description:
   human:
-    en_US: "International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
-    zh_Hans: "WIPO海牙国际外观设计查询 — International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
-    ja_JP: "WIPOハーグ国際意匠データ照会 — International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
+    en_US: "International design registrations that designate an office, from WIPO's weekly Hague bulletin: newest, expiring, without a representative, or refused."
+    zh_Hans: "来自 WIPO 海牙每周公报、指定某主管局的国际外观设计注册：最新、即将到期、无代理人或被驳回。"
+    ja_JP: "WIPO が毎週発行するハーグ公報から、官庁を指定した国際意匠登録を表示します。新着、まもなく満了、代理人なし、拒絶の別に見られます。"
   llm: "International industrial design registrations (Hague System) that designate an office, from WIPO's weekly Hague bulletin as on iprwise.com/hague-designs: registration number, product, number of designs, Locarno class, holder, representative, registration and expiry dates, designated countries. Views: recent (newest registrations), expiring (protection ends within 90 days), unrepresented (no representative recorded, as on iprwise.com/hague-unrepresented), refused (designs the office refused)."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 60)"
+      zh_Hans: "返回条数（默认 20，最多 60）"
+      ja_JP: "返す件数（既定は 20、最大 60）"
     llm_description: "Rows to return (default 20, at most 60)"
     form: llm
+    min: 1
+    max: 60
   - name: office
     type: string
     required: true
     label:
-      en_US: "Office"
+      en_US: "Designated Office"
+      zh_Hans: "指定局"
+      ja_JP: "指定官庁"
     human_description:
       en_US: "Designated office, for example \"TR\", \"EM\", \"US\", \"JP\""
+      zh_Hans: "指定局，例如 \"TR\"、\"EM\"、\"US\"、\"JP\""
+      ja_JP: "指定官庁。例: \"TR\"、\"EM\"、\"US\"、\"JP\""
     llm_description: "Designated office, for example \"TR\", \"EM\", \"US\", \"JP\""
     form: llm
   - name: view
@@ -35,23 +45,35 @@ parameters:
     required: false
     label:
       en_US: "View"
+      zh_Hans: "视图"
+      ja_JP: "表示内容"
     human_description:
-      en_US: "Default recent"
-    llm_description: "Default recent"
+      en_US: "Which designs to list (default recent)"
+      zh_Hans: "要列出的外观设计（默认 recent，即最新）"
+      ja_JP: "一覧する意匠（既定は recent、新着）"
+    llm_description: "Which designs to list (default recent)"
     form: llm
     options:
       - value: "recent"
         label:
-          en_US: "recent"
+          en_US: "Newest registrations"
+          zh_Hans: "最新注册"
+          ja_JP: "新着登録"
       - value: "expiring"
         label:
-          en_US: "expiring"
+          en_US: "Expiring within 90 days"
+          zh_Hans: "90 天内到期"
+          ja_JP: "90 日以内に満了"
       - value: "unrepresented"
         label:
-          en_US: "unrepresented"
+          en_US: "Without a representative"
+          zh_Hans: "无代理人"
+          ja_JP: "代理人なし"
       - value: "refused"
         label:
-          en_US: "refused"
+          en_US: "Refused by the office"
+          zh_Hans: "被主管局驳回"
+          ja_JP: "官庁が拒絶"
 extra:
   python:
     source: tools/hague_designs.py

@@ -2,95 +2,137 @@ identity:
   name: madrid_refusals
   author: asimokat
   label:
-    en_US: "WIPO Madrid Provisional Refusals"
-    zh_Hans: "WIPO马德里临时驳回与绝限追踪"
-    ja_JP: "WIPOマドプロ暫定拒絶通報検索"
+    en_US: "Madrid Provisional Refusals"
+    zh_Hans: "马德里临时驳回"
+    ja_JP: "マドプロ暫定拒絶通報"
 description:
   human:
-    en_US: "Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
-    zh_Hans: "WIPO马德里临时驳回与绝限追踪 — Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
-    ja_JP: "WIPOマドプロ暫定拒絶通報検索 — Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
+    en_US: "Provisional refusals recorded by WIPO, newest notification first, with an estimated response day. Filter by office, class, origin or type."
+    zh_Hans: "WIPO 登记的临时驳回，最新通知排在最前，并附估算的答复日。可按主管局、类别、原属局或类型筛选。"
+    ja_JP: "WIPO に記録された暫定拒絶通報を通報の新しい順に表示し、応答日の目安を付けます。官庁、区分、本国官庁、種類で絞り込めます。"
   llm: "Provisional refusals that offices notified on international (Madrid) trademark registrations, from WIPO data as on iprwise.com/wipo-leads and iprwise.com/class-specific-refusals: mark, refusing office, total or partial, notification date, response deadline (the same office rule as the IPRwise weekly bulletin), holder, representative, office of origin and number of designated countries. By default only open refusals whose deadline has not passed, newest notification first. Filter by refusing office, Nice class, office of origin, total or partial, or number of designations. Refused classes are shown only where WIPO records them."
 parameters:
   - name: class
     type: number
     required: false
     label:
-      en_US: "Class"
+      en_US: "Nice Class"
+      zh_Hans: "尼斯类别"
+      ja_JP: "ニース分類の区分"
     human_description:
       en_US: "Only marks in this Nice class"
+      zh_Hans: "仅限该尼斯类别的商标"
+      ja_JP: "このニース区分の商標のみ"
     llm_description: "Only marks in this Nice class"
     form: llm
+    min: 1
+    max: 45
   - name: include_closed
     type: boolean
     required: false
     label:
-      en_US: "Include Closed"
+      en_US: "Include Closed Refusals"
+      zh_Hans: "包含已结案驳回"
+      ja_JP: "終了した拒絶を含める"
     human_description:
       en_US: "Also show refusals already closed by a final decision"
+      zh_Hans: "同时显示已由最终决定结案的驳回"
+      ja_JP: "最終決定で終了した拒絶も表示"
     llm_description: "Also show refusals already closed by a final decision"
     form: llm
   - name: include_expired
     type: boolean
     required: false
     label:
-      en_US: "Include Expired"
+      en_US: "Include Passed Deadlines"
+      zh_Hans: "包含期限已过的驳回"
+      ja_JP: "期限経過分を含める"
     human_description:
       en_US: "Also show refusals whose response deadline has passed"
+      zh_Hans: "同时显示答复期限已过的驳回"
+      ja_JP: "応答期限を過ぎた拒絶も表示"
     llm_description: "Also show refusals whose response deadline has passed"
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
   - name: min_designations
     type: number
     required: false
     label:
-      en_US: "Min Designations"
+      en_US: "Minimum Designated Countries"
+      zh_Hans: "最少指定国数量"
+      ja_JP: "最少指定国数"
     human_description:
       en_US: "Only marks designating at least this many countries"
+      zh_Hans: "仅限至少指定这么多国家的商标"
+      ja_JP: "指定国がこの数以上の商標のみ"
     llm_description: "Only marks designating at least this many countries"
     form: llm
+    min: 1
+    max: 130
   - name: office
     type: string
     required: false
     label:
-      en_US: "Office"
+      en_US: "Refusing Office"
+      zh_Hans: "驳回局"
+      ja_JP: "拒絶した官庁"
     human_description:
       en_US: "Refusing (designated) office, for example \"TR\", \"CN\", \"US\", \"EM\""
+      zh_Hans: "作出驳回的（指定）局，例如 \"TR\"、\"CN\"、\"US\"、\"EM\""
+      ja_JP: "拒絶した（指定）官庁。例: \"TR\"、\"CN\"、\"US\"、\"EM\""
     llm_description: "Refusing (designated) office, for example \"TR\", \"CN\", \"US\", \"EM\""
     form: llm
   - name: origin_office
     type: string
     required: false
     label:
-      en_US: "Origin Office"
+      en_US: "Office of Origin"
+      zh_Hans: "原属局"
+      ja_JP: "本国官庁"
     human_description:
       en_US: "Only marks from this office of origin"
+      zh_Hans: "仅限该原属局的商标"
+      ja_JP: "この本国官庁の商標のみ"
     llm_description: "Only marks from this office of origin"
     form: llm
   - name: type
     type: select
     required: false
     label:
-      en_US: "Type"
+      en_US: "Refusal Type"
+      zh_Hans: "驳回类型"
+      ja_JP: "拒絶の種類"
     human_description:
       en_US: "Total or partial refusal"
+      zh_Hans: "全部驳回或部分驳回"
+      ja_JP: "全部拒絶または一部拒絶"
     llm_description: "Total or partial refusal"
     form: llm
     options:
       - value: "total"
         label:
-          en_US: "total"
+          en_US: "Total refusal"
+          zh_Hans: "全部驳回"
+          ja_JP: "全部拒絶"
       - value: "partial"
         label:
-          en_US: "partial"
+          en_US: "Partial refusal"
+          zh_Hans: "部分驳回"
+          ja_JP: "一部拒絶"
 extra:
   python:
     source: tools/madrid_refusals.py

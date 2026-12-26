@@ -2,14 +2,14 @@ identity:
   name: find_attorneys
   author: asimokat
   label:
-    en_US: "Find Local IP Attorneys"
-    zh_Hans: "检索全球本土知识产权律师"
-    ja_JP: "海外現地知財代理人・弁理士検索"
+    en_US: "Find IP Attorneys"
+    zh_Hans: "查找知识产权律师"
+    ja_JP: "知財代理人を探す"
 description:
   human:
-    en_US: "Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
-    zh_Hans: "检索全球本土知识产权律师 — Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
-    ja_JP: "海外現地知財代理人・弁理士検索 — Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
+    en_US: "Lists IP attorneys and firms of a country from the IPRwise directory, which is compiled from public sources. Members checked by IPRwise come first."
+    zh_Hans: "列出 IPRwise 名录中某个国家的知识产权律师和事务所。名录由公开来源汇编，经 IPRwise 核验的会员排在前面。"
+    ja_JP: "IPRwise ディレクトリから、指定した国の知財代理人と事務所を一覧します。ディレクトリは公開情報から作成され、IPRwise が確認した会員が先に表示されます。"
   llm: "Lists IP attorneys and firms in a country from the IPRwise directory (more than 25,000 records compiled from public sources such as the EPO list of professional representatives). IPRwise members whose identity and professional registration IPRwise has checked are listed first. Optional filters: practice and city. Each entry has a profile link on iprwise.com; give the user those links. Up to 25 entries per call; use offset for more."
 parameters:
   - name: city
@@ -17,8 +17,12 @@ parameters:
     required: false
     label:
       en_US: "City"
+      zh_Hans: "城市"
+      ja_JP: "都市"
     human_description:
       en_US: "City name in English, for example \"Hanoi\""
+      zh_Hans: "英文城市名，例如 \"Hanoi\""
+      ja_JP: "英語の都市名。例: \"Hanoi\""
     llm_description: "City name in English, for example \"Hanoi\""
     form: llm
   - name: country
@@ -26,50 +30,78 @@ parameters:
     required: true
     label:
       en_US: "Country"
+      zh_Hans: "国家"
+      ja_JP: "国"
     human_description:
       en_US: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
+      zh_Hans: "英文国名（\"Viet Nam\"、\"Türkiye\"）或两位 ISO 代码（\"VN\"）"
+      ja_JP: "英語の国名（\"Viet Nam\"、\"Türkiye\"）または二文字の ISO コード（\"VN\"）"
     llm_description: "Country name in English (\"Viet Nam\", \"Türkiye\") or two-letter ISO code (\"VN\")"
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Entries per call (default 10)"
+      zh_Hans: "每次调用返回的条目数（默认 10）"
+      ja_JP: "一回の呼び出しで返す件数（既定は 10）"
     llm_description: "Entries per call (default 10)"
     form: llm
+    min: 1
+    max: 25
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Skip this many directory records (from the previous answer; at most 200)"
+      zh_Hans: "跳过的名录条目数（见上一次结果；最多 200）"
+      ja_JP: "スキップするディレクトリの件数（前回の結果に表示、最大 200）"
     llm_description: "Skip this many directory records (from the previous answer; at most 200)"
     form: llm
+    min: 0
+    max: 200
   - name: practice
     type: select
     required: false
     label:
       en_US: "Practice"
+      zh_Hans: "业务领域"
+      ja_JP: "取扱分野"
     human_description:
       en_US: "any (default), trademark, patent (includes European patent attorneys) or european_patent"
+      zh_Hans: "any（默认，不限）、trademark（商标）、patent（专利，含欧洲专利代理人）或 european_patent（欧洲专利）"
+      ja_JP: "any（既定、指定なし）、trademark（商標）、patent（特許。欧州特許代理人を含む）、european_patent（欧州特許）"
     llm_description: "any (default), trademark, patent (includes European patent attorneys) or european_patent"
     form: llm
     options:
       - value: "any"
         label:
-          en_US: "any"
+          en_US: "Any"
+          zh_Hans: "不限"
+          ja_JP: "指定なし"
       - value: "trademark"
         label:
-          en_US: "trademark"
+          en_US: "Trademark"
+          zh_Hans: "商标"
+          ja_JP: "商標"
       - value: "patent"
         label:
-          en_US: "patent"
+          en_US: "Patent"
+          zh_Hans: "专利"
+          ja_JP: "特許"
       - value: "european_patent"
         label:
-          en_US: "european_patent"
+          en_US: "European patent"
+          zh_Hans: "欧洲专利"
+          ja_JP: "欧州特許"
 extra:
   python:
     source: tools/find_attorneys.py

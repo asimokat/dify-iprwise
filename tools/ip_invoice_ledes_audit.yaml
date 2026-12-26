@@ -2,162 +2,241 @@ identity:
   name: ip_invoice_ledes_audit
   author: asimokat
   label:
-    en_US: "IP Invoice Official Fee Audit & LEDES"
-    zh_Hans: "知产账单官费核对与LEDES导出"
-    ja_JP: "知財請求書の庁費用照合・LEDES出力"
+    en_US: "Invoice Fee Check and LEDES"
+    zh_Hans: "账单官费核对与 LEDES"
+    ja_JP: "請求書の庁費用確認と LEDES"
 description:
   human:
-    en_US: "Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
-    zh_Hans: "知产账单官费核对与LEDES导出 — Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
-    ja_JP: "知財請求書の庁費用照合・LEDES出力 — Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
+    en_US: "Compares the official trademark fee on a foreign associate's invoice with the official tariff of 13 offices and writes LEDES 1998B lines."
+    zh_Hans: "将外国代理机构账单中的商标官费与 13 个主管局的官方收费标准核对，并生成 LEDES 1998B 账单行。"
+    ja_JP: "海外代理人の請求書にある商標の庁費用を 13 の官庁の公式料金と照合し、LEDES 1998B の明細行を作成します。"
   llm: "Audits a foreign IP associate invoice's billed official government trademark fee against IPRwise's verified official tariffs across 13 IP offices (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN), flags exact matches or overcharge/undercharge differences, and generates ready-to-import LEDES 1998B billing lines as on iprwise.com/invoice-to-ledes."
 parameters:
   - name: agent_ref
     type: string
     required: false
     label:
-      en_US: "Agent Ref"
+      en_US: "Associate's Matter Number"
+      zh_Hans: "外国代理机构案号"
+      ja_JP: "現地代理人の整理番号"
     human_description:
-      en_US: "agent_ref"
-    llm_description: "agent_ref"
+      en_US: "The foreign associate's matter number for the LEDES LAW_FIRM_MATTER_ID field, for example \"FA-7781\""
+      zh_Hans: "外国代理机构的案号，写入 LEDES 的 LAW_FIRM_MATTER_ID 字段，例如 \"FA-7781\""
+      ja_JP: "現地代理人の整理番号。LEDES の LAW_FIRM_MATTER_ID 欄に入ります。例: \"FA-7781\""
+    llm_description: "The foreign associate's matter number for the LEDES LAW_FIRM_MATTER_ID field, for example \"FA-7781\""
     form: llm
   - name: billed_official_fee
     type: number
     required: true
     label:
       en_US: "Billed Official Fee"
+      zh_Hans: "账单中的官费"
+      ja_JP: "請求書の庁費用"
     human_description:
       en_US: "Official government fee amount billed on the invoice"
+      zh_Hans: "账单中列出的官费金额"
+      ja_JP: "請求書に記載された庁費用の額"
     llm_description: "Official government fee amount billed on the invoice"
     form: llm
+    min: 0
   - name: classes
     type: number
     required: true
     label:
-      en_US: "Classes"
+      en_US: "Number of Classes"
+      zh_Hans: "类别数量"
+      ja_JP: "区分数"
     human_description:
       en_US: "Number of Nice classes filed (1-45)"
+      zh_Hans: "申请的尼斯类别数量（1-45）"
+      ja_JP: "出願したニース分類の区分数（1-45）"
     llm_description: "Number of Nice classes filed (1-45)"
     form: llm
+    min: 1
+    max: 45
   - name: client_ref
     type: string
     required: false
     label:
-      en_US: "Client Ref"
+      en_US: "Your Matter Number"
+      zh_Hans: "我方案号"
+      ja_JP: "自社の整理番号"
     human_description:
-      en_US: "client_ref"
-    llm_description: "client_ref"
+      en_US: "Your own matter number for the LEDES CLIENT_MATTER_ID field, for example \"TM-1042\""
+      zh_Hans: "我方案号，写入 LEDES 的 CLIENT_MATTER_ID 字段，例如 \"TM-1042\""
+      ja_JP: "自社の整理番号。LEDES の CLIENT_MATTER_ID 欄に入ります。例: \"TM-1042\""
+    llm_description: "Your own matter number for the LEDES CLIENT_MATTER_ID field, for example \"TM-1042\""
     form: llm
   - name: currency
     type: string
     required: false
     label:
       en_US: "Currency"
+      zh_Hans: "币种"
+      ja_JP: "通貨"
     human_description:
       en_US: "Optional ISO currency code (defaults to the office official currency)"
+      zh_Hans: "可选：ISO 货币代码（默认为该主管局的官方货币）"
+      ja_JP: "任意: ISO 通貨コード（既定はその官庁の公式通貨）"
     llm_description: "Optional ISO currency code (defaults to the office official currency)"
     form: llm
   - name: disbursements
     type: number
     required: false
     label:
-      en_US: "Disbursements"
+      en_US: "Other Disbursements"
+      zh_Hans: "其他代垫费用"
+      ja_JP: "その他の立替費用"
     human_description:
       en_US: "Optional other disbursements on the invoice"
+      zh_Hans: "可选：账单中的其他代垫费用"
+      ja_JP: "任意: 請求書のその他の立替費用"
     llm_description: "Optional other disbursements on the invoice"
     form: llm
+    min: 0
   - name: invoice_date
     type: string
     required: false
     label:
       en_US: "Invoice Date"
+      zh_Hans: "账单日期"
+      ja_JP: "請求日"
     human_description:
-      en_US: "YYYY-MM-DD"
-    llm_description: "YYYY-MM-DD"
+      en_US: "Invoice date (YYYY-MM-DD)"
+      zh_Hans: "账单日期（YYYY-MM-DD）"
+      ja_JP: "請求日（YYYY-MM-DD）"
+    llm_description: "Invoice date (YYYY-MM-DD)"
     form: llm
   - name: invoice_number
     type: string
     required: false
     label:
       en_US: "Invoice Number"
+      zh_Hans: "账单编号"
+      ja_JP: "請求書番号"
     human_description:
-      en_US: "invoice_number"
-    llm_description: "invoice_number"
+      en_US: "Invoice number printed on the LEDES lines, for example \"INV-2026-014\" (default: INV- and the invoice date)"
+      zh_Hans: "印在 LEDES 账单行上的账单编号，例如 \"INV-2026-014\"（默认：INV- 加账单日期）"
+      ja_JP: "LEDES の明細行に記載する請求書番号。例: \"INV-2026-014\"（既定: INV- と請求日）"
+    llm_description: "Invoice number printed on the LEDES lines, for example \"INV-2026-014\" (default: INV- and the invoice date)"
     form: llm
   - name: mark_or_title
     type: string
     required: false
     label:
-      en_US: "Mark Or Title"
+      en_US: "Mark or Title"
+      zh_Hans: "商标或案件名称"
+      ja_JP: "商標または案件名"
     human_description:
-      en_US: "mark_or_title"
-    llm_description: "mark_or_title"
+      en_US: "Trademark or matter title used as the invoice description, for example \"MAVIKORU, classes 9 and 42\""
+      zh_Hans: "用作账单说明的商标或案件名称，例如 \"MAVIKORU, classes 9 and 42\""
+      ja_JP: "請求書の摘要に使う商標名または案件名。例: \"MAVIKORU, classes 9 and 42\""
+    llm_description: "Trademark or matter title used as the invoice description, for example \"MAVIKORU, classes 9 and 42\""
     form: llm
   - name: office
     type: select
     required: true
     label:
       en_US: "Office"
+      zh_Hans: "主管局"
+      ja_JP: "官庁"
     human_description:
       en_US: "IP office code (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN)"
+      zh_Hans: "主管局代码（US、EM、GB、TR、DE、JP、CN、KR、CA、AU、BR、CH、IN）"
+      ja_JP: "官庁コード（US、EM、GB、TR、DE、JP、CN、KR、CA、AU、BR、CH、IN）"
     llm_description: "IP office code (US, EM, GB, TR, DE, JP, CN, KR, CA, AU, BR, CH, IN)"
     form: llm
     options:
       - value: "US"
         label:
-          en_US: "US"
+          en_US: "US (United States)"
+          zh_Hans: "US（美国）"
+          ja_JP: "US（米国）"
       - value: "EM"
         label:
-          en_US: "EM"
+          en_US: "EM (European Union)"
+          zh_Hans: "EM（欧盟）"
+          ja_JP: "EM（欧州連合）"
       - value: "GB"
         label:
-          en_US: "GB"
+          en_US: "GB (United Kingdom)"
+          zh_Hans: "GB（英国）"
+          ja_JP: "GB（英国）"
       - value: "TR"
         label:
-          en_US: "TR"
+          en_US: "TR (Türkiye)"
+          zh_Hans: "TR（土耳其）"
+          ja_JP: "TR（トルコ）"
       - value: "DE"
         label:
-          en_US: "DE"
+          en_US: "DE (Germany)"
+          zh_Hans: "DE（德国）"
+          ja_JP: "DE（ドイツ）"
       - value: "JP"
         label:
-          en_US: "JP"
+          en_US: "JP (Japan)"
+          zh_Hans: "JP（日本）"
+          ja_JP: "JP（日本）"
       - value: "CN"
         label:
-          en_US: "CN"
+          en_US: "CN (China)"
+          zh_Hans: "CN（中国）"
+          ja_JP: "CN（中国）"
       - value: "KR"
         label:
-          en_US: "KR"
+          en_US: "KR (South Korea)"
+          zh_Hans: "KR（韩国）"
+          ja_JP: "KR（韓国）"
       - value: "CA"
         label:
-          en_US: "CA"
+          en_US: "CA (Canada)"
+          zh_Hans: "CA（加拿大）"
+          ja_JP: "CA（カナダ）"
       - value: "AU"
         label:
-          en_US: "AU"
+          en_US: "AU (Australia)"
+          zh_Hans: "AU（澳大利亚）"
+          ja_JP: "AU（オーストラリア）"
       - value: "BR"
         label:
-          en_US: "BR"
+          en_US: "BR (Brazil)"
+          zh_Hans: "BR（巴西）"
+          ja_JP: "BR（ブラジル）"
       - value: "CH"
         label:
-          en_US: "CH"
+          en_US: "CH (Switzerland)"
+          zh_Hans: "CH（瑞士）"
+          ja_JP: "CH（スイス）"
       - value: "IN"
         label:
-          en_US: "IN"
+          en_US: "IN (India)"
+          zh_Hans: "IN（印度）"
+          ja_JP: "IN（インド）"
   - name: professional_fee
     type: number
     required: false
     label:
       en_US: "Professional Fee"
+      zh_Hans: "代理服务费"
+      ja_JP: "代理人手数料"
     human_description:
       en_US: "Optional professional attorney fee on the invoice"
+      zh_Hans: "可选：账单中的代理服务费"
+      ja_JP: "任意: 請求書の代理人手数料"
     llm_description: "Optional professional attorney fee on the invoice"
     form: llm
+    min: 0
   - name: tariff_option
     type: string
     required: false
     label:
       en_US: "Tariff Option"
+      zh_Hans: "收费选项"
+      ja_JP: "料金オプション"
     human_description:
       en_US: "Optional filing tariff option ID (e.g. \"base\", \"freeform\", \"online\")"
+      zh_Hans: "可选：申请收费选项的标识（例如 \"base\"、\"freeform\"、\"online\"）"
+      ja_JP: "任意: 出願料金オプションの ID（例: \"base\"、\"freeform\"、\"online\"）"
     llm_description: "Optional filing tariff option ID (e.g. \"base\", \"freeform\", \"online\")"
     form: llm
 extra:

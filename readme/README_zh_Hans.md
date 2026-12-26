@@ -1,15 +1,50 @@
-# IPRwise：全球商标、专利与 WIPO 涉外知识产权智能（Dify 官方工具插件）
+# IPRwise：适用于 Dify 的商标、专利与 WIPO 数据
 
-为您的 Dify 智能体（Agent）、对话流（Chatflow）与工作流（Workflow）接入 **[IPRwise](https://www.iprwise.com/ai)** 的 **36 个严格只读知识产权权威工具**：涵盖 191 个国家/地区官方知识产权法规与委托书公证要求、国际条约路线核验、12 大知产局（含 `CNIPA`、`JPO`、`KIPO`、`USPTO`、`EPO`、`EUIPO`、`TR`、`WIPO`）法定绝限顺延计算、13 局官方商标规费与马德里瑞士法郎总费用测算、WIPO MGS 24 语种官方商品与服务标准译文及审查接受度、尼斯分类 2027 版核查、欧洲专利局 EPO OPS 同族专利档案、美国 USPTO TSDR 商标与专利审查档案（File Wrapper），以及全球 25,000+ 海外本土认证知产律师名录。
+本插件为您的 Dify 智能体、对话流和工作流提供 [IPRwise](https://www.iprwise.com/ai) 的 **36 个只读工具**：191 个国家的知识产权要点（附官方来源）、申请途径、12 个主管局的期限计算、13 个主管局的商标官费、WIPO 马德里、海牙和 PCT 数据、WIPO MGS 商品服务用语、尼斯分类 2027 版核查、EPO 与 USPTO 记录，以及知识产权律师名录。
 
-## 安装与密钥配置（Setup）
+## 安装与密钥
 
 1. 在 Dify Marketplace 安装 **IPRwise** 插件。
-2. 访问 **[https://www.iprwise.com/ai](https://www.iprwise.com/ai)**（使用邮箱、Google、Microsoft 或 LinkedIn 免费注册登录），点击生成个人密钥 **`iprw_key_...`**。
-3. 在 Dify 插件授权窗口粘贴 `iprw_key_...` 即可完成实时校验（免费账户每日享有 300 次只读调用额度，UTC 00:00 重置）。
+2. 使用免费账户登录 **https://www.iprwise.com/ai**，创建个人 API 密钥（`iprw_key_...`）。
+3. 在 Dify 中打开“插件 -> IPRwise -> 授权”，粘贴密钥。插件会立即校验。
 
-## 网络与源代码
+每个账户同时只有一个密钥：新密钥会取代旧密钥。每个账户每日 300 次调用，UTC 00:00 重置。部分工具另有更低的上限。Dify 实例需允许 HTTPS 访问 `https://www.iprwise.com`。
 
-- **出站域名要求：** Dify 实例需允许 HTTPS 访问 `https://www.iprwise.com`。
-- **插件开源仓库：** https://github.com/asimokat/dify-iprwise
-- **隐私政策：** [PRIVACY.md](../PRIVACY.md) · https://www.iprwise.com/privacy · 联系邮箱：`info@iprwise.com`
+## 输出
+
+每个工具都返回带来源链接的 `text` 和完整的 `json`。`ip_deadline`、`madrid_refusal_pack`、`official_fees` 和 `nice_2027_check` 还提供可在后续节点中选用的输出变量。调用失败时工具会报错，工作流可以重试或进入异常分支。
+
+## 马德里驳回的最后一日
+
+答复期限取决于主管局、起算日以及驳回是否基于异议，而 WIPO 登记簿不显示最后一点。因此：
+
+- 文本首先给出最早的最后一日及其适用条件，较晚的日期只在其后连同条件给出。
+- “(estimate)”表示期限的确切起算日未知（例如主管局通知书上的日期），实际的最后一日可能更早。
+- 如果可能存在更短的期限但无法得知其最后一日（例如美国的异议），文本首先显示警告，`earliest_date` 为空。使用任何日期时请同时显示 `deadline_warning`。
+- 如果填写的日期尚未到来，年份可能有误。文本会先显示警告；对于马德里驳回，`earliest_date` 为空。
+- 不清楚 `start_date_type` 或 `refusal_basis` 时请留空。
+- 同时填写国际注册号和通知日时，`madrid_refusal_pack` 会分别发送两个请求（计为两次调用），因为该日期可能属于另一件驳回，而不是登记簿中的那一件。两次计算得出的日期按先后顺序列出，并注明各自的起算依据。第二个请求失败时，文本首先说明这一点，`earliest_date` 为空。
+- 填写通知日时，请同时填写作出驳回的主管局 `office`，否则工具会报错：期限取决于主管局，而 WIPO 登记簿可能尚未显示最新的驳回。
+- 如果一件注册有多件未结的驳回而未填写 `office`，结果只涉及其中一件。文本会先显示警告并列出其他驳回，`earliest_date` 为空。请按主管局逐一查询。
+- 请务必以官方驳回通知书确认最后一日。
+
+## 列表输入
+
+商品和服务用语请用分号或换行分隔，逗号属于用语本身。主管局、类别和国家可用逗号分隔。
+
+## 从 1.4.1 升级
+
+1.4.1 版的 32 个工具名称和输入均保持不变。以下四点可能影响现有工作流：
+
+- 商品和服务用语不再以逗号分隔，请使用分号或换行。
+- 调用失败时节点会报错；1.4.1 版会把错误信息当作答案返回。
+- 是/否类输入中的文本 `false` 现在表示“否”，既非“是”也非“否”的文本会报错；1.4.1 版将任何文本都视为“是”。
+- `ip_deadline` 的 `json` 以输出变量开头，不再包含 `structuredContent`，因为该部分显示的日期不带适用条件。
+
+## 源代码与隐私
+
+- **源代码：** https://github.com/asimokat/dify-iprwise
+- **隐私：** [PRIVACY.md](../PRIVACY.md)，https://www.iprwise.com/privacy
+- **联系：** info@iprwise.com
+
+结果仅供参考，不构成法律意见。

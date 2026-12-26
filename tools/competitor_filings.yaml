@@ -2,32 +2,42 @@ identity:
   name: competitor_filings
   author: asimokat
   label:
-    en_US: "Competitor WIPO Madrid Filings"
-    zh_Hans: "竞品全球马德里商标申请追踪"
-    ja_JP: "競合企業マドプロ出願トラッカー"
+    en_US: "Competitor Madrid Filings"
+    zh_Hans: "竞争对手马德里申请"
+    ja_JP: "競合他社のマドプロ出願"
 description:
   human:
-    en_US: "Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
-    zh_Hans: "竞品全球马德里商标申请追踪 — Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
-    ja_JP: "競合企業マドプロ出願トラッカー — Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
+    en_US: "Shows a company's or brand's Madrid filings of the last 60 days, its Madrid portfolio and the countries it designates."
+    zh_Hans: "查看某公司或品牌最近 60 天的马德里申请、马德里商标组合以及所指定的国家。"
+    ja_JP: "企業またはブランドの直近 60 日間のマドプロ出願、保有するマドプロ商標、指定国を表示します。"
   llm: "Madrid activity of a company or brand, as on iprwise.com/competitor-watch: recent new international registrations and subsequent designations (last 60 days) plus its Madrid portfolio, with the countries designated and a country count."
 parameters:
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 25, at most 100)"
+      zh_Hans: "返回条数（默认 25，最多 100）"
+      ja_JP: "返す件数（既定は 25、最大 100）"
     llm_description: "Rows to return (default 25, at most 100)"
     form: llm
+    min: 1
+    max: 100
   - name: query
     type: string
     required: true
     label:
-      en_US: "Query"
+      en_US: "Company or Brand"
+      zh_Hans: "公司或品牌"
+      ja_JP: "企業またはブランド"
     human_description:
       en_US: "Holder (company) or brand name"
+      zh_Hans: "权利人（公司）或品牌名称"
+      ja_JP: "名義人（企業）またはブランド名"
     llm_description: "Holder (company) or brand name"
     form: llm
 extra:

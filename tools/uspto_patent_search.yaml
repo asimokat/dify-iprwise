@@ -2,14 +2,14 @@ identity:
   name: uspto_patent_search
   author: asimokat
   label:
-    en_US: "USPTO Patent File Wrapper Search"
-    zh_Hans: "美国USPTO专利申请与授权检索"
-    ja_JP: "米国USPTO特許出願・登録検索"
+    en_US: "USPTO Patent Search"
+    zh_Hans: "美国专利检索"
+    ja_JP: "米国特許検索"
 description:
   human:
-    en_US: "Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
-    zh_Hans: "美国USPTO专利申请与授权检索 — Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
-    ja_JP: "米国USPTO特許出願・登録検索 — Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
+    en_US: "Searches U.S. patent applications and patents in the USPTO Open Data Portal by words, applicant, inventor, CPC, number, status or filing date."
+    zh_Hans: "在美国专利商标局开放数据门户中检索美国专利申请和专利：关键词、申请人、发明人、CPC、号码、状态或申请日。"
+    ja_JP: "USPTO Open Data Portal で米国の特許出願と特許を検索します。キーワード、出願人、発明者、CPC、番号、ステータス、出願日で絞り込めます。"
   llm: "Searches U.S. patent applications and granted patents via the official USPTO Open Data Portal Patent File Wrapper API (api.uspto.gov/api/v1) behind iprwise.com/uspto-lookup. Filter by keywords (query), applicant/assignee, inventor, CPC symbol, patent_number, application_number, status, or filing date range. Returns normalized application records and direct Patent Center links."
 parameters:
   - name: applicant
@@ -17,8 +17,12 @@ parameters:
     required: false
     label:
       en_US: "Applicant"
+      zh_Hans: "申请人"
+      ja_JP: "出願人"
     human_description:
       en_US: "First applicant or company name"
+      zh_Hans: "第一申请人或公司名称"
+      ja_JP: "筆頭出願人または企業の名称"
     llm_description: "First applicant or company name"
     form: llm
   - name: application_number
@@ -26,35 +30,51 @@ parameters:
     required: false
     label:
       en_US: "Application Number"
+      zh_Hans: "申请号"
+      ja_JP: "出願番号"
     human_description:
       en_US: "U.S. application number, e.g. \"16123456\""
+      zh_Hans: "美国申请号，例如 \"16123456\""
+      ja_JP: "米国の出願番号。例: \"16123456\""
     llm_description: "U.S. application number, e.g. \"16123456\""
     form: llm
   - name: cpc
     type: string
     required: false
     label:
-      en_US: "Cpc"
+      en_US: "CPC Symbol"
+      zh_Hans: "CPC 分类号"
+      ja_JP: "CPC 記号"
     human_description:
       en_US: "CPC classification prefix, e.g. \"H04W\" or \"G06N\""
+      zh_Hans: "CPC 分类号前缀，例如 \"H04W\" 或 \"G06N\""
+      ja_JP: "CPC 分類の先頭部分。例: \"H04W\"、\"G06N\""
     llm_description: "CPC classification prefix, e.g. \"H04W\" or \"G06N\""
     form: llm
   - name: date_from
     type: string
     required: false
     label:
-      en_US: "Date From"
+      en_US: "Filed From"
+      zh_Hans: "申请日起"
+      ja_JP: "出願日（開始）"
     human_description:
       en_US: "Earliest filing date (YYYY-MM-DD)"
+      zh_Hans: "最早申请日（YYYY-MM-DD）"
+      ja_JP: "最も早い出願日（YYYY-MM-DD）"
     llm_description: "Earliest filing date (YYYY-MM-DD)"
     form: llm
   - name: date_to
     type: string
     required: false
     label:
-      en_US: "Date To"
+      en_US: "Filed To"
+      zh_Hans: "申请日止"
+      ja_JP: "出願日（終了）"
     human_description:
       en_US: "Latest filing date (YYYY-MM-DD)"
+      zh_Hans: "最晚申请日（YYYY-MM-DD）"
+      ja_JP: "最も遅い出願日（YYYY-MM-DD）"
     llm_description: "Latest filing date (YYYY-MM-DD)"
     form: llm
   - name: inventor
@@ -62,44 +82,68 @@ parameters:
     required: false
     label:
       en_US: "Inventor"
+      zh_Hans: "发明人"
+      ja_JP: "発明者"
     human_description:
       en_US: "First inventor name"
+      zh_Hans: "第一发明人姓名"
+      ja_JP: "筆頭発明者の氏名"
     llm_description: "First inventor name"
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 10, at most 25)"
+      zh_Hans: "返回条数（默认 10，最多 25）"
+      ja_JP: "返す件数（既定は 10、最大 25）"
     llm_description: "Rows to return (default 10, at most 25)"
     form: llm
+    min: 1
+    max: 25
   - name: offset
     type: number
     required: false
     label:
-      en_US: "Offset"
+      en_US: "Skip Rows"
+      zh_Hans: "跳过条数"
+      ja_JP: "スキップする件数"
     human_description:
       en_US: "Zero-based pagination offset (default 0)"
+      zh_Hans: "翻页偏移量，从零开始（默认 0）"
+      ja_JP: "ページ送りの開始位置。ゼロから数えます（既定は 0）"
     llm_description: "Zero-based pagination offset (default 0)"
     form: llm
+    min: 0
+    max: 1000
   - name: patent_number
     type: string
     required: false
     label:
       en_US: "Patent Number"
+      zh_Hans: "专利号"
+      ja_JP: "特許番号"
     human_description:
       en_US: "U.S. granted patent number, e.g. \"10123456\" or \"D912345\""
+      zh_Hans: "美国授权专利号，例如 \"10123456\" 或 \"D912345\""
+      ja_JP: "米国の特許番号。例: \"10123456\"、\"D912345\""
     llm_description: "U.S. granted patent number, e.g. \"10123456\" or \"D912345\""
     form: llm
   - name: query
     type: string
     required: false
     label:
-      en_US: "Query"
+      en_US: "Search Words"
+      zh_Hans: "检索词"
+      ja_JP: "検索語"
     human_description:
       en_US: "Keywords in title or Patent File Wrapper metadata"
+      zh_Hans: "标题或审查档案元数据中的关键词"
+      ja_JP: "発明の名称または包袋の書誌情報に含まれるキーワード"
     llm_description: "Keywords in title or Patent File Wrapper metadata"
     form: llm
   - name: status
@@ -107,8 +151,12 @@ parameters:
     required: false
     label:
       en_US: "Status"
+      zh_Hans: "状态"
+      ja_JP: "ステータス"
     human_description:
       en_US: "USPTO status phrase, e.g. \"Patented Case\" or \"Abandoned\""
+      zh_Hans: "USPTO 状态用语，例如 \"Patented Case\" 或 \"Abandoned\""
+      ja_JP: "USPTO のステータス表現。例: \"Patented Case\"、\"Abandoned\""
     llm_description: "USPTO status phrase, e.g. \"Patented Case\" or \"Abandoned\""
     form: llm
 extra:

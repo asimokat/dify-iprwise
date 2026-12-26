@@ -2,34 +2,44 @@ identity:
   name: madrid_top_representatives
   author: asimokat
   label:
-    en_US: "Active WIPO Madrid Representatives"
-    zh_Hans: "马德里活跃商标代理机构统计"
-    ja_JP: "マドプロ主要代理人ランキング"
+    en_US: "Top Madrid Representatives"
+    zh_Hans: "马德里活跃代理机构"
+    ja_JP: "マドプロ代理人ランキング"
 description:
   human:
-    en_US: "Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
-    zh_Hans: "马德里活跃商标代理机构统计 — Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
-    ja_JP: "マドプロ主要代理人ランキング — Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
+    en_US: "Ranks law firms by new Madrid filings and subsequent designations in the last 30 days."
+    zh_Hans: "按最近 30 天的马德里新申请和后期指定数量对代理机构排名。"
+    ja_JP: "直近 30 日間のマドプロ新規出願と事後指定の件数で代理人を順位付けします。"
   llm: "Ranking of representatives (law firms) by new Madrid filings and subsequent designations in the last 30 days, from WIPO data as on iprwise.com/wipo-attorney-leaderboard: firm, country, number of marks, latest filing, main clients. Optionally only firms of one country."
 parameters:
   - name: country
     type: string
     required: false
     label:
-      en_US: "Country"
+      en_US: "Country of the Firm"
+      zh_Hans: "代理机构所在国"
+      ja_JP: "代理人の国"
     human_description:
       en_US: "Only firms based in this country (two-letter code)"
+      zh_Hans: "仅限位于该国的事务所（两位代码）"
+      ja_JP: "この国にある事務所のみ（二文字コード）"
     llm_description: "Only firms based in this country (two-letter code)"
     form: llm
   - name: limit
     type: number
     required: false
     label:
-      en_US: "Limit"
+      en_US: "Maximum Rows"
+      zh_Hans: "最多返回条数"
+      ja_JP: "最大表示件数"
     human_description:
       en_US: "Rows to return (default 20, at most 100)"
+      zh_Hans: "返回条数（默认 20，最多 100）"
+      ja_JP: "返す件数（既定は 20、最大 100）"
     llm_description: "Rows to return (default 20, at most 100)"
     form: llm
+    min: 1
+    max: 100
 extra:
   python:
     source: tools/madrid_top_representatives.py

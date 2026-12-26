@@ -2,61 +2,149 @@ identity:
   name: madrid_refusal_pack
   author: asimokat
   label:
-    en_US: "WIPO Madrid Refusal Response Pack"
-    zh_Hans: "WIPO马德里驳回应对资料包"
-    ja_JP: "マドプロ暫定拒絶・応答準備パック"
+    en_US: "Madrid Refusal Response Pack"
+    zh_Hans: "马德里驳回应对资料"
+    ja_JP: "マドプロ拒絶対応パック"
 description:
   human:
-    en_US: "Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
-    zh_Hans: "WIPO马德里驳回应对资料包 — Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
-    ja_JP: "マドプロ暫定拒絶・応答準備パック — Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
+    en_US: "Prepares the reply to a Madrid provisional refusal: the response day with its conditions, official fees, a check of the refused wording, local agent rules and local attorneys."
+    zh_Hans: "为答复马德里临时驳回做准备：答复日及其适用条件、官费、被驳回用语核查、当地代理人规则和当地律师。"
+    ja_JP: "マドプロの暫定拒絶通報への応答を準備します。応答日とその条件、庁費用、拒絶された表示の確認、現地代理人の要件、現地代理人の候補がわかります。"
   llm: "Builds a complete 3-in-1 action pack for a WIPO Madrid provisional refusal in one call: (1) official WIPO refusal PDF link, response period of 111 offices, and closure-aware statutory deadline across the 12 supported offices (USPTO, EPO, EUIPO, TR, WIPO, UKIPO, DPMA, JPO, CNIPA, KIPO, CIPO, IPAU) plus official filing fee reference; (2) Nice 13-2027 goods/services audit and live WIPO MGS accepted wording suggestions when refused_terms are supplied; and (3) sourced local agent/POA rules, KYC-verified local IPRwise IP attorneys, and ready create-task/refusal-reader links."
 parameters:
   - name: irn
     type: string
     required: false
     label:
-      en_US: "Irn"
+      en_US: "IRN (International Registration Number)"
+      zh_Hans: "国际注册号（IRN）"
+      ja_JP: "国際登録番号（IRN）"
     human_description:
       en_US: "Optional WIPO Madrid International Registration Number (e.g. \"1823456\")"
+      zh_Hans: "可选：WIPO 马德里国际注册号（例如 \"1823456\"）"
+      ja_JP: "任意: WIPO マドリッド国際登録番号（例: \"1823456\"）"
     llm_description: "Optional WIPO Madrid International Registration Number (e.g. \"1823456\")"
     form: llm
   - name: notification_date
     type: string
     required: false
     label:
-      en_US: "Notification Date"
+      en_US: "WIPO Notification Date"
+      zh_Hans: "WIPO 通知日"
+      ja_JP: "WIPO の通報日"
     human_description:
-      en_US: "Optional WIPO notification date (YYYY-MM-DD) to override or calculate the rollover deadline"
-    llm_description: "Optional WIPO notification date (YYYY-MM-DD) to override or calculate the rollover deadline"
+      en_US: "Optional WIPO notification date (YYYY-MM-DD), not the date printed on the office's letter. If irn is given too, this date is counted in a request of its own, and the days from the register and from this date are both listed, earliest first"
+      zh_Hans: "可选：WIPO 通知日（YYYY-MM-DD），不是主管局通知书上的日期。如果同时填写国际注册号，将单独发送请求计算该日期，并按先后顺序列出根据登记簿和根据该日期得出的日期"
+      ja_JP: "任意: WIPO の通報日（YYYY-MM-DD）。官庁の通知書に記載された日付ではありません。国際登録番号も入力した場合、この日付は別のリクエストで計算し、登録簿による日付とこの日付による日付を早い順に両方示します"
+    llm_description: "Optional WIPO notification date (YYYY-MM-DD), not the date printed on the office's letter. If irn is given too, this date is counted in a request of its own, and the days from the register and from this date are both listed, earliest first"
     form: llm
   - name: office
     type: string
     required: false
     label:
-      en_US: "Office"
+      en_US: "Refusing Office"
+      zh_Hans: "驳回局"
+      ja_JP: "拒絶した官庁"
     human_description:
-      en_US: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals."
-    llm_description: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals."
+      en_US: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals, and always together with notification_date."
+      zh_Hans: "两位 WIPO 主管局代码（例如 \"US\"、\"EM\"、\"TR\"、\"CN\"）。未填国际注册号、该注册有多件驳回或填写了通知日时必填。"
+      ja_JP: "二文字の WIPO 官庁コード（例: \"US\"、\"EM\"、\"TR\"、\"CN\"）。国際登録番号がない場合、複数の拒絶通報がある場合、または通報日を入力する場合は必須です。"
+    llm_description: "Two-letter WIPO office code (e.g. \"US\", \"EM\", \"TR\", \"CN\"). Required if irn is omitted or has multiple refusals, and always together with notification_date."
     form: llm
   - name: refused_terms
     type: string
     required: false
     label:
       en_US: "Refused Terms"
+      zh_Hans: "被驳回的用语"
+      ja_JP: "拒絶された表示"
     human_description:
-      en_US: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS. Separate terms with semicolons or new lines. A comma stays inside a term."
+      zh_Hans: "可选：要按尼斯分类 13-2027 和 WIPO MGS 核查的被驳回商品或服务用语。各用语请用分号或换行分隔，逗号属于用语本身。"
+      ja_JP: "任意: ニース分類 13-2027 と WIPO MGS で確認する、拒絶された商品・役務の表示。各表示はセミコロンまたは改行で区切ってください。カンマは表示の一部として扱われます。"
+    llm_description: "Optional refused goods/services terms to check against Nice 13-2027 and WIPO MGS. Separate terms with semicolons or new lines. A comma stays inside a term."
     form: llm
   - name: target_language
     type: string
     required: false
     label:
       en_US: "Target Language"
+      zh_Hans: "目标语言"
+      ja_JP: "対象言語"
     human_description:
       en_US: "Optional MGS target language code (e.g. \"tr\", \"de\", \"fr\", \"es\", \"zh\")"
+      zh_Hans: "可选：MGS 目标语言代码（例如 \"tr\"、\"de\"、\"fr\"、\"es\"、\"zh\"）"
+      ja_JP: "任意: MGS の対象言語コード（例: \"tr\"、\"de\"、\"fr\"、\"es\"、\"zh\"）"
     llm_description: "Optional MGS target language code (e.g. \"tr\", \"de\", \"fr\", \"es\", \"zh\")"
     form: llm
+output_schema:
+  type: object
+  properties:
+    earliest_date:
+      type: string
+      description: "Earliest last day, YYYY-MM-DD. Empty if there is no day, if a shorter period is possible whose last day is not known, if other refusals of the registration are open and you named no office, or if the start date of a Madrid refusal is still to come: then read deadline_warning first."
+    earliest_date_precision:
+      type: string
+      description: "calculated, estimate or earliest possible day."
+    earliest_date_applies_if:
+      type: string
+      description: "The condition under which earliest_date is the last day of a Madrid refusal. If you gave a registration number and a date, also which of the two it is counted from."
+    deadline_warning:
+      type: string
+      description: "What to check before you rely on a day. Show it together with any day."
+    possible_last_days:
+      type: array
+      items:
+        type: object
+        properties:
+          date:
+            type: string
+          precision:
+            type: string
+          applies_if:
+            type: string
+      description: "Every day that can be calculated, earliest first, each with its condition."
+    office:
+      type: string
+      description: "Two-letter code of the refusing office."
+    irn:
+      type: string
+      description: "International registration number."
+    mark:
+      type: string
+      description: "Name of the mark."
+    office_rule:
+      type: string
+      description: "Period of the office and the day it runs from."
+    legal_rule:
+      type: string
+      description: "Legal rule for days on which the office is closed."
+    goods_check:
+      type: array
+      items:
+        type: string
+      description: "Result for each refused term."
+    local_agent_rule:
+      type: string
+      description: "Whether a local agent is needed, with the source."
+    power_of_attorney:
+      type: string
+      description: "Power of attorney rule, with the source."
+    refusal_notice_url:
+      type: string
+      description: "WIPO's PDF of the refusal notice."
+    madrid_monitor_url:
+      type: string
+      description: "WIPO Madrid Monitor page of the registration."
+    refusal_reader_url:
+      type: string
+      description: "Refusal reader on iprwise.com."
+    attorney_directory_url:
+      type: string
+      description: "Local attorneys on iprwise.com."
+    quote_request_url:
+      type: string
+      description: "Page to ask local attorneys for a quote."
 extra:
   python:
     source: tools/madrid_refusal_pack.py

@@ -3,24 +3,59 @@ identity:
   author: asimokat
   label:
     en_US: "Nice Classification 2027 Check"
-    zh_Hans: "尼斯分类2027版商品核查"
-    ja_JP: "ニース国際分類2027年版チェック"
+    zh_Hans: "尼斯分类 2027 版核查"
+    ja_JP: "ニース分類 2027 年版チェック"
 description:
   human:
-    en_US: "Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
-    zh_Hans: "尼斯分类2027版商品核查 — Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
-    ja_JP: "ニース国際分類2027年版チェック — Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
+    en_US: "Checks goods and services terms against the 2027 Nice Classification (NCL 13-2027): new, deleted, reworded or unchanged."
+    zh_Hans: "按 2027 年版尼斯分类（NCL 13-2027）核查商品和服务用语：新增、删除、改写或不变。"
+    ja_JP: "商品・役務表示をニース分類 2027 年版（NCL 13-2027）と照合し、追加、削除、表現変更、変更なしの別を示します。"
   llm: "Checks goods and services terms against the 2027 version of the Nice Classification (NCL 13-2027, in force from 1 January 2027), using WIPO's official revision file: whether each term is new, deleted, reworded or unchanged, with the class, the WIPO basic number and the 2027 wording where one applies (no entry moves to another class in 2027). Terms must match the wording of the Nice alphabetical list or a class heading; other terms are reported as not found. Up to 200 terms per call; a term list separated by semicolons is split automatically."
 parameters:
   - name: terms
     type: string
     required: true
     label:
-      en_US: "Terms"
+      en_US: "Goods and Services Terms"
+      zh_Hans: "商品和服务用语"
+      ja_JP: "商品・役務の表示"
     human_description:
-      en_US: "Goods and services terms (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
-    llm_description: "Goods and services terms (Comma-separated values, semicolon-separated if a value contains a comma, or a JSON array)"
+      en_US: "Goods and services terms. Separate terms with semicolons or new lines. A comma stays inside a term."
+      zh_Hans: "商品和服务用语。各用语请用分号或换行分隔，逗号属于用语本身。"
+      ja_JP: "商品・役務の表示。各表示はセミコロンまたは改行で区切ってください。カンマは表示の一部として扱われます。"
+    llm_description: "Goods and services terms. Separate terms with semicolons or new lines. A comma stays inside a term."
     form: llm
+output_schema:
+  type: object
+  properties:
+    summary:
+      type: string
+      description: "Number of terms by result."
+    results:
+      type: array
+      items:
+        type: object
+        properties:
+          term:
+            type: string
+          status:
+            type: string
+          detail:
+            type: string
+      description: "One entry per term. status: deleted, reworded, new wording, new, entry updated, unchanged or not found."
+    changed_terms:
+      type: array
+      items:
+        type: string
+      description: "Terms that the 2027 version deletes, rewords, updates or adds."
+    not_found_terms:
+      type: array
+      items:
+        type: string
+      description: "Terms that are not in the Nice list as written."
+    nice_2027_url:
+      type: string
+      description: "All changes of the 2027 version on iprwise.com."
 extra:
   python:
     source: tools/nice_2027_check.py
